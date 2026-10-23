@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import json
 import re
 import shutil
 import sys
@@ -149,10 +150,11 @@ class Parser(unittest.TestCase):
                 f"40,{code},2500,{haus},20,10,1,3\n"              # Feldzahl
                 f"40,unemployed,2500,{haus},20,10,1,3,0\n"        # S+-Name unter S0 = unbekannte Kategorie
                 f"40,{code},viel,{haus},20,10,1,3,0\n"            # Zahl
+                f"40,{code},1e39,{haus},20,10,1,3,0\n"            # Zahl außerhalb des float32-Bereichs
                 f"40,{code},2500,{haus},20,10,1,3,2\n```")        # Ziel
         zeilen, st = self.schema.parse(text)
         self.assertEqual(st["gueltig"], 2)
-        self.assertEqual(st["gruende"], {"feldzahl": 1, "kategorie": 1, "zahl": 1, "ziel": 1})
+        self.assertEqual(st["gruende"], {"feldzahl": 1, "kategorie": 1, "zahl": 2, "ziel": 1})
         self.assertEqual(zeilen[1]["monthly_income_eur"], 2500)
 
     def test_prompt_format(self):
@@ -231,6 +233,8 @@ class Ablauf(unittest.TestCase):
                          cfg["studie"]["n_synth"], datei)
         pd.testing.assert_frame_equal(pd.read_csv(datei), pd.read_csv(Path(cfg["_wurzel"]) / "laeufe" / "haupt" /
                                                                       f"{it['lauf']}.csv"))
+        aufruf = json.loads(datei.with_suffix(".jsonl").read_text(encoding="utf-8").splitlines()[0])
+        self.assertEqual(aufruf["seed"], generierung.aufruf_seeds(cfg, it)[0])
         # Invarianz: Das Ersatzmodell ignoriert Namen, also sind S+ und S0 bis auf die Benennung gleich
         h = m[(m.phase == "haupt") & m.bedingung.isin(["splus", "s0"])]
         breit = h.pivot_table(index=["welt", "kontext"], columns="bedingung", values=["auroc", "kopien"])
@@ -288,6 +292,12 @@ class _Cache:
 
 
 class _Tokenizer:
+    def __init__(self):
+        self.zusatz_eos: list[str] = []
+
+    def add_eos_token(self, token):
+        self.zusatz_eos.append(token)
+
     def encode(self, text, add_special_tokens=True):
         return [ord(c) for c in text]
 
@@ -355,6 +365,7 @@ class MLXLogik(unittest.TestCase):
             (Path(cfg["_wurzel"]) / cfg["modell"]["pfad"]).mkdir(parents=True)
             q = generierung.Qwen(cfg)
             self.assertEqual(q.nicht_unterstuetzt, [])
+            self.assertEqual(q.tok.zusatz_eos, ["<|endoftext|>"])
             ctx = daten.kontext(cfg, "simkredit_p", "haupt", 0)
             schema, user = generierung.baue_prompt(cfg, "simkredit_p", "s0", ctx)
             n = q.start(generierung.SYSTEM, user)

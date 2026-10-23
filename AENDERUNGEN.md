@@ -20,6 +20,8 @@ mehr umsetzbar ist. Neu ist ein explorativer Teil.
 | Fortsetzen nach Abbruch | mitten im Lauf | fertige Läufe werden übersprungen, ein abgebrochener Lauf beginnt neu | Gleiche Seeds ergeben dasselbe Ergebnis; verloren geht höchstens ein Lauf (≈ 15 min). |
 | Präfix-Cache | trim, copy, none, auto | trim, sonst ohne Cache | Der Selbsttest prüft den Rückschnitt über den Determinismus. |
 | Umfang des Codes | 24 Module, 7 Testdateien, 3 Konfigurationsdateien | 5 Module, 1 Testdatei, 1 Konfiguration | Überblick und Nachvollziehbarkeit. |
+| S0-Codes | feste Tabelle (Anhang B, Seed 20261011) | je Spalte zufällig aus Seed 20261011 gezogen, ohne Fixpunkt: kein Code entspricht der alphabetischen Position seiner Kategorie (`daten/s0_codes.csv`) | Die Codes sollen die echten Namen auch nicht über deren alphabetische Reihenfolge verraten; die feste Tabelle hatte Fixpunkte (etwa sex: Female c1, Male c2). |
+| Gültige Zeile | endliche Zahlen | endliche Zahlen mit Betrag unter 10³⁸, sonst ungültig (Grund „zahl“); für beide Arme gleich | Größere Werte kann der Random Forest (float32) nicht verarbeiten; `bewerten` bräche sonst nach dem Hauptlauf ab. Kein Clipping: Die Zeile wird verworfen, nicht verändert. |
 
 ## B Neu: explorativer Teil
 

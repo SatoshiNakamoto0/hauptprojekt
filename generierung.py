@@ -3,7 +3,7 @@
 Ein Lauf = ein Prompt mit n Beispielzeilen. Aufrufe à 25 Zeilen, bis genug gültige Zeilen vorliegen (Hauptlauf 500,
 höchstens 40 Aufrufe); sonst ist der Lauf ein Ausfall. Je Lauf entstehen
   laeufe/<phase>/<welt>/<lauf>.csv     gültige Zeilen in kanonischer Form (wie in daten/)
-  laeufe/<phase>/<welt>/<lauf>.jsonl   jeder Aufruf mit Seed, Rohtext, Tokens und Zeit
+  laeufe/<phase>/<welt>/<lauf>.jsonl   jeder Aufruf mit Seed, Rohtext, Tokens, Zeit und Speicher
 und eine Zeile in laeufe/<phase>/status.csv. Abgeschlossene Läufe werden beim nächsten Start übersprungen;
 ein abgebrochener Lauf beginnt neu (gleiche Seeds, also gleiches Ergebnis).
 """
@@ -102,7 +102,7 @@ def _zahl(s: str) -> float | None:
         v = float(s)
     except ValueError:
         return None
-    return v if math.isfinite(v) else None
+    return v if math.isfinite(v) and abs(v) < 1e38 else None  # größere Werte kann der Random Forest (float32) nicht
 
 
 def baue_prompt(cfg: dict, welt: str, arm: str, beispiele: pd.DataFrame) -> tuple[Schema, str]:
@@ -174,6 +174,7 @@ class Qwen:
             raise FileNotFoundError(f"Modell fehlt: {ordner} (siehe README, Abschnitt Vorbereitung)")
         self.mx, self.stream_generate = mx, stream_generate
         self.model, self.tok = load(str(ordner))
+        self.tok.add_eos_token("<|endoftext|>")  # zweites Stopp-Token wie in Qwens generation_config (fehlt im Snapshot)
         wunsch = {"temp": m["temperature"], "top_p": m["top_p"], "top_k": m["top_k"], "min_p": 0.0}
         erlaubt = inspect.signature(make_sampler).parameters
         self.sampler = make_sampler(**{k: v for k, v in wunsch.items() if k in erlaubt})
@@ -335,13 +336,16 @@ def lauf(modell, schema: Schema, user: str, seeds: list[int], n_ziel: int, datei
     datei.parent.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     prompt_tokens = modell.start(SYSTEM, user)
+    speicher = getattr(modell, "speicher_gb", None)
     gueltig, gruende, roh, tokens, i = [], Counter(), 0, 0, -1
     with open(datei.with_suffix(".jsonl"), "w", encoding="utf-8") as log:
         for i, seed in enumerate(seeds):
             t1 = time.time()
             text, n_tok = modell.erzeuge(seed)
             zeilen, st = schema.parse(text)
-            log.write(json.dumps({"aufruf": i, "seed": seed, "tokens": n_tok, "sekunden": round(time.time() - t1, 2),
+            log.write(json.dumps({"aufruf": i, "seed": seed, "tokens": n_tok,
+                                  "sekunden": round(time.time() - t1, 2),
+                                  "speicher_gb": round(speicher(), 2) if speicher else None,
                                   **st, "text": text}, ensure_ascii=False) + "\n")
             log.flush()
             gueltig += zeilen

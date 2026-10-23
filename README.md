@@ -60,10 +60,11 @@ Adult und Online Shoppers lädt `python run.py daten` aus dem UCI-Archiv. Schlä
 - `caffeinate -i` hält den Mac während langer Läufe wach.
 - Rechnet der Pilot für 20 Kontexte mehr als 60 h hoch, in `config.yaml` `kontexte_je_welt: 15` setzen und
   `python run.py daten` erneut ausführen (die ersten 15 Kontexte bleiben gleich). Bei vielen Ausfällen die Rohtexte in
-  `laeufe/pilot/*.jsonl` prüfen.
+  `laeufe/pilot/<welt>/*.jsonl` prüfen. Vor einem erneuten Pilot `laeufe/pilot/` umbenennen (etwa in
+  `laeufe/pilot_alt/`), sonst überspringt `run.py pilot` alle fertigen Läufe.
 - **Freeze** (nach bestandenem Pilot, vor dem Hauptlauf):
   ```bash
-  pip freeze > requirements.lock
+  .venv/bin/python -m pip freeze > requirements.lock
   git add -A && git commit -m "Freeze: Pilot bestanden" && git tag freeze
   ```
   `python run.py haupt` startet nur mit sauberem Git-Stand und schreibt die Modellversion in jeden Lauf.
