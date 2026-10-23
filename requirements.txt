@@ -1,0 +1,7 @@
+mlx-lm>=0.25        # bringt mlx mit; nur auf Apple Silicon (für die Tests nicht nötig)
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+scipy>=1.11
+pyyaml>=6.0
+matplotlib>=3.8

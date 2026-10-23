@@ -1,0 +1,83 @@
+# Semantik oder Statistik? – alle Studienparameter an einem Ort.
+# Konzept mit den Änderungen aus AENDERUNGEN.md. Nach dem Freeze (Git-Tag) nichts mehr ändern.
+
+studie:
+  n_train: 100              # echte Zeilen im Prompt
+  n_synth: 500              # synthetische Zeilen je Lauf; weniger nach max_aufrufe = Ausfall
+  zeilen_je_aufruf: 25
+  max_aufrufe: 40
+  kontexte_je_welt: 20      # 15, falls der Pilot mehr als pilot_budget_stunden hochrechnet
+  welten: [adult, osi, simkredit_p, simkredit_k]
+  plausible_welten: [adult, osi, simkredit_p]       # H1 und H3
+  gegenwelt: [simkredit_p, simkredit_k]             # H2 und V
+  holdout_anteil: 0.2       # Adult, Online Shoppers; SimKredit hat eigene Testzeilen
+  nb_ziehungen: 10
+
+seeds:
+  kontexte: 3001            # Hauptkontexte 3001, 3002, … (SimKredit: nächster Seed, falls < 5 Positive)
+  pilot: 2901               # Pilotkontexte ab 2901, nicht Teil des Hauptlaufs
+  holdout: 6100
+  nb: 2101                  # NB-Ziehungen 2101 … 2110
+  s0_codes: 20261011
+  reihenfolge: 4711         # nur Reihenfolge der Arme innerhalb eines Kontexts
+  rf: 0
+
+modell:
+  pfad: models/qwen3-8b-4bit   # mlx-community/Qwen3-8B-4bit; Version steht in models/qwen3-8b-4bit/REVISION
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  max_tokens: 1600
+
+simkredit:
+  seed: 20261101
+  n_test: 10000
+  n_pool: 100000
+  a_k: 1.156                # Gegenwelt K: P(y=1|x) = sigma(c_k - a_k * r(x)); kalibriert auf dieselbe
+  c_k: -2.281               # Prävalenz (16,7 %) und Oracle-AUROC (0,81) wie die plausible Welt P
+  min_positive: 5
+
+auswertung:
+  delta: 0.02               # Relevanzgrenze in AUROC
+  alpha_h1: 0.05
+  alpha_zweig: 0.025        # Zweig A (H2, dann V) und Zweig B (H3)
+  lr_C: 1.0
+  rf_baeume: 300
+  max_ausfaelle_je_zelle: 2
+  max_ausfall_asymmetrie: 1
+  pilot_min_erfolg: 15      # von 16 Pilotläufen
+  pilot_budget_stunden: 60
+
+explorativ:                 # nach dem Hauptlauf; nur Schätzer mit 95-%-KI, keine Tests
+  n_beispiele: [0, 10, 25, 50]       # n = 100 stammt aus dem Hauptlauf (erste 300 Zeilen)
+  kontexte: 5                        # die ersten 5 Hauptkontexte
+  n_synth: 300
+  ohne_daten: [simkredit, adult, osi]   # n = 0: nur S+; SimKredit zusätzlich S0 (Modell ohne jede Information)
+
+datensaetze:
+  adult:
+    ziel: income_above_50k
+    merkmale: {age: int, workclass: cat, education: cat, marital-status: cat, occupation: cat, race: cat,
+               sex: cat, hours-per-week: int}
+  osi:
+    ziel: Revenue
+    merkmale: {Administrative: int, ProductRelated: int, ProductRelated_Duration: int, BounceRates: "float:3",
+               ExitRates: "float:3", PageValues: "float:1", Month: cat, VisitorType: cat}
+  simkredit:
+    ziel: default_12m
+    merkmale: {age: int, employment_status: cat, monthly_income_eur: int, housing: cat, debt_to_income_pct: int,
+               savings_rate_pct: int, missed_payments_24m: int, loans_repaid_on_time: int}
+
+zusammenhaenge:             # Merkmal-Ziel-Zusammenhänge (Korrelation mit dem Ziel)
+  simkredit:                # für V: Vorzeichen = Alltagserwartung (= Welt P)
+    monthly_income_eur: -1
+    debt_to_income_pct: 1
+    savings_rate_pct: -1
+    missed_payments_24m: 1
+    loans_repaid_on_time: -1
+    employment_status=unemployed: 1
+    housing=owner: -1
+  adult: [sex=Male, race=White, marital-status=Married-civ-spouse, education=Bachelors, occupation=Exec-managerial,
+          age, hours-per-week]
+  osi: [PageValues, ExitRates, BounceRates, ProductRelated_Duration, Administrative, Month=Nov,
+        VisitorType=New_Visitor]
