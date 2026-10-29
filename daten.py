@@ -247,6 +247,7 @@ def tabelle(cfg: dict, fam: str) -> pd.DataFrame:
         return _kanonisch(cfg, fam, r, r["income"].str.strip().str.rstrip(".").eq(">50K"))
     if fam == "osi":
         r = pd.read_csv(roh / UCI["osi"][1][0], dtype=str, keep_default_na=False)
+        r["Month"] = r["Month"].replace({"June": "Jun"})  # wie die anderen Monate; Qwen schreibt sonst "Jun" (Pilot)
         return _kanonisch(cfg, fam, r, r["Revenue"].str.strip().str.upper().isin(["TRUE", "1"]))
     raise ValueError(fam)
 
