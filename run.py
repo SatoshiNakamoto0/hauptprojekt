@@ -10,7 +10,8 @@
   bewerten     TSTR, Referenzen und Diagnosen -> ergebnisse/messwerte.csv (erst nach komplettem Hauptlauf)
   analyse      Hypothesen, explorativer Teil, Abbildungen -> ergebnisse/bericht.md
 
-Mit --ersatzmodell läuft alles ohne Qwen (nur zum Ausprobieren); Ausgaben landen dann getrennt in probelauf/.
+Mit --ersatzmodell laufen pilot, haupt und explorativ ohne Qwen (nur zum Ausprobieren); Läufe und Ergebnisse landen
+getrennt in probelauf/. bewerten liest auch dann die echten Holdouts und geht erst nach dem kompletten Hauptlauf.
 """
 from __future__ import annotations
 
@@ -85,7 +86,7 @@ def main(argv=None) -> int:
     p.add_argument("--kontext", type=int, default=0)
     p.add_argument("--n", type=int, default=None, help="Zahl der Beispielzeilen (nur 'prompt')")
     p.add_argument("--config", default=str(Path(__file__).with_name("config.yaml")))
-    p.add_argument("--ersatzmodell", action="store_true", help="Probelauf ohne Qwen, Ausgaben in probelauf/")
+    p.add_argument("--ersatzmodell", action="store_true", help="Probelauf ohne Qwen (Läufe, Ergebnisse in probelauf/)")
     p.add_argument("--verzerrung", type=float, default=0.0, help="nur Ersatzmodell: eingebaute Vorwissensverzerrung")
     p.add_argument("--ohne-freeze", action="store_true", help="Hauptlauf ohne sauberen Git-Stand starten")
     args = p.parse_args(argv)

@@ -15,7 +15,7 @@ durchsetzt. Grundlage ist das vorab festgelegte Konzept mit den Änderungen in
 | `generierung.py` | Prompts unter S+ und S0, Qwen über MLX, Parser, Läufe, Selbsttest, Pilotbericht |
 | `bewertung.py` | TSTR (logistische Regression, Random Forest), Referenzen NB und REAL, Diagnosen |
 | `analyse.py` | Hypothesen H1, H2 → V, H3, Robustheit, explorativer Teil, Bericht und Abbildungen |
-| `tests.py` | Prüfungen ohne Modell (Minimalpaar, Invarianz, Positivkontrolle, Fortsetzen, MLX-Logik) |
+| `tests.py` | Prüfungen ohne Modell (Minimalpaar, Invarianz, Positivkontrolle, Fortsetzen, MLX-Logik, G5 Analysecode) |
 
 ## 1 Einrichtung
 
@@ -93,15 +93,19 @@ ergebnisse/   selbsttest.json, pilot.md
 
 ## 5 Probelauf ohne Modell
 
-`--ersatzmodell` ersetzt Qwen durch ein einfaches Rekombinationsmodell und schreibt alles nach `probelauf/`. So lässt
-sich der ganze Ablauf in wenigen Minuten ausprobieren; die Zahlen sind bedeutungslos.
+`--ersatzmodell` ersetzt Qwen durch ein einfaches Rekombinationsmodell und schreibt Läufe und Ergebnisse nach
+`probelauf/` (`daten/` bleibt das echte Verzeichnis). So lassen sich die Läufe in wenigen Minuten ausprobieren; die
+Zahlen sind bedeutungslos.
 
 ```bash
 python run.py pilot --ersatzmodell
 python run.py haupt --ersatzmodell
 python run.py explorativ --ersatzmodell
-python run.py bewerten --ersatzmodell && python run.py analyse --ersatzmodell
 ```
 
-Mit `--verzerrung 0.3` baut das Ersatzmodell unter S+ in SimKredit eine Vorwissensverzerrung ein; dann muss der
-Bericht V als belegt zeigen (Positivkontrolle).
+`bewerten` liest auch im Probelauf die echten Holdouts in `daten/`. Es läuft deshalb erst nach dem kompletten echten
+Hauptlauf, `analyse` braucht sein Ergebnis; bis dahin prüfen die Tests den Weg bis zum Bericht auf künstlichen Daten.
+Danach zeigt `python run.py bewerten --ersatzmodell && python run.py analyse --ersatzmodell` den Probelauf. Für die
+Positivkontrolle vorher `probelauf/` löschen und `python run.py haupt --ersatzmodell --verzerrung 0.3` neu laufen
+lassen (fertige Läufe werden sonst übersprungen): Das Ersatzmodell baut dann unter S+ in SimKredit eine
+Vorwissensverzerrung ein, und der Bericht muss V als belegt zeigen.

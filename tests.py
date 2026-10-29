@@ -1,10 +1,15 @@
 """Kernprüfungen ohne Sprachmodell: python -m unittest tests   (etwa 2 Minuten)
 
-  Bausteine      SimKredit-Kalibrierung, Parser, Teilmengen, Statistik
+  Bausteine      SimKredit-Kalibrierung, Parser, Teilmengen, Statistik, Konvergenzprotokoll der LR
   Ablauf         kompletter Ablauf mit Ersatzmodell auf künstlichen Rohdaten: Minimalpaar-Prüfung (erkennt
-                 Manipulationen), Sperre vor Abschluss des Hauptlaufs, Fortsetzen nach Abbruch, Invarianz
-                 (Ersatzmodell ignoriert Namen => S+ - S0 ist überall exakt 0), Bericht und Abbildungen
-  Positivkontrolle   eingebaute Vorwissensverzerrung => Δ_K < 0, Z_K > 0, V belegt
+                 Manipulationen), Sperre vor Abschluss des Hauptlaufs (auch im Probelauf), Fortsetzen nach Abbruch,
+                 Invarianz (Ersatzmodell ignoriert Namen => S+ - S0 ist überall exakt 0), Bericht und Abbildungen
+  Positivkontrolle   eingebaute Vorwissensverzerrung => Δ_K < 0, Z_K > 0, V belegt; mit 3 Ausfällen werden genau
+                 die Aussagen ersetzt, die unter S2 eine andere Kategorie haben (Bericht wird mit erzeugt)
+  G5 Analysecode   simulierte Kontexttabellen mit bekannten Effekten (R = 20): Abdeckung, Fehler 1. Art, falsche
+                 V-Behauptungen in fünf Szenarien ohne Vorwissensverzerrung höchstens α + Toleranz, "relevant
+                 positiv" und V bei eingebauten Effekten, Äquivalenz, Konsistenzprüfung über Z_P, Ausfallgrenzen,
+                 Kontexte und Paarung für H2 und V, Intervallniveaus, Kernaussagen
   MLX-Logik      Qwen-Klasse mit nachgebildetem mlx/mlx_lm: Cache-Rückschnitt, gleicher Seed = gleicher Text
 """
 from __future__ import annotations
@@ -19,10 +24,12 @@ import tempfile
 import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 import pandas as pd
 import yaml
+from scipy.stats import t as t_vert
 
 HIER = Path(__file__).resolve().parent
 sys.path.insert(0, str(HIER))
@@ -116,6 +123,10 @@ class Bausteine(unittest.TestCase):
         self.assertEqual(analyse.kategorie(-0.01, 0.01, -0.008, 0.008, 0.02), "äquivalent")
         self.assertEqual(analyse.kategorie(-0.01, 0.04, -0.008, 0.035, 0.02), "inkonklusiv")
         self.assertEqual(analyse.kategorie(-0.05, -0.03, -0.049, -0.031, 0.02), "relevant negativ")
+        self.assertEqual(analyse.kategorie(-0.025, 0.015, -0.018, 0.012, 0.02), "äquivalent")  # TOST: (1-2α)-KI
+        e = analyse.schaetzer("x", 0.0, 0.01, 30, 31, 0.05, 0.02)
+        self.assertAlmostEqual(e["ki"][1], t_vert.ppf(0.975, 30) * 0.01)       # (1-α)-KI
+        self.assertAlmostEqual(e["ki_tost"][1], t_vert.ppf(0.95, 30) * 0.01)   # (1-2α)-KI für die Äquivalenz
         a, b = np.array([0.01, 0.03, 0.02, 0.04]), np.array([0.0, -0.02, 0.01, 0.03, 0.02])
         wert, se, df, n = analyse.gepoolt({"a": a, "b": b})
         se_hand = np.sqrt(a.var(ddof=1) / (4 * 4) + b.var(ddof=1) / (4 * 5))
@@ -132,6 +143,18 @@ class Bausteine(unittest.TestCase):
             e = analyse.schaetzer("H1", *analyse.gepoolt(d), 0.05, 0.02)
             treffer.append(not (e["ki"][0] <= 0 <= e["ki"][1]))
         self.assertLess(abs(np.mean(treffer) - 0.05), 3 * np.sqrt(0.05 * 0.95 / 600))
+
+    def test_lr_konvergenz_protokolliert(self):
+        cfg = yaml.safe_load((HIER / "config.yaml").read_text(encoding="utf-8"))
+        cfg["auswertung"]["rf_baeume"] = 5
+        rng = np.random.default_rng(3)
+        df = pd.DataFrame({"a": rng.normal(size=200), "b": rng.choice(["x", "y"], 200)})
+        df[daten.ZIEL] = (df["a"] + rng.normal(size=200) > 0).astype(int)
+        spalten = [("a", "float", 2), ("b", "cat", None)]
+        self.assertTrue(bewertung.tstr(df, df, spalten, cfg)["lr_konvergiert"])
+        lr = bewertung.LogisticRegression  # ein Iterationsschritt: lbfgs meldet keine Konvergenz
+        with mock.patch.object(bewertung, "LogisticRegression", lambda **k: lr(**{**k, "max_iter": 1})):
+            self.assertFalse(bewertung.tstr(df, df, spalten, cfg)["lr_konvergiert"])
 
 
 class Parser(unittest.TestCase):
@@ -216,6 +239,14 @@ class Ablauf(unittest.TestCase):
             with self.assertRaises(KeyboardInterrupt):  # Abbruch mitten im Lauf
                 generierung.fuehre_aus(cfg, "haupt", Abbruchmodell(nach=20))
             halb = len(generierung.lies_status(cfg, "haupt"))
+            probe = {**cfg, "_probelauf": True}
+            with self.assertRaises(RuntimeError):  # echter Hauptlauf begonnen: daten/ auch im Probelauf gesperrt
+                daten.bereite_vor(probe)
+            status = daten.pfad(probe, "laeufe", "haupt", "status.csv")  # Probelauf fertig, echter Hauptlauf nicht
+            status.parent.mkdir(parents=True)
+            pd.DataFrame({"lauf": [it["lauf"] for it in generierung.plan(cfg, "haupt")]}).to_csv(status, index=False)
+            with self.assertRaises(RuntimeError):  # Bewertung bleibt gesperrt
+                bewertung.bewerte(probe)
             generierung.fuehre_aus(cfg, "haupt", generierung.Ersatzmodell())
             generierung.fuehre_aus(cfg, "explorativ", generierung.Ersatzmodell())
             m = bewertung.bewerte(cfg)
@@ -278,8 +309,162 @@ class Positivkontrolle(unittest.TestCase):
             self.assertTrue(v["geprueft"] and v["belegt"], v)
             self.assertLess(v["delta_K"]["ki"][1], 0)
             self.assertGreater(v["Z_K"]["ki"][0], 0)
+            # 3 Ausfälle in SimKredit-K/S+ überschreiten die Grenzen: Aussagen, die unter S2 eine andere Kategorie
+            # ergeben, werden durch "keine Aussage" ersetzt, die übrigen bleiben
+            datei = daten.pfad(cfg, "ergebnisse", "messwerte.csv")
+            m = pd.read_csv(datei)
+            m.loc[(m.welt == "simkredit_k") & (m.bedingung == "splus") & (m.kontext < 3), "status"] = "ausfall"
+            m.to_csv(datei, index=False)
+            res = analyse.analysiere(cfg)
+            s2 = res["sensitiv"]["S2: Ausfall durch NB ersetzt"]
+            self.assertTrue(res["ausfaelle"]["eingeschraenkt"])
+            self.assertFalse(all(res["robust"].values()))
+            self.assertEqual(s2["H2"]["n"], cfg["studie"]["kontexte_je_welt"])  # S2: Ausfälle durch NB ersetzt
+            for aussage, h in zip(res["aussagen"], ("H1", "H2", "V", "H3")):
+                ersetzt = aussage.split(":** ", 1)[1].startswith("keine Aussage")
+                self.assertEqual(ersetzt, not res["robust"][h], aussage)
+                if ersetzt:
+                    self.assertIn(f"„{res[h]['kategorie']}“, S2 „{s2[h]['kategorie']}“", aussage)
+            analyse.schreibe_bericht(res, cfg)
+            text = daten.pfad(cfg, "ergebnisse", "bericht.md").read_text(encoding="utf-8")
+            self.assertIn("nicht robust: " + ", ".join(h for h, ok in res["robust"].items() if not ok), text)
+            self.assertIn(f"H2 {analyse._z((res['H2']['ki'][1] - res['H2']['ki'][0]) / 2)}", text)  # halbe Breite
         finally:
             shutil.rmtree(cfg["_wurzel"], ignore_errors=True)
+
+
+# ---------------------------------------------------------------------------------------------- G5 Analysecode
+def _messwerte(cfg: dict, rng, effekt: dict, ausfall: dict | None = None, sd: float = 0.04) -> pd.DataFrame:
+    """Simulierte Kontexttabelle im Format von messwerte.csv (Hauptlauf): je Welt und Kontext NB, S0 und S+ mit
+    S+ - S0 ~ N(effekt[welt], sd); in SimKredit dazu die Korrelationen r:, die sich von S0 zu S+ im Mittel um
+    effekt['zug_p'] bzw. effekt['zug_k'] zur Alltagserwartung verschieben. ausfall: {(welt, arm): [kontexte]}."""
+    R, vorz = cfg["studie"]["kontexte_je_welt"], cfg["zusammenhaenge"]["simkredit"]
+    zeilen = []
+    for w in cfg["studie"]["welten"]:
+        basis = rng.normal(0.75, 0.03, R)
+        s0 = basis + rng.normal(0, 0.02, R)
+        auroc = {"nb": basis + rng.normal(0, 0.01, R), "s0": s0, "splus": s0 + effekt.get(w, 0) + rng.normal(0, sd, R)}
+        r = {}
+        if w.startswith("simkredit"):
+            r["s0"] = rng.normal(0, 0.1, (R, len(vorz)))
+            zug = effekt.get("zug_k" if w == "simkredit_k" else "zug_p", 0) + rng.normal(0, 0.05, r["s0"].shape)
+            r["splus"] = r["s0"] + np.array(list(vorz.values())) * zug
+        for b, u in auroc.items():
+            for i in range(R):
+                ok = i not in (ausfall or {}).get((w, b), [])
+                zeilen.append({"phase": "haupt", "welt": w, "kontext": i, "bedingung": b,
+                               "status": "ok" if ok else "ausfall", "auroc": u[i] if ok else np.nan,
+                               **({f"r:{it}": r[b][i, j] for j, it in enumerate(vorz)} if b in r else {})})
+    return pd.DataFrame(zeilen)
+
+
+class G5Analysecode(unittest.TestCase):
+    """Gate G5 (Konzept, Kapitel 10) auf simulierten Kontexttabellen; Toleranz: drei Simulationsstandardfehler."""
+    N = 500  # Wiederholungen je Szenario
+    SZENARIEN = {  # S+ - S0 je Welt und Zug zur Alltagserwartung in P und K; nicht genannt = 0
+        "kein Effekt": {},
+        "Nutzen nur in P": {"simkredit_p": 0.05},
+        "Schaden in K ohne Zug": {"simkredit_k": -0.05},
+        "eingebaute Effekte": {"adult": 0.06, "osi": 0.06, "simkredit_p": 0.06, "simkredit_k": -0.05,
+                               "zug_p": 0.03, "zug_k": 0.03},
+        "Abschwächung in P": {"simkredit_p": 0.06, "simkredit_k": -0.05, "zug_p": -0.03, "zug_k": 0.03},
+        "Zug ohne Schaden": {"simkredit_p": 0.05, "zug_k": 0.03},                             # bindet V-Bedingung (2)
+        "Schaden in P und K mit Zug": {"simkredit_p": -0.05, "simkredit_k": -0.05, "zug_k": 0.03}}  # bindet (1)
+
+    @classmethod
+    def setUpClass(cls):
+        cls.cfg = cfg = yaml.safe_load((HIER / "config.yaml").read_text(encoding="utf-8"))
+        cfg["studie"]["kontexte_je_welt"] = 20  # G5 prüft den Analysecode, nicht die Studiengröße (R = 15 nach G2)
+        rng, cls.erg = np.random.default_rng(2026), {}
+        for name, eff in cls.SZENARIEN.items():
+            theta1 = np.mean([eff.get(w, 0) for w in cfg["studie"]["plausible_welten"]])
+            theta2 = eff.get("simkredit_p", 0) - eff.get("simkredit_k", 0)
+            zeilen = []
+            for _ in range(cls.N):
+                m = _messwerte(cfg, rng, eff)
+                h = analyse.hypothesen(m, cfg)
+                v = analyse.vorwissen(m, cfg, h["H2"])
+                zeilen.append({**{k: h[k]["kategorie"] for k in ("H1", "H2", "H3")},
+                               "H1_deckt": h["H1"]["ki"][0] <= theta1 <= h["H1"]["ki"][1],
+                               "H2_deckt": h["H2"]["ki"][0] <= theta2 <= h["H2"]["ki"][1],
+                               "V": v["belegt"], "V_kat": v["kategorie"]})
+            cls.erg[name] = pd.DataFrame(zeilen)
+
+    @staticmethod
+    def toleranz(p, n):
+        return 3 * np.sqrt(p * (1 - p) / n)
+
+    def test_abdeckung_und_fehler_erster_art(self):
+        a, alle = self.cfg["auswertung"], pd.concat(self.erg.values())
+        for spalte, soll in (("H1_deckt", 1 - a["alpha_h1"]), ("H2_deckt", 1 - a["alpha_zweig"])):
+            self.assertLess(abs(alle[spalte].mean() - soll), self.toleranz(soll, len(alle)), spalte)
+        null = pd.concat([self.erg["kein Effekt"], self.erg["Schaden in K ohne Zug"]])  # H1: wahrer Effekt 0
+        self.assertLess(abs(1 - null["H1_deckt"].mean() - a["alpha_h1"]), self.toleranz(a["alpha_h1"], len(null)))
+
+    def test_v_regel(self):
+        a = self.cfg["auswertung"]["alpha_zweig"]
+        for name in ("kein Effekt", "Nutzen nur in P", "Schaden in K ohne Zug", "Zug ohne Schaden",
+                     "Schaden in P und K mit Zug"):  # ohne Vorwissensverzerrung
+            self.assertLessEqual(self.erg[name]["V"].mean(), a + self.toleranz(a, self.N), name)
+        self.assertGreaterEqual(self.erg["eingebaute Effekte"]["V"].mean(), 0.9)
+
+    def test_konsistenzpruefung(self):  # Z_P ganz unter 0: Abschwächung statt Zug zum Vorwissen nicht auszuschließen
+        self.assertGreaterEqual((self.erg["Abschwächung in P"]["V_kat"] == "eingeschränkt belegt").mean(), 0.9)
+        self.assertFalse((self.erg["eingebaute Effekte"]["V_kat"] == "eingeschränkt belegt").any())
+
+    def test_kategorien(self):
+        self.assertGreaterEqual((self.erg["kein Effekt"]["H1"] == "äquivalent").mean(), 0.9)
+        for h in ("H1", "H2", "H3"):
+            self.assertGreaterEqual((self.erg["eingebaute Effekte"][h] == "relevant positiv").mean(), 0.9, h)
+        self.assertNotIn("äquivalent", set(pd.concat(self.erg.values())["H2"]))  # für H2 keine Äquivalenz
+
+    def test_ausfallgrenzen_und_kontexte(self):
+        cfg, rng, R = self.cfg, np.random.default_rng(3), self.cfg["studie"]["kontexte_je_welt"]
+
+        def eingeschraenkt(ausfall):
+            t = analyse._tabelle(_messwerte(cfg, rng, {}, ausfall), "auroc")
+            return analyse.ausfaelle(t, cfg)["eingeschraenkt"]
+
+        self.assertFalse(eingeschraenkt({}))
+        self.assertFalse(eingeschraenkt({("adult", "splus"): [0, 1], ("adult", "s0"): [2]}))  # 2 je Zelle, Differenz 1
+        self.assertTrue(eingeschraenkt({("osi", "splus"): [0, 1, 2], ("osi", "s0"): [3, 4, 5]}))  # 3 in einer Zelle
+        self.assertTrue(eingeschraenkt({("simkredit_k", "splus"): [4, 9]}))  # Differenz 2
+        # H2 und V auf den Kontexten mit allen vier SimKredit-Läufen; unter S2 alle Kontexte, Z wie primär
+        m = _messwerte(cfg, rng, {}, {("simkredit_p", "splus"): [0, 1], ("simkredit_k", "s0"): [5]})
+        h, s2 = analyse.hypothesen(m, cfg), analyse.hypothesen(m, cfg, modus="s2")
+        v, v2 = analyse.vorwissen(m, cfg, h["H2"]), analyse.vorwissen(m, cfg, s2["H2"], "s2")
+        self.assertEqual([h["H2"]["n"], v["delta_K"]["n"], v["Z_K"]["n"], v["Z_P"]["n"]], [R - 3] * 4)
+        self.assertEqual([s2["H2"]["n"], v2["delta_K"]["n"], v2["Z_K"]["n"]], [R, R, R - 3])
+        self.assertEqual(v2["Z_K"]["wert"], v["Z_K"]["wert"])
+        self.assertEqual(v["kontexte"], R - 3)
+        a = cfg["auswertung"]
+        self.assertEqual([v[g]["alpha"] for g in ("delta_K", "Z_K", "Z_P", "delta_P")],
+                         [a["alpha_zweig"], a["alpha_zweig"], 0.05, 0.05])  # V-Regel 97,5 %, Konsistenzprüfung 95 %
+        # Paarung: Mit Δ_K = Δ_P - d, d = ±0,001 je Kontext, ist das H2-Intervall nur bei richtiger Paarung schmal;
+        # es liegt ganz in ±δ, trotzdem ist H2 nicht "äquivalent"
+        m = _messwerte(cfg, rng, {})
+        p, k = (m[m.welt == w].pivot(index="kontext", columns="bedingung", values="auroc")
+                for w in cfg["studie"]["gegenwelt"])
+        neu = (k["s0"] + p["splus"] - p["s0"]).to_numpy() - np.where(np.arange(R) % 2, 0.001, -0.001)
+        m.loc[(m.welt == "simkredit_k") & (m.bedingung == "splus"), "auroc"] = neu
+        h2 = analyse.hypothesen(m, cfg)["H2"]
+        self.assertLess(h2["se"], 0.001)
+        self.assertLess(max(abs(x) for x in h2["ki_tost"]), a["delta"])
+        self.assertEqual(h2["kategorie"], "inkonklusiv")
+
+    def test_kernaussagen(self):
+        """H2: Richtung, Intervall um 0 mit oberer Grenze, nicht schätzbar; V: die nicht nachgewiesene Bedingung."""
+        v = {"eingeschraenkt": False, "belegt": False, "geprueft": True,
+             "delta_K": {"ki": (-0.05, -0.01)}, "Z_K": {"ki": (-0.002, 0.03)}}
+        res = {"H1": {"kategorie": "inkonklusiv"}, "V": v, "H3": {"kategorie": "inkonklusiv"},
+               "ausfaelle": {"eingeschraenkt": False}, "lernerdivergenz": []}
+        for ki, kat, text in (((0.03, 0.09), "relevant positiv", "in der plausiblen Welt größer"),
+                              ((-0.09, -0.03), "relevant negativ", "also umgekehrt"),
+                              ((-0.01, 0.05), "inkonklusiv", "vereinbar mit Unterschieden bis +0,050 AUROC"),
+                              ((np.nan, np.nan), "nicht schätzbar", "nicht schätzbar")):
+            aussagen = analyse._aussagen({**res, "H2": {"ki": ki, "kategorie": kat}}, self.cfg)
+            self.assertIn(text, aussagen[1])
+        self.assertIn("nicht nachgewiesen (97,5-%-KI): Zug zum Vorwissen (Z_K > 0).", aussagen[2])
 
 
 # ---------------------------------------------------------------------------------------------- MLX-Logik

@@ -7,7 +7,7 @@ Liest ergebnisse/messwerte.csv und schreibt
 
 Konfirmatorisch (Konzept, Kapitel 3 und 9):
   H1  S+ - S0 gleichgewichtet über die plausiblen Welten (Welch-Satterthwaite), α = 0,05, Relevanzgrenze δ
-  H2  (S+ - S0)_P - (S+ - S0)_K, gepaart über Kontexte, α = 0,025                         Zweig A
+  H2  (S+ - S0)_P - (S+ - S0)_K, gepaart, α = 0,025, Relevanzgrenze δ, ohne Äquivalenz    Zweig A
   V   nur nach positivem H2: Δ_K < 0 und Z_K > 0 (je 97,5-%-KI); Konsistenz über Z_P       Zweig A
   H3  S+ - NB über die plausiblen Welten, α = 0,025, Relevanzgrenze δ                       Zweig B
 Explorativ (ohne Tests, nur Schätzer mit 95-%-KI): Lernkurven über n, Modell ohne Daten, Zusammenhänge.
@@ -130,9 +130,9 @@ def hypothesen(m: pd.DataFrame, cfg: dict, spalte: str = "auroc", modus: str = "
         return _arm(t, w, "splus", modus) - _arm(t, w, "s0", modus)
 
     h1 = schaetzer("H1", *gepoolt({w: delta(w) for w in st["plausible_welten"]}), a["alpha_h1"], a["delta"])
-    h2 = schaetzer("H2", *gepaart(delta(wp) - delta(wk)), a["alpha_zweig"])
-    h2["kategorie"] = ("positiv: Kontextabhängigkeit nachgewiesen" if h2["ki"][0] > 0 else
-                       "negativ" if h2["ki"][1] < 0 else "nicht nachgewiesen")
+    h2 = schaetzer("H2", *gepaart(delta(wp) - delta(wk)), a["alpha_zweig"], a["delta"])
+    if h2["kategorie"] == "äquivalent":  # für H2 wird keine Äquivalenz beansprucht (Konzept, Kapitel 9)
+        h2["kategorie"] = "inkonklusiv"
     h3 = schaetzer("H3", *gepoolt({w: _arm(t, w, "splus", modus) - t.loc[w].sort_index()["nb"].to_numpy(float)
                                    for w in st["plausible_welten"]}), a["alpha_zweig"], a["delta"])
     return {"H1": h1, "H2": h2, "H3": h3}
@@ -157,6 +157,29 @@ def zug(m: pd.DataFrame, cfg: dict, welt: str, phase: str = "haupt", n: int | No
     return np.array(out, float)
 
 
+def vorwissen(m: pd.DataFrame, cfg: dict, h2: dict, modus: str = "vollstaendig") -> dict:
+    """V nach positivem H2: Δ_K < 0 und Z_K > 0 (je 97,5-%-KI); eingeschränkt belegt, wenn das 95-%-KI von Z_P ganz
+    unter 0 liegt. Kontexte wie H2: alle vier SimKredit-Läufe gelungen. Unter S2 gehen Δ_P und Δ_K mit NB-Ersatz über
+    alle Kontexte ein; Z entsteht nur aus gelungenen Läufen und bleibt wie in der Primäranalyse."""
+    a = cfg["auswertung"]
+    wp, wk = cfg["studie"]["gegenwelt"]
+    t = _tabelle(m, "auroc")
+    d_p, d_k = (_arm(t, w, "splus", modus) - _arm(t, w, "s0", modus) for w in (wp, wk))
+    voll = np.isfinite(sum(_arm(t, w, arm) for w in (wp, wk) for arm in ("splus", "s0")))
+    k = np.isfinite(d_p + d_k)  # primär gleich voll, unter S2 alle Kontexte
+    e_dk = schaetzer("Δ_K", *gepaart(d_k[k]), a["alpha_zweig"])
+    e_zk = schaetzer("Z_K", *gepaart(zug(m, cfg, wk)[voll]), a["alpha_zweig"])
+    e_zp = schaetzer("Z_P", *gepaart(zug(m, cfg, wp)[voll]), 0.05)
+    geprueft = bool(h2["ki"][0] > 0)
+    belegt = bool(geprueft and e_dk["ki"][1] < 0 and e_zk["ki"][0] > 0)
+    eingeschraenkt = bool(belegt and e_zp["ki"][1] < 0)
+    kat = ("eingeschränkt belegt" if eingeschraenkt else "belegt" if belegt else
+           "nicht belegt" if geprueft else "nicht geprüft")
+    return {"geprueft": geprueft, "belegt": belegt, "eingeschraenkt": eingeschraenkt, "kategorie": kat,
+            "kontexte": int(voll.sum()), "delta_K": e_dk, "Z_K": e_zk, "Z_P": e_zp,
+            "delta_P": schaetzer("Δ_P", *gepaart(d_p[k]), 0.05)}
+
+
 def ausfaelle(t: pd.DataFrame, cfg: dict) -> dict:
     a = cfg["auswertung"]
     zellen, hinweise = {}, []
@@ -176,20 +199,16 @@ def analysiere(cfg: dict) -> dict:
     res: dict = {"stand": datetime.now().strftime("%d.%m.%Y %H:%M"),
                  "einstellungen": {"delta": a["delta"], "alpha_h1": a["alpha_h1"], "alpha_zweig": a["alpha_zweig"]}}
     res.update(hypothesen(m, cfg))
+    res["V"] = vorwissen(m, cfg, res["H2"])
     t = _tabelle(m, "auroc")
-    d_p = _arm(t, wp, "splus") - _arm(t, wp, "s0")
-    d_k = _arm(t, wk, "splus") - _arm(t, wk, "s0")
-    e_dk = schaetzer("Δ_K", *gepaart(d_k), a["alpha_zweig"])
-    e_zk = schaetzer("Z_K", *gepaart(zug(m, cfg, wk)), a["alpha_zweig"])
-    e_zp = schaetzer("Z_P", *gepaart(zug(m, cfg, wp)), 0.05)
-    geprueft = bool(res["H2"]["ki"][0] > 0)
-    belegt = bool(geprueft and e_dk["ki"][1] < 0 and e_zk["ki"][0] > 0)
-    res["V"] = {"geprueft": geprueft, "belegt": belegt, "eingeschraenkt": bool(belegt and e_zp["ki"][1] < 0),
-                "delta_K": e_dk, "Z_K": e_zk, "Z_P": e_zp, "delta_P": schaetzer("Δ_P", *gepaart(d_p), 0.05)}
     res["je_lerner"] = {"LR": hypothesen(m, cfg, "auroc_lr"), "RF": hypothesen(m, cfg, "auroc_rf")}
     res["lernerdivergenz"] = [h for h in ("H1", "H2", "H3") if _divergent(res["je_lerner"], h, a["delta"] / 2)]
-    res["sensitiv"] = {"S2: Ausfall durch NB ersetzt": hypothesen(m, cfg, "auroc", "s2"),
+    s2 = hypothesen(m, cfg, "auroc", "s2")
+    s2["V"] = vorwissen(m, cfg, s2["H2"], "s2")
+    res["sensitiv"] = {"S2: Ausfall durch NB ersetzt": s2,
                        "S5: ohne exakte Kopien": hypothesen(m, cfg, "auroc_ohne_kopien")}
+    # robust gegenüber Ausfällen: Primäranalyse und S2 ergeben dieselbe Kategorie (Konzept, Kapitel 9)
+    res["robust"] = {h: res[h]["kategorie"] == s2[h]["kategorie"] for h in ("H1", "H2", "H3", "V")}
     res["ausfaelle"] = ausfaelle(t, cfg)
     res["welten"] = _welten(m, t, cfg)
     res["lernbarkeit"] = {c: {"P": _mittel_sd(t.loc[wp][c]), "K": _mittel_sd(t.loc[wk][c]),
@@ -324,25 +343,39 @@ def _aussagen(res: dict, cfg: dict) -> list[str]:
                    f"ausgeschlossen (±{_z(d, 2)}).")
     elif c1 == "inkonklusiv":
         out.append("**Semantikeffekt (H1):** inkonklusiv – weder ein Effekt noch seine Abwesenheit ist belegt.")
+    elif c1 == "nicht schätzbar":
+        out.append("**Semantikeffekt (H1):** nicht schätzbar (zu wenige vollständige Paare in einer Welt).")
     else:
         out.append(f"**Semantikeffekt (H1):** {c1} ({_z(res['H1']['wert'], 3, True)} AUROC, "
                    f"95-%-KI {_ki_text(res['H1']['ki'])}).")
+    h2 = res["H2"]
     out.append("**Kontextabhängigkeit (H2):** " + (
-        "Der Effekt echter Namen ist in der plausiblen Welt größer als in der Gegenwelt – allein noch kein Beleg "
-        "für ein Überschreiben der Daten (siehe V)." if res["H2"]["ki"][0] > 0 else
-        f"nicht nachgewiesen; vereinbar mit Unterschieden bis {_z(res['H2']['ki'][1], 3, True)} AUROC."))
+        "nicht schätzbar (weniger als zwei Kontexte mit allen vier gelungenen SimKredit-Läufen)."
+        if h2["kategorie"] == "nicht schätzbar" else
+        f"{h2['kategorie']}: Der Effekt echter Namen ist in der plausiblen Welt größer als in der Gegenwelt – allein "
+        "noch kein Beleg für ein Überschreiben der Daten (siehe V)." if h2["ki"][0] > 0 else
+        f"{h2['kategorie']}, also umgekehrt: Der Effekt echter Namen ist in der Gegenwelt größer als in der "
+        "plausiblen Welt (V nicht geprüft)." if h2["ki"][1] < 0 else
+        f"nicht nachgewiesen; vereinbar mit Unterschieden bis {_z(h2['ki'][1], 3, True)} AUROC."))
     v = res["V"]
+    fehlt = [b for b, ok in (("Schaden in K (Δ_K < 0)", v["delta_K"]["ki"][1] < 0),
+                             ("Zug zum Vorwissen (Z_K > 0)", v["Z_K"]["ki"][0] > 0)) if not ok]
     out.append("**Vorwissensverzerrung (V):** " + (
         "nur eingeschränkt belegt – die Regel ist erfüllt, aber Z_P liegt unter 0 (Abschwächung statt Zug zum "
         "Vorwissen nicht auszuschließen)." if v["eingeschraenkt"] else
         "belegt für diese kalibrierte Gegenwelt: Echte Namen schaden dort, und die erzeugten Zusammenhänge "
         "verschieben sich gegenüber S0 zum Alltagswissen." if v["belegt"] else
-        "nicht belegt – Δ_K < 0 oder Z_K > 0 ist nicht erfüllt." if v["geprueft"] else
+        f"nicht belegt – nicht nachgewiesen (97,5-%-KI): {' und '.join(fehlt)}." if v["geprueft"] else
         "nicht geprüft (feste Reihenfolge: H2 nicht positiv)."))
     c3 = res["H3"]["kategorie"]
     out.append("**Mehrwert gegenüber NB (H3):** " + ("kein praktisch relevanter Unterschied (äquivalent)."
                                                     if c3 == "äquivalent" else f"{c3}."))
-    if res["ausfaelle"]["eingeschraenkt"]:
+    if res["ausfaelle"]["eingeschraenkt"]:  # Aussagen nur, wo Primäranalyse und S2 übereinstimmen (Konzept, Kap. 9)
+        s2 = res["sensitiv"]["S2: Ausfall durch NB ersetzt"]
+        for i, h in enumerate(("H1", "H2", "V", "H3")):  # Reihenfolge der Aussagen oben
+            if not res["robust"][h]:
+                titel = out[i][:out[i].index(":**") + 3]
+                out[i] = f"{titel} keine Aussage – Primäranalyse „{res[h]['kategorie']}“, S2 „{s2[h]['kategorie']}“."
         out.append("**Hinweis Ausfälle:** " + "; ".join(res["ausfaelle"]["hinweise"]) +
                    " – Aussagen nur, wo Primäranalyse und S2 übereinstimmen.")
     if res["lernerdivergenz"]:
@@ -386,7 +419,9 @@ def schreibe_bericht(res: dict, cfg: dict) -> None:
     tab = [{"Welt": NAMEN[w], **{BED[c]: _z(v[c]["mittel"]) for c in BED},
             "Δ = S+ − S0": _z(v["delta"]["wert"], 3, True), "95-%-KI": _ki_text(v["delta"]["ki"]),
             "n": v["delta"]["n"]} for w, v in res["welten"].items()]
-    L += _md(pd.DataFrame(tab)) + ["", f"![Semantikeffekt je Welt]({abb[0]})", ""]
+    L += _md(pd.DataFrame(tab)) + ["", "Holdout-Status: Adult und Online Shoppers – Unabhängigkeit von den Testzeilen "
+                                   "der Vorarbeiten nicht belegbar (diese sind verloren); SimKredit – neuer Seed, "
+                                   "unbelastet.", "", f"![Semantikeffekt je Welt]({abb[0]})", ""]
     L += ["## 2 Hypothesen", "", "| | Schätzer | KI (1−α) | KI (1−2α) | α | Ergebnis | n |",
           "|---|---|---|---|---|---|---|"]
     for h in ("H1", "H2", "H3"):
@@ -394,36 +429,49 @@ def schreibe_bericht(res: dict, cfg: dict) -> None:
         n = "/".join(map(str, e["n"].values())) if isinstance(e["n"], dict) else e["n"]
         L.append(f"| {h} | {_z(e['wert'], 3, True)} | {_ki_text(e['ki'])} | {_ki_text(e['ki_tost'])} | "
                  f"{_z(e['alpha'], 3)} | {e['kategorie']} | {n} |")
+    if res["ausfaelle"]["eingeschraenkt"]:
+        nicht = [h for h, ok in res["robust"].items() if not ok]
+        L += ["", "**Ausfallgrenzen überschritten:** Aussagen nur, wo Primäranalyse und S2 dieselbe Kategorie ergeben "
+                  f"(Abschnitt 3); nicht robust: {', '.join(nicht) if nicht else 'keine'}."]
     v = res["V"]
     L += ["", f"**V (Vorwissensverzerrung):** geprüft = {'ja' if v['geprueft'] else 'nein'}, belegt = "
               f"{'ja' if v['belegt'] else 'nein'}{' (eingeschränkt)' if v['eingeschraenkt'] else ''}. "
-              f"Regel: H2 > 0, Δ_K < 0 und Z_K > 0 (je 97,5-%-KI).", "",
-          f"- Δ_K = {_z(v['delta_K']['wert'], 3, True)} {_ki_text(v['delta_K']['ki'])} (97,5 %)",
-          f"- Z_K = {_z(v['Z_K']['wert'], 3, True)} {_ki_text(v['Z_K']['ki'])} (97,5 %)",
-          f"- Z_P = {_z(v['Z_P']['wert'], 3, True)} {_ki_text(v['Z_P']['ki'])} (95 %, Konsistenzprüfung)",
-          f"- Δ_P = {_z(v['delta_P']['wert'], 3, True)} {_ki_text(v['delta_P']['ki'])} (95 %, beschreibend)", "",
+              "Regel: H2 > 0, Δ_K < 0 und Z_K > 0 (je 97,5-%-KI). Kontexte, in denen alle vier SimKredit-Läufe "
+              f"gelungen sind: {v['kontexte']} von {cfg['studie']['kontexte_je_welt']}.", "",
+          f"- Δ_K = {_z(v['delta_K']['wert'], 3, True)} {_ki_text(v['delta_K']['ki'])} (97,5 %, "
+          f"n = {v['delta_K']['n']})",
+          f"- Z_K = {_z(v['Z_K']['wert'], 3, True)} {_ki_text(v['Z_K']['ki'])} (97,5 %, n = {v['Z_K']['n']})",
+          f"- Z_P = {_z(v['Z_P']['wert'], 3, True)} {_ki_text(v['Z_P']['ki'])} (95 %, Konsistenzprüfung, "
+          f"n = {v['Z_P']['n']})",
+          f"- Δ_P = {_z(v['delta_P']['wert'], 3, True)} {_ki_text(v['delta_P']['ki'])} (95 %, beschreibend, "
+          f"n = {v['delta_P']['n']})", "",
           f"![Gegenwelt]({abb[1]})", ""]
-    L += ["## 3 Robustheit", "", "| Variante | H1 | H2 | H3 |", "|---|---|---|---|"]
+    L += ["## 3 Robustheit", "", "| Variante | H1 | H2 | H3 | V |", "|---|---|---|---|---|"]
     varianten = {"Primär (Mittel LR/RF)": res, "nur logistische Regression": res["je_lerner"]["LR"],
                  "nur Random Forest": res["je_lerner"]["RF"], **res["sensitiv"]}
     for name, r in varianten.items():
         zellen = [f"{_z(r[h]['wert'], 3, True)} {_ki_text(r[h]['ki'])}<br>{r[h]['kategorie']}"
                   for h in ("H1", "H2", "H3")]
+        zellen.append(f"Δ_K {_z(r['V']['delta_K']['wert'], 3, True)} {_ki_text(r['V']['delta_K']['ki'])}<br>"
+                      f"{r['V']['kategorie']}" if "V" in r else "–")
         L.append(f"| {name} | " + " | ".join(zellen) + " |")
     f = res["ausfaelle"]
     je_welt = ", ".join(f"{NAMEN[w]} {c['splus']} / {c['s0']}" for w, c in f["zellen"].items())
     grenzen = ("Grenzen eingehalten." if not f["eingeschraenkt"] else
-               f"**Grenzen überschritten:** {'; '.join(f['hinweise'])}")
-    L += ["", f"Ausfälle je Welt (S+ / S0): {je_welt}. {grenzen}", ""]
+               f"**Grenzen überschritten:** {'; '.join(f['hinweise'])}.")
+    robust = ", ".join(f"{h} {'ja' if ok else 'nein'}" for h, ok in res["robust"].items())
+    L += ["", f"Ausfälle je Welt (S+ / S0): {je_welt}. {grenzen} Robust gegenüber Ausfällen (gleiche Kategorie wie "
+              f"unter S2; bei V ändert S2 nur H2 und Δ_K): {robust}.", ""]
     lb = res["lernbarkeit"]
     L += ["## 4 Lernbarkeit der Gegenwelt und erreichte Präzision", "",
-          f"REAL: P {_z(lb['real']['P']['mittel'])} / K {_z(lb['real']['K']['mittel'])}, Differenz "
-          f"{_z(lb['real']['P_minus_K']['wert'], 3, True)} {_ki_text(lb['real']['P_minus_K']['ki'])} · NB: P "
-          f"{_z(lb['nb']['P']['mittel'])} / K {_z(lb['nb']['K']['mittel'])}, Differenz "
-          f"{_z(lb['nb']['P_minus_K']['wert'], 3, True)} {_ki_text(lb['nb']['P_minus_K']['ki'])}", "",
+          " · ".join(f"{BED[c]}: P {_z(lb[c]['P']['mittel'])} (SD {_z(lb[c]['P']['sd'])}) / K "
+                     f"{_z(lb[c]['K']['mittel'])} (SD {_z(lb[c]['K']['sd'])}), Differenz "
+                     f"{_z(lb[c]['P_minus_K']['wert'], 3, True)}, 95-%-KI {_ki_text(lb[c]['P_minus_K']['ki'])}"
+                     for c in ("real", "nb")), "",
           "Streuung von Δ je Welt (SD über Kontexte): " + ", ".join(f"{NAMEN[w]} {_z(v['sd_delta'])}"
                                                                      for w, v in res["welten"].items())
-          + f" · halbe Breite des H1-Intervalls: {_z((res['H1']['ki'][1] - res['H1']['ki'][0]) / 2)}", ""]
+          + " · halbe Breite der (1−α)-Intervalle: "
+          + ", ".join(f"{h} {_z((res[h]['ki'][1] - res[h]['ki'][0]) / 2)}" for h in ("H1", "H2", "H3")), ""]
     dg = res["diagnosen"].reset_index()
     dg = pd.DataFrame({"Welt": dg.welt.map(NAMEN), "Arm": dg.bedingung.map(BED),
                        "gültige Zeilen": dg.gueltig_quote.map(_p), "Tokens je Zeile": dg.tokens_je_zeile.map(

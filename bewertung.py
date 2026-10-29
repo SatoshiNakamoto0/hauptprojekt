@@ -5,7 +5,8 @@ Ergebnis: ergebnisse/messwerte.csv mit einer Zeile je synthetischem Datensatz od
   status                                         ok, ausfall oder fehlt
   auroc, auroc_lr, auroc_rf                      TSTR auf dem Holdout; auroc = Mittel aus LR und RF
   auroc_ohne_kopien                              wie auroc, Lerner ohne exakte Kopien von Prompt-Zeilen (S5)
-  kopien, duplikate, praevalenz, praevalenz_prompt, gueltig_quote, tokens_je_zeile, aufrufe, minuten
+  lr_konvergiert                                 logistische Regression ohne Konvergenzwarnung (NB: alle Ziehungen)
+  n_zeilen, kopien, duplikate, praevalenz, praevalenz_prompt, gueltig_quote, tokens_je_zeile, aufrufe, minuten
   r:<zusammenhang>                               Korrelation von Merkmal bzw. Indikator mit dem Ziel
 """
 from __future__ import annotations
@@ -16,6 +17,7 @@ import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from sklearn.pipeline import Pipeline
@@ -52,10 +54,10 @@ def nb_stichprobe(train: pd.DataFrame, spalten, m: int, seed: int) -> pd.DataFra
 
 
 def tstr(train: pd.DataFrame, test: pd.DataFrame, spalten, cfg: dict) -> dict:
-    """Train on synthetic, test on real. Nur eine Klasse im Training: konstanter Prädiktor (AUROC 0,5)."""
+    """Train on synthetic, test on real. Nur eine Klasse im Training: konstanter Prädiktor (AUROC 0,5, kein Fit)."""
     y = train[ZIEL].to_numpy(int)
     if len(train) == 0 or len(np.unique(y)) < 2:
-        return {"auroc_lr": 0.5, "auroc_rf": 0.5}
+        return {"auroc_lr": 0.5, "auroc_rf": 0.5, "lr_konvergiert": True}
     num = [n for n, t, _ in spalten if t != "cat"]
     kat = [n for n, t, _ in spalten if t == "cat"]
 
@@ -72,9 +74,11 @@ def tstr(train: pd.DataFrame, test: pd.DataFrame, spalten, cfg: dict) -> dict:
     X, Xt = train[num + kat], test[num + kat]
     out = {}
     for name, modell in lerner.items():
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
+        with warnings.catch_warnings(record=True) as meldungen:
+            warnings.simplefilter("always")
             modell.fit(X, y)
+        if name == "lr":  # Konvergenzstatus wird protokolliert (Konzept, Kapitel 8)
+            out["lr_konvergiert"] = not any(issubclass(w.category, ConvergenceWarning) for w in meldungen)
         out[f"auroc_{name}"] = float(roc_auc_score(test[ZIEL].to_numpy(int), modell.predict_proba(Xt)[:, 1]))
     return out
 
@@ -111,7 +115,8 @@ def _referenzen(cfg, kopf: dict, train, test, spalten, items, n_synth: int) -> l
     nb = [tstr(nb_stichprobe(train, spalten, n_synth, cfg["seeds"]["nb"] + k), test, spalten, cfg)
           for k in range(cfg["studie"]["nb_ziehungen"])]
     zeilen.append({**kopf, "bedingung": "nb", "status": "ok",
-                   **{k: float(np.mean([d[k] for d in nb])) for k in ("auroc_lr", "auroc_rf")}})
+                   **{k: float(np.mean([d[k] for d in nb])) for k in ("auroc_lr", "auroc_rf")},
+                   "lr_konvergiert": all(d["lr_konvergiert"] for d in nb)})
     for z in zeilen:
         z["auroc"] = (z["auroc_lr"] + z["auroc_rf"]) / 2
         z["auroc_ohne_kopien"] = z["auroc"]
@@ -144,11 +149,15 @@ def _arm(cfg, kopf: dict, phase: str, lauf: str, status: pd.DataFrame, prompt, t
 
 def bewerte(cfg: dict, ausgabe=print) -> pd.DataFrame:
     st, ex = cfg["studie"], cfg["explorativ"]
+    geplant = {it["lauf"] for it in plan(cfg, "haupt")}
+    offen = geplant - set(lies_status({**cfg, "_probelauf": False}, "haupt")["lauf"])  # Holdouts immer in daten/
+    if offen:
+        raise RuntimeError(f"Noch {len(offen)} Läufe des echten Hauptlaufs offen – bewertet wird erst danach (keine "
+                           "Zwischenauswertung; auch --ersatzmodell liest die echten Holdouts).")
     haupt = lies_status(cfg, "haupt")
-    fehlend = len(plan(cfg, "haupt")) - haupt["lauf"].nunique()
-    if fehlend > 0:
-        raise RuntimeError(f"Noch {fehlend} Läufe offen – bewertet wird erst nach dem kompletten Hauptlauf "
-                           "(keine Zwischenauswertung).")
+    offen = geplant - set(haupt["lauf"])  # nur im Probelauf ein anderer Stand als oben
+    if offen:
+        raise RuntimeError(f"Noch {len(offen)} Läufe des Probelaufs offen.")
     expl = lies_status(cfg, "explorativ")
     zeilen = []
     for welt in st["welten"]:
@@ -169,8 +178,8 @@ def bewerte(cfg: dict, ausgabe=print) -> pd.DataFrame:
         ausgabe(f"explorativ: {len(expl)} Läufe bewertet")
     df = pd.DataFrame(zeilen)
     vorne = ["phase", "welt", "kontext", "n_beispiele", "bedingung", "status", "auroc", "auroc_lr", "auroc_rf",
-             "auroc_ohne_kopien", "n_zeilen", "kopien", "duplikate", "praevalenz", "praevalenz_prompt",
-             "gueltig_quote", "tokens_je_zeile", "aufrufe", "minuten"]
+             "auroc_ohne_kopien", "lr_konvergiert", "n_zeilen", "kopien", "duplikate", "praevalenz",
+             "praevalenz_prompt", "gueltig_quote", "tokens_je_zeile", "aufrufe", "minuten"]
     df = df[[c for c in vorne if c in df] + sorted(c for c in df if c not in vorne)]
     ziel = pfad(cfg, "ergebnisse", "messwerte.csv")
     ziel.parent.mkdir(parents=True, exist_ok=True)

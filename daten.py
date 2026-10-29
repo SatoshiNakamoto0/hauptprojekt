@@ -318,7 +318,8 @@ def _s0_codes(cfg: dict, tabellen: dict[str, pd.DataFrame]) -> pd.DataFrame:
 
 def bereite_vor(cfg: dict, ausgabe=print) -> None:
     """Rohdaten holen und daten/ vollständig schreiben."""
-    if pfad(cfg, "laeufe", "haupt", "status.csv").exists():
+    # daten/ ist auch im Probelauf das echte: Der echte Hauptlauf sperrt immer, ein Probelauf nur sich selbst
+    if any(pfad(c, "laeufe", "haupt", "status.csv").exists() for c in (cfg, {**cfg, "_probelauf": False})):
         raise RuntimeError("Der Hauptlauf hat begonnen – Daten und Kontexte bleiben unverändert.")
     lade_herunter(cfg, ausgabe)
     ziel = pfad(cfg, "daten")

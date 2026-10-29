@@ -3,9 +3,9 @@
 Unverändert bleiben Forschungsfrage, Hypothesen (H1, H2 → V, H3), Outcome (TSTR-AUROC, Mittel aus LR und RF),
 δ = 0,02, α-Aufteilung, die vier Welten, die Arme S+ und S0, 100 Beispielzeilen, 500 Zeilen je Lauf, 20 Kontexte
 je Welt, Modell, Sampling-Parameter, Prompt und Ausfallregeln. Geändert wurde, was keine Aussage trägt oder nicht
-mehr umsetzbar ist. Neu ist ein explorativer Teil.
+mehr umsetzbar ist; präzisiert wurde, was das Konzept offenlässt. Neu ist ein explorativer Teil.
 
-## A Gestrichen oder vereinfacht (vor dem Freeze)
+## A Gestrichen, vereinfacht oder präzisiert (vor dem Freeze)
 
 | Bereich | Konzept | jetzt | Begründung |
 |---|---|---|---|
@@ -17,11 +17,13 @@ mehr umsetzbar ist. Neu ist ein explorativer Teil.
 | NULL-Referenz | 10 Ziehungen je Kontext | entfällt | Reine Diagnose ohne Hypothese. Die Rolle „Generator ohne Information“ übernimmt S0 ohne Beispielzeilen im explorativen Teil. |
 | Diagnosen | D1–D7 | D1 (Gültigkeit, Tokens, Aufrufe), D2 (exakte Kopien, Duplikate), D3 (Prävalenz), D5a (Zusammenhänge mit Zug Z) | Gestrichen: Beinahe-Kopien, D4 (Annäherung an die Population), D5b (LR-Projektion, nur Arbeitsmodell), D6 (keine Nullerwartung), D7 (Zufallstreffer bei groben Merkmalen nicht von Erinnerung zu trennen). |
 | Sensitivitäten | S1–S6 | S2 (Ausfall → NB), S3 (LR und RF getrennt), S5 (ohne exakte Kopien) | Gestrichen: S1 (hypothetisches 0,5-Szenario), S4 (Average Precision), S6 (Bootstrap statt t-Intervall). |
+| Sekundäre Outcomes | AUPRC, AUROC je Lerner, Erfolgsquote (Kap. 8) | AUROC je Lerner (S3) und Erfolgsquote (D1); AUPRC entfällt | Mit S4 entfällt die einzige vorab festgelegte Verwendung; keine Hypothese stützt sich auf AUPRC. |
 | Fortsetzen nach Abbruch | mitten im Lauf | fertige Läufe werden übersprungen, ein abgebrochener Lauf beginnt neu | Gleiche Seeds ergeben dasselbe Ergebnis; verloren geht höchstens ein Lauf (≈ 15 min). |
 | Präfix-Cache | trim, copy, none, auto | trim, sonst ohne Cache | Der Selbsttest prüft den Rückschnitt über den Determinismus. |
 | Umfang des Codes | 24 Module, 7 Testdateien, 3 Konfigurationsdateien | 5 Module, 1 Testdatei, 1 Konfiguration | Überblick und Nachvollziehbarkeit. |
 | S0-Codes | feste Tabelle (Anhang B, Seed 20261011) | je Spalte zufällig aus Seed 20261011 gezogen, ohne Fixpunkt: kein Code entspricht der alphabetischen Position seiner Kategorie (`daten/s0_codes.csv`) | Die Codes sollen die echten Namen auch nicht über deren alphabetische Reihenfolge verraten; die feste Tabelle hatte Fixpunkte (etwa sex: Female c1, Male c2). |
 | Gültige Zeile | endliche Zahlen | endliche Zahlen mit Betrag unter 10³⁸, sonst ungültig (Grund „zahl“); für beide Arme gleich | Größere Werte kann der Random Forest (float32) nicht verarbeiten; `bewerten` bräche sonst nach dem Hauptlauf ab. Kein Clipping: Die Zeile wird verworfen, nicht verändert. |
+| S2 für V | S2 ersetzt einen Ausfall durch Ū(NB) des Kontexts; wie V unter S2 entsteht, ist offen | V auch unter S2: H2, Δ_P und Δ_K mit NB-Ersatz über alle Kontexte; Z_K und Z_P wie primär (Kontexte, in denen alle vier SimKredit-Läufe gelungen sind). S2 verändert bei V also die Bedingungen H2 > 0 und Δ_K < 0. Der Bericht zeigt je Aussage (H1–H3, V), ob Primäranalyse und S2 dieselbe Kategorie ergeben (für V: belegt, eingeschränkt belegt, nicht belegt, nicht geprüft); bei überschrittenen Ausfallgrenzen ersetzt er abweichende Aussagen durch „keine Aussage“ mit beiden Kategorien | Die Ausfallregel (Aussagen nur, wo Primäranalyse und S2 übereinstimmen) braucht für V einen S2-Wert. Z misst die Verschiebung von S0 zu S+ zwischen zwei gelungenen LLM-Läufen; ein NB-Ersatz ist dafür nicht möglich. Z bleibt auf denselben Kontexten wie primär, damit S2 bei V allein den NB-Ersatz prüft. |
 
 ## B Neu: explorativer Teil
 
