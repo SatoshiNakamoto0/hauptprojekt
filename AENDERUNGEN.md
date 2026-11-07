@@ -39,6 +39,7 @@ Läuft nach dem Hauptlauf und ändert an der konfirmatorischen Auswertung nichts
 
 ## C Abweichungen nach dem Freeze
 
-| Datum | Änderung | Grund | betroffene Läufe |
-|---|---|---|---|
-| | | | |
+Keine. Seit dem Freeze (Tag `freeze`) haben sich nur die Ergebnisse (`laeufe/`, `ergebnisse/`) und die
+Dokumentation geändert; Code, Konfiguration, Daten, Prompt, Seeds und Modell sind unverändert (`git diff freeze`).
+Die Spalte `modell` in `laeufe/*/status.csv` belegt das Modell je Lauf. Unterbrochene Läufe begannen nach der
+Fortsetzen-Regel aus Teil A neu (im Hauptlauf 7); kein Lauf fiel aus.
