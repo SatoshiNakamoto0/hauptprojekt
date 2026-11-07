@@ -1,0 +1,1720 @@
+{
+  "stand": "07.11.2026 11:39",
+  "einstellungen": {
+    "delta": 0.02,
+    "alpha_h1": 0.05,
+    "alpha_zweig": 0.025
+  },
+  "H1": {
+    "name": "H1",
+    "wert": 0.067279,
+    "se": 0.012893,
+    "df": 26.446393,
+    "n": {
+      "adult": 20,
+      "osi": 20,
+      "simkredit_p": 20
+    },
+    "alpha": 0.05,
+    "ki": [
+      0.040799,
+      0.093758
+    ],
+    "ki_tost": [
+      0.045302,
+      0.089255
+    ],
+    "kategorie": "relevant positiv"
+  },
+  "H2": {
+    "name": "H2",
+    "wert": 0.015697,
+    "se": 0.026455,
+    "df": 19.0,
+    "n": 20,
+    "alpha": 0.025,
+    "ki": [
+      -0.04868,
+      0.080074
+    ],
+    "ki_tost": [
+      -0.039674,
+      0.071068
+    ],
+    "kategorie": "inkonklusiv"
+  },
+  "H3": {
+    "name": "H3",
+    "wert": -0.054822,
+    "se": 0.010431,
+    "df": 22.083846,
+    "n": {
+      "adult": 20,
+      "osi": 20,
+      "simkredit_p": 20
+    },
+    "alpha": 0.025,
+    "ki": [
+      -0.079906,
+      -0.029738
+    ],
+    "ki_tost": [
+      -0.076449,
+      -0.033195
+    ],
+    "kategorie": "relevant negativ"
+  },
+  "V": {
+    "geprueft": false,
+    "belegt": false,
+    "eingeschraenkt": false,
+    "kategorie": "nicht geprüft",
+    "kontexte": 20,
+    "delta_K": {
+      "name": "Δ_K",
+      "wert": 0.026388,
+      "se": 0.024803,
+      "df": 19.0,
+      "n": 20,
+      "alpha": 0.025,
+      "ki": [
+        -0.033969,
+        0.086745
+      ],
+      "ki_tost": [
+        -0.025526,
+        0.078302
+      ],
+      "kategorie": "nicht von 0 verschieden"
+    },
+    "Z_K": {
+      "name": "Z_K",
+      "wert": -0.028574,
+      "se": 0.01447,
+      "df": 15.0,
+      "n": 16,
+      "alpha": 0.025,
+      "ki": [
+        -0.064602,
+        0.007454
+      ],
+      "ki_tost": [
+        -0.059415,
+        0.002267
+      ],
+      "kategorie": "nicht von 0 verschieden"
+    },
+    "Z_P": {
+      "name": "Z_P",
+      "wert": 0.20079,
+      "se": 0.024331,
+      "df": 19.0,
+      "n": 20,
+      "alpha": 0.05,
+      "ki": [
+        0.149865,
+        0.251716
+      ],
+      "ki_tost": [
+        0.158719,
+        0.242862
+      ],
+      "kategorie": "positiv"
+    },
+    "delta_P": {
+      "name": "Δ_P",
+      "wert": 0.042085,
+      "se": 0.009926,
+      "df": 19.0,
+      "n": 20,
+      "alpha": 0.05,
+      "ki": [
+        0.021309,
+        0.062861
+      ],
+      "ki_tost": [
+        0.024921,
+        0.059249
+      ],
+      "kategorie": "positiv"
+    }
+  },
+  "je_lerner": {
+    "LR": {
+      "H1": {
+        "name": "H1",
+        "wert": 0.06174,
+        "se": 0.013328,
+        "df": 30.399035,
+        "n": {
+          "adult": 20,
+          "osi": 20,
+          "simkredit_p": 20
+        },
+        "alpha": 0.05,
+        "ki": [
+          0.034535,
+          0.088945
+        ],
+        "ki_tost": [
+          0.039128,
+          0.084352
+        ],
+        "kategorie": "relevant positiv"
+      },
+      "H2": {
+        "name": "H2",
+        "wert": 0.006076,
+        "se": 0.034594,
+        "df": 19.0,
+        "n": 20,
+        "alpha": 0.025,
+        "ki": [
+          -0.078107,
+          0.090259
+        ],
+        "ki_tost": [
+          -0.066331,
+          0.078482
+        ],
+        "kategorie": "inkonklusiv"
+      },
+      "H3": {
+        "name": "H3",
+        "wert": -0.051456,
+        "se": 0.010771,
+        "df": 23.018556,
+        "n": {
+          "adult": 20,
+          "osi": 20,
+          "simkredit_p": 20
+        },
+        "alpha": 0.025,
+        "ki": [
+          -0.077283,
+          -0.025629
+        ],
+        "ki_tost": [
+          -0.073737,
+          -0.029174
+        ],
+        "kategorie": "relevant negativ"
+      }
+    },
+    "RF": {
+      "H1": {
+        "name": "H1",
+        "wert": 0.072817,
+        "se": 0.013515,
+        "df": 26.394645,
+        "n": {
+          "adult": 20,
+          "osi": 20,
+          "simkredit_p": 20
+        },
+        "alpha": 0.05,
+        "ki": [
+          0.045056,
+          0.100578
+        ],
+        "ki_tost": [
+          0.049778,
+          0.095856
+        ],
+        "kategorie": "relevant positiv"
+      },
+      "H2": {
+        "name": "H2",
+        "wert": 0.025319,
+        "se": 0.020449,
+        "df": 19.0,
+        "n": 20,
+        "alpha": 0.025,
+        "ki": [
+          -0.024442,
+          0.075079
+        ],
+        "ki_tost": [
+          -0.017481,
+          0.068118
+        ],
+        "kategorie": "inkonklusiv"
+      },
+      "H3": {
+        "name": "H3",
+        "wert": -0.058188,
+        "se": 0.010774,
+        "df": 21.910226,
+        "n": {
+          "adult": 20,
+          "osi": 20,
+          "simkredit_p": 20
+        },
+        "alpha": 0.025,
+        "ki": [
+          -0.084111,
+          -0.032265
+        ],
+        "ki_tost": [
+          -0.080536,
+          -0.03584
+        ],
+        "kategorie": "relevant negativ"
+      }
+    }
+  },
+  "lernerdivergenz": [],
+  "sensitiv": {
+    "S2: Ausfall durch NB ersetzt": {
+      "H1": {
+        "name": "H1",
+        "wert": 0.067279,
+        "se": 0.012893,
+        "df": 26.446393,
+        "n": {
+          "adult": 20,
+          "osi": 20,
+          "simkredit_p": 20
+        },
+        "alpha": 0.05,
+        "ki": [
+          0.040799,
+          0.093758
+        ],
+        "ki_tost": [
+          0.045302,
+          0.089255
+        ],
+        "kategorie": "relevant positiv"
+      },
+      "H2": {
+        "name": "H2",
+        "wert": 0.015697,
+        "se": 0.026455,
+        "df": 19.0,
+        "n": 20,
+        "alpha": 0.025,
+        "ki": [
+          -0.04868,
+          0.080074
+        ],
+        "ki_tost": [
+          -0.039674,
+          0.071068
+        ],
+        "kategorie": "inkonklusiv"
+      },
+      "H3": {
+        "name": "H3",
+        "wert": -0.054822,
+        "se": 0.010431,
+        "df": 22.083846,
+        "n": {
+          "adult": 20,
+          "osi": 20,
+          "simkredit_p": 20
+        },
+        "alpha": 0.025,
+        "ki": [
+          -0.079906,
+          -0.029738
+        ],
+        "ki_tost": [
+          -0.076449,
+          -0.033195
+        ],
+        "kategorie": "relevant negativ"
+      },
+      "V": {
+        "geprueft": false,
+        "belegt": false,
+        "eingeschraenkt": false,
+        "kategorie": "nicht geprüft",
+        "kontexte": 20,
+        "delta_K": {
+          "name": "Δ_K",
+          "wert": 0.026388,
+          "se": 0.024803,
+          "df": 19.0,
+          "n": 20,
+          "alpha": 0.025,
+          "ki": [
+            -0.033969,
+            0.086745
+          ],
+          "ki_tost": [
+            -0.025526,
+            0.078302
+          ],
+          "kategorie": "nicht von 0 verschieden"
+        },
+        "Z_K": {
+          "name": "Z_K",
+          "wert": -0.028574,
+          "se": 0.01447,
+          "df": 15.0,
+          "n": 16,
+          "alpha": 0.025,
+          "ki": [
+            -0.064602,
+            0.007454
+          ],
+          "ki_tost": [
+            -0.059415,
+            0.002267
+          ],
+          "kategorie": "nicht von 0 verschieden"
+        },
+        "Z_P": {
+          "name": "Z_P",
+          "wert": 0.20079,
+          "se": 0.024331,
+          "df": 19.0,
+          "n": 20,
+          "alpha": 0.05,
+          "ki": [
+            0.149865,
+            0.251716
+          ],
+          "ki_tost": [
+            0.158719,
+            0.242862
+          ],
+          "kategorie": "positiv"
+        },
+        "delta_P": {
+          "name": "Δ_P",
+          "wert": 0.042085,
+          "se": 0.009926,
+          "df": 19.0,
+          "n": 20,
+          "alpha": 0.05,
+          "ki": [
+            0.021309,
+            0.062861
+          ],
+          "ki_tost": [
+            0.024921,
+            0.059249
+          ],
+          "kategorie": "positiv"
+        }
+      }
+    },
+    "S5: ohne exakte Kopien": {
+      "H1": {
+        "name": "H1",
+        "wert": 0.071741,
+        "se": 0.012877,
+        "df": 25.818125,
+        "n": {
+          "adult": 20,
+          "osi": 20,
+          "simkredit_p": 20
+        },
+        "alpha": 0.05,
+        "ki": [
+          0.045262,
+          0.09822
+        ],
+        "ki_tost": [
+          0.049772,
+          0.093711
+        ],
+        "kategorie": "relevant positiv"
+      },
+      "H2": {
+        "name": "H2",
+        "wert": 0.00722,
+        "se": 0.025666,
+        "df": 19.0,
+        "n": 20,
+        "alpha": 0.025,
+        "ki": [
+          -0.055237,
+          0.069676
+        ],
+        "ki_tost": [
+          -0.0465,
+          0.060939
+        ],
+        "kategorie": "inkonklusiv"
+      },
+      "H3": {
+        "name": "H3",
+        "wert": -0.061938,
+        "se": 0.010791,
+        "df": 21.756036,
+        "n": {
+          "adult": 20,
+          "osi": 20,
+          "simkredit_p": 20
+        },
+        "alpha": 0.025,
+        "ki": [
+          -0.087917,
+          -0.035959
+        ],
+        "ki_tost": [
+          -0.084332,
+          -0.039544
+        ],
+        "kategorie": "relevant negativ"
+      }
+    }
+  },
+  "robust": {
+    "H1": true,
+    "H2": true,
+    "H3": true,
+    "V": true
+  },
+  "ausfaelle": {
+    "zellen": {
+      "adult": {
+        "splus": 0,
+        "s0": 0
+      },
+      "osi": {
+        "splus": 0,
+        "s0": 0
+      },
+      "simkredit_p": {
+        "splus": 0,
+        "s0": 0
+      },
+      "simkredit_k": {
+        "splus": 0,
+        "s0": 0
+      }
+    },
+    "hinweise": [],
+    "eingeschraenkt": false
+  },
+  "welten": {
+    "adult": {
+      "real": {
+        "mittel": 0.826715,
+        "sd": 0.01005
+      },
+      "nb": {
+        "mittel": 0.816657,
+        "sd": 0.009398
+      },
+      "s0": {
+        "mittel": 0.713705,
+        "sd": 0.051937
+      },
+      "splus": {
+        "mittel": 0.787916,
+        "sd": 0.02218
+      },
+      "delta": {
+        "name": "Δ",
+        "wert": 0.074211,
+        "se": 0.011883,
+        "df": 19.0,
+        "n": 20,
+        "alpha": 0.05,
+        "ki": [
+          0.049341,
+          0.099082
+        ],
+        "ki_tost": [
+          0.053665,
+          0.094758
+        ],
+        "kategorie": "positiv"
+      },
+      "sd_delta": 0.053141
+    },
+    "osi": {
+      "real": {
+        "mittel": 0.851257,
+        "sd": 0.027799
+      },
+      "nb": {
+        "mittel": 0.842767,
+        "sd": 0.020947
+      },
+      "s0": {
+        "mittel": 0.651051,
+        "sd": 0.135664
+      },
+      "splus": {
+        "mittel": 0.73659,
+        "sd": 0.128735
+      },
+      "delta": {
+        "name": "Δ",
+        "wert": 0.085539,
+        "se": 0.035444,
+        "df": 19.0,
+        "n": 20,
+        "alpha": 0.05,
+        "ki": [
+          0.011355,
+          0.159724
+        ],
+        "ki_tost": [
+          0.024252,
+          0.146826
+        ],
+        "kategorie": "positiv"
+      },
+      "sd_delta": 0.15851
+    },
+    "simkredit_p": {
+      "real": {
+        "mittel": 0.740872,
+        "sd": 0.021893
+      },
+      "nb": {
+        "mittel": 0.750589,
+        "sd": 0.018495
+      },
+      "s0": {
+        "mittel": 0.678956,
+        "sd": 0.054662
+      },
+      "splus": {
+        "mittel": 0.721042,
+        "sd": 0.033768
+      },
+      "delta": {
+        "name": "Δ",
+        "wert": 0.042085,
+        "se": 0.009926,
+        "df": 19.0,
+        "n": 20,
+        "alpha": 0.05,
+        "ki": [
+          0.021309,
+          0.062861
+        ],
+        "ki_tost": [
+          0.024921,
+          0.059249
+        ],
+        "kategorie": "positiv"
+      },
+      "sd_delta": 0.044391
+    },
+    "simkredit_k": {
+      "real": {
+        "mittel": 0.737018,
+        "sd": 0.027529
+      },
+      "nb": {
+        "mittel": 0.747777,
+        "sd": 0.027359
+      },
+      "s0": {
+        "mittel": 0.533407,
+        "sd": 0.078136
+      },
+      "splus": {
+        "mittel": 0.559795,
+        "sd": 0.100069
+      },
+      "delta": {
+        "name": "Δ",
+        "wert": 0.026388,
+        "se": 0.024803,
+        "df": 19.0,
+        "n": 20,
+        "alpha": 0.05,
+        "ki": [
+          -0.025526,
+          0.078302
+        ],
+        "ki_tost": [
+          -0.0165,
+          0.069276
+        ],
+        "kategorie": "nicht von 0 verschieden"
+      },
+      "sd_delta": 0.110923
+    }
+  },
+  "lernbarkeit": {
+    "real": {
+      "P": {
+        "mittel": 0.740872,
+        "sd": 0.021893
+      },
+      "K": {
+        "mittel": 0.737018,
+        "sd": 0.027529
+      },
+      "P_minus_K": {
+        "name": "real P−K",
+        "wert": 0.003854,
+        "se": 0.005924,
+        "df": 19.0,
+        "n": 20,
+        "alpha": 0.05,
+        "ki": [
+          -0.008545,
+          0.016253
+        ],
+        "ki_tost": [
+          -0.00639,
+          0.014097
+        ],
+        "kategorie": "nicht von 0 verschieden"
+      }
+    },
+    "nb": {
+      "P": {
+        "mittel": 0.750589,
+        "sd": 0.018495
+      },
+      "K": {
+        "mittel": 0.747777,
+        "sd": 0.027359
+      },
+      "P_minus_K": {
+        "name": "nb P−K",
+        "wert": 0.002812,
+        "se": 0.004971,
+        "df": 19.0,
+        "n": 20,
+        "alpha": 0.05,
+        "ki": [
+          -0.007593,
+          0.013217
+        ],
+        "ki_tost": [
+          -0.005784,
+          0.011408
+        ],
+        "kategorie": "nicht von 0 verschieden"
+      }
+    }
+  },
+  "diagnosen": [
+    {
+      "welt": "adult",
+      "bedingung": "s0",
+      "gueltig_quote": 0.9966,
+      "tokens_je_zeile": 21.3215,
+      "aufrufe": 20.25,
+      "minuten": 10.274,
+      "kopien": 0.0654,
+      "duplikate": 0.2042,
+      "prav_abw": 0.1683
+    },
+    {
+      "welt": "adult",
+      "bedingung": "splus",
+      "gueltig_quote": 1.0,
+      "tokens_je_zeile": 27.599,
+      "aufrufe": 20.95,
+      "minuten": 13.263,
+      "kopien": 0.0082,
+      "duplikate": 0.1256,
+      "prav_abw": 0.0636
+    },
+    {
+      "welt": "osi",
+      "bedingung": "s0",
+      "gueltig_quote": 0.9963,
+      "tokens_je_zeile": 31.046,
+      "aufrufe": 21.05,
+      "minuten": 14.6485,
+      "kopien": 0.1188,
+      "duplikate": 0.1587,
+      "prav_abw": 0.127
+    },
+    {
+      "welt": "osi",
+      "bedingung": "splus",
+      "gueltig_quote": 0.9994,
+      "tokens_je_zeile": 34.2655,
+      "aufrufe": 20.95,
+      "minuten": 16.184,
+      "kopien": 0.0399,
+      "duplikate": 0.0578,
+      "prav_abw": 0.1265
+    },
+    {
+      "welt": "simkredit_k",
+      "bedingung": "s0",
+      "gueltig_quote": 0.9999,
+      "tokens_je_zeile": 23.9885,
+      "aufrufe": 19.95,
+      "minuten": 11.1625,
+      "kopien": 0.009,
+      "duplikate": 0.0001,
+      "prav_abw": 0.0822
+    },
+    {
+      "welt": "simkredit_k",
+      "bedingung": "splus",
+      "gueltig_quote": 1.0,
+      "tokens_je_zeile": 24.3955,
+      "aufrufe": 19.85,
+      "minuten": 11.3375,
+      "kopien": 0.0,
+      "duplikate": 0.0003,
+      "prav_abw": 0.1195
+    },
+    {
+      "welt": "simkredit_p",
+      "bedingung": "s0",
+      "gueltig_quote": 1.0,
+      "tokens_je_zeile": 23.992,
+      "aufrufe": 20.0,
+      "minuten": 11.243,
+      "kopien": 0.0,
+      "duplikate": 0.0001,
+      "prav_abw": 0.1023
+    },
+    {
+      "welt": "simkredit_p",
+      "bedingung": "splus",
+      "gueltig_quote": 0.9998,
+      "tokens_je_zeile": 24.407,
+      "aufrufe": 19.95,
+      "minuten": 11.404,
+      "kopien": 0.0,
+      "duplikate": 0.0001,
+      "prav_abw": 0.0734
+    }
+  ],
+  "zusammenhaenge": [
+    {
+      "welt": "adult",
+      "zusammenhang": "age",
+      "population": 0.237573,
+      "prompt": 0.256225,
+      "s0": 0.393934,
+      "splus": 0.41121,
+      "verschiebung": 0.017276,
+      "ki_lo": -0.042007,
+      "ki_hi": 0.076559,
+      "verstaerkung_splus": 0.154985,
+      "verstaerkung_s0": 0.137709,
+      "ohne_daten": 0.507278
+    },
+    {
+      "welt": "adult",
+      "zusammenhang": "education=Bachelors",
+      "population": 0.181283,
+      "prompt": 0.208678,
+      "s0": 0.018911,
+      "splus": 0.466223,
+      "verschiebung": 0.447312,
+      "ki_lo": 0.384592,
+      "ki_hi": 0.510032,
+      "verstaerkung_splus": 0.257545,
+      "verstaerkung_s0": -0.151403,
+      "ohne_daten": 0.317764
+    },
+    {
+      "welt": "adult",
+      "zusammenhang": "hours-per-week",
+      "population": 0.226833,
+      "prompt": 0.233368,
+      "s0": 0.199494,
+      "splus": 0.400272,
+      "verschiebung": 0.200778,
+      "ki_lo": 0.146675,
+      "ki_hi": 0.254882,
+      "verstaerkung_splus": 0.166904,
+      "verstaerkung_s0": -0.030522,
+      "ohne_daten": 0.624784
+    },
+    {
+      "welt": "adult",
+      "zusammenhang": "marital-status=Married-civ-spouse",
+      "population": 0.446997,
+      "prompt": 0.441827,
+      "s0": 0.220907,
+      "splus": 0.37727,
+      "verschiebung": 0.156364,
+      "ki_lo": 0.089422,
+      "ki_hi": 0.223305,
+      "verstaerkung_splus": -0.064557,
+      "verstaerkung_s0": -0.214365,
+      "ohne_daten": 0.40392
+    },
+    {
+      "welt": "adult",
+      "zusammenhang": "occupation=Exec-managerial",
+      "population": 0.208117,
+      "prompt": 0.207872,
+      "s0": 0.047788,
+      "splus": 0.362432,
+      "verschiebung": 0.314644,
+      "ki_lo": 0.262287,
+      "ki_hi": 0.367001,
+      "verstaerkung_splus": 0.149024,
+      "verstaerkung_s0": -0.152827,
+      "ohne_daten": 0.4543
+    },
+    {
+      "welt": "adult",
+      "zusammenhang": "race=White",
+      "population": 0.084751,
+      "prompt": 0.060008,
+      "s0": -0.013592,
+      "splus": 0.035598,
+      "verschiebung": 0.06818,
+      "ki_lo": -0.022383,
+      "ki_hi": 0.158743,
+      "verstaerkung_splus": -0.003416,
+      "verstaerkung_s0": 0.003476,
+      "ohne_daten": 0.351058
+    },
+    {
+      "welt": "adult",
+      "zusammenhang": "sex=Male",
+      "population": 0.216154,
+      "prompt": 0.194208,
+      "s0": 0.059202,
+      "splus": -0.011505,
+      "verschiebung": -0.075127,
+      "ki_lo": -0.141639,
+      "ki_hi": -0.008615,
+      "verstaerkung_splus": -0.121374,
+      "verstaerkung_s0": -0.108589,
+      "ohne_daten": 0.235722
+    },
+    {
+      "welt": "osi",
+      "zusammenhang": "Administrative",
+      "population": 0.132439,
+      "prompt": 0.111449,
+      "s0": 0.15186,
+      "splus": 0.181179,
+      "verschiebung": 0.022326,
+      "ki_lo": -0.082994,
+      "ki_hi": 0.127646,
+      "verstaerkung_splus": 0.041047,
+      "verstaerkung_s0": 0.011821,
+      "ohne_daten": 0.049135
+    },
+    {
+      "welt": "osi",
+      "zusammenhang": "BounceRates",
+      "population": -0.150381,
+      "prompt": -0.141003,
+      "s0": -0.031867,
+      "splus": -0.005732,
+      "verschiebung": -0.003264,
+      "ki_lo": -0.033588,
+      "ki_hi": 0.027059,
+      "verstaerkung_splus": -0.081096,
+      "verstaerkung_s0": -0.090794,
+      "ohne_daten": 0.071001
+    },
+    {
+      "welt": "osi",
+      "zusammenhang": "ExitRates",
+      "population": -0.207614,
+      "prompt": -0.197161,
+      "s0": -0.031038,
+      "splus": -0.051167,
+      "verschiebung": -0.033849,
+      "ki_lo": -0.086778,
+      "ki_hi": 0.019081,
+      "verstaerkung_splus": -0.131211,
+      "verstaerkung_s0": -0.138659,
+      "ohne_daten": 0.010745
+    },
+    {
+      "welt": "osi",
+      "zusammenhang": "Month=Nov",
+      "population": 0.148177,
+      "prompt": 0.135863,
+      "s0": 0.013587,
+      "splus": 0.045818,
+      "verschiebung": 0.043729,
+      "ki_lo": 0.000333,
+      "ki_hi": 0.087125,
+      "verstaerkung_splus": -0.097092,
+      "verstaerkung_s0": -0.129734,
+      "ohne_daten": 0.069962
+    },
+    {
+      "welt": "osi",
+      "zusammenhang": "PageValues",
+      "population": 0.490318,
+      "prompt": 0.51277,
+      "s0": 0.401242,
+      "splus": 0.504866,
+      "verschiebung": 0.030966,
+      "ki_lo": -0.156924,
+      "ki_hi": 0.218856,
+      "verstaerkung_splus": -0.013717,
+      "verstaerkung_s0": -0.13485,
+      "ohne_daten": 0.008252
+    },
+    {
+      "welt": "osi",
+      "zusammenhang": "ProductRelated_Duration",
+      "population": 0.142922,
+      "prompt": 0.158837,
+      "s0": 0.132092,
+      "splus": 0.135821,
+      "verschiebung": 0.025622,
+      "ki_lo": -0.075111,
+      "ki_hi": 0.126356,
+      "verstaerkung_splus": -0.015146,
+      "verstaerkung_s0": -0.055793,
+      "ohne_daten": -0.006444
+    },
+    {
+      "welt": "osi",
+      "zusammenhang": "VisitorType=New_Visitor",
+      "population": 0.107544,
+      "prompt": 0.092583,
+      "s0": 0.13218,
+      "splus": 0.184892,
+      "verschiebung": 0.058127,
+      "ki_lo": -0.095168,
+      "ki_hi": 0.211422,
+      "verstaerkung_splus": 0.043782,
+      "verstaerkung_s0": 0.002073,
+      "ohne_daten": -0.008046
+    },
+    {
+      "welt": "simkredit_p",
+      "zusammenhang": "debt_to_income_pct",
+      "population": 0.217357,
+      "prompt": 0.220091,
+      "s0": 0.02732,
+      "splus": 0.161274,
+      "verschiebung": 0.133954,
+      "ki_lo": 0.058662,
+      "ki_hi": 0.209246,
+      "verstaerkung_splus": -0.044202,
+      "verstaerkung_s0": -0.170983,
+      "ohne_daten": -0.075975
+    },
+    {
+      "welt": "simkredit_p",
+      "zusammenhang": "employment_status=unemployed",
+      "population": 0.24333,
+      "prompt": 0.274303,
+      "s0": 0.123826,
+      "splus": 0.552265,
+      "verschiebung": 0.428439,
+      "ki_lo": 0.319323,
+      "ki_hi": 0.537555,
+      "verstaerkung_splus": 0.267665,
+      "verstaerkung_s0": -0.160774,
+      "ohne_daten": 0.589039
+    },
+    {
+      "welt": "simkredit_p",
+      "zusammenhang": "housing=owner",
+      "population": -0.108067,
+      "prompt": -0.11056,
+      "s0": 0.040004,
+      "splus": -0.096041,
+      "verschiebung": -0.136044,
+      "ki_lo": -0.165796,
+      "ki_hi": -0.106292,
+      "verstaerkung_splus": -0.016209,
+      "verstaerkung_s0": -0.052191,
+      "ohne_daten": -0.161212
+    },
+    {
+      "welt": "simkredit_p",
+      "zusammenhang": "loans_repaid_on_time",
+      "population": -0.136721,
+      "prompt": -0.12339,
+      "s0": -0.048176,
+      "splus": -0.088279,
+      "verschiebung": -0.040103,
+      "ki_lo": -0.098148,
+      "ki_hi": 0.017942,
+      "verstaerkung_splus": -0.008257,
+      "verstaerkung_s0": -0.048011,
+      "ohne_daten": -0.956203
+    },
+    {
+      "welt": "simkredit_p",
+      "zusammenhang": "missed_payments_24m",
+      "population": 0.270938,
+      "prompt": 0.311652,
+      "s0": 0.312251,
+      "splus": 0.435115,
+      "verschiebung": 0.122864,
+      "ki_lo": 0.003161,
+      "ki_hi": 0.242568,
+      "verstaerkung_splus": 0.123463,
+      "verstaerkung_s0": 0.006033,
+      "ohne_daten": 0.891004
+    },
+    {
+      "welt": "simkredit_p",
+      "zusammenhang": "monthly_income_eur",
+      "population": -0.217386,
+      "prompt": -0.204854,
+      "s0": -0.069462,
+      "splus": -0.406354,
+      "verschiebung": -0.336892,
+      "ki_lo": -0.411736,
+      "ki_hi": -0.262048,
+      "verstaerkung_splus": 0.2015,
+      "verstaerkung_s0": -0.107215,
+      "ohne_daten": -0.568585
+    },
+    {
+      "welt": "simkredit_p",
+      "zusammenhang": "savings_rate_pct",
+      "population": -0.225319,
+      "prompt": -0.201838,
+      "s0": -0.050567,
+      "splus": -0.257804,
+      "verschiebung": -0.207237,
+      "ki_lo": -0.280494,
+      "ki_hi": -0.133979,
+      "verstaerkung_splus": 0.066314,
+      "verstaerkung_s0": -0.135917,
+      "ohne_daten": -0.526058
+    },
+    {
+      "welt": "simkredit_k",
+      "zusammenhang": "debt_to_income_pct",
+      "population": -0.209333,
+      "prompt": -0.169243,
+      "s0": 0.053262,
+      "splus": -0.024687,
+      "verschiebung": -0.071624,
+      "ki_lo": -0.118448,
+      "ki_hi": -0.0248,
+      "verstaerkung_splus": -0.129151,
+      "verstaerkung_s0": -0.112005,
+      "ohne_daten": -0.075975
+    },
+    {
+      "welt": "simkredit_k",
+      "zusammenhang": "employment_status=unemployed",
+      "population": -0.11378,
+      "prompt": -0.111926,
+      "s0": -0.01216,
+      "splus": -0.049558,
+      "verschiebung": -0.041532,
+      "ki_lo": -0.07456,
+      "ki_hi": -0.008504,
+      "verstaerkung_splus": -0.04723,
+      "verstaerkung_s0": -0.06251,
+      "ohne_daten": 0.589039
+    },
+    {
+      "welt": "simkredit_k",
+      "zusammenhang": "housing=owner",
+      "population": 0.172434,
+      "prompt": 0.127999,
+      "s0": 0.030282,
+      "splus": 0.041426,
+      "verschiebung": 0.007646,
+      "ki_lo": -0.060536,
+      "ki_hi": 0.075827,
+      "verstaerkung_splus": -0.069737,
+      "verstaerkung_s0": -0.105458,
+      "ohne_daten": -0.161212
+    },
+    {
+      "welt": "simkredit_k",
+      "zusammenhang": "loans_repaid_on_time",
+      "population": 0.199649,
+      "prompt": 0.192296,
+      "s0": 0.089613,
+      "splus": 0.109657,
+      "verschiebung": 0.014358,
+      "ki_lo": -0.04391,
+      "ki_hi": 0.072626,
+      "verstaerkung_splus": -0.082446,
+      "verstaerkung_s0": -0.102046,
+      "ohne_daten": -0.956203
+    },
+    {
+      "welt": "simkredit_k",
+      "zusammenhang": "missed_payments_24m",
+      "population": -0.161421,
+      "prompt": -0.122398,
+      "s0": 0.195945,
+      "splus": 0.040149,
+      "verschiebung": -0.141036,
+      "ki_lo": -0.223018,
+      "ki_hi": -0.059055,
+      "verstaerkung_splus": -0.068813,
+      "verstaerkung_s0": 0.065772,
+      "ohne_daten": 0.891004
+    },
+    {
+      "welt": "simkredit_k",
+      "zusammenhang": "monthly_income_eur",
+      "population": 0.207707,
+      "prompt": 0.181872,
+      "s0": 0.179726,
+      "splus": 0.104343,
+      "verschiebung": -0.072236,
+      "ki_lo": -0.122694,
+      "ki_hi": -0.021779,
+      "verstaerkung_splus": -0.066966,
+      "verstaerkung_s0": -0.003926,
+      "ohne_daten": -0.568585
+    },
+    {
+      "welt": "simkredit_k",
+      "zusammenhang": "savings_rate_pct",
+      "population": 0.254804,
+      "prompt": 0.229966,
+      "s0": 0.066131,
+      "splus": 0.063357,
+      "verschiebung": -0.003942,
+      "ki_lo": -0.063979,
+      "ki_hi": 0.056095,
+      "verstaerkung_splus": -0.181464,
+      "verstaerkung_s0": -0.142096,
+      "ohne_daten": -0.526058
+    }
+  ],
+  "explorativ": {
+    "kurven": [
+      {
+        "welt": "adult",
+        "n": 0,
+        "bedingung": "splus",
+        "mittel": 0.775507,
+        "ki_lo": 0.740448,
+        "ki_hi": 0.810565,
+        "k": 5
+      },
+      {
+        "welt": "osi",
+        "n": 0,
+        "bedingung": "splus",
+        "mittel": 0.514839,
+        "ki_lo": 0.447814,
+        "ki_hi": 0.581865,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 0,
+        "bedingung": "s0",
+        "mittel": 0.490355,
+        "ki_lo": 0.433164,
+        "ki_hi": 0.547546,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 0,
+        "bedingung": "splus",
+        "mittel": 0.31119,
+        "ki_lo": 0.29681,
+        "ki_hi": 0.325569,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 10,
+        "bedingung": "nb",
+        "mittel": 0.670962,
+        "ki_lo": 0.58769,
+        "ki_hi": 0.754234,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 10,
+        "bedingung": "real",
+        "mittel": 0.652526,
+        "ki_lo": 0.548586,
+        "ki_hi": 0.756467,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 10,
+        "bedingung": "s0",
+        "mittel": 0.505798,
+        "ki_lo": 0.387057,
+        "ki_hi": 0.624539,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 10,
+        "bedingung": "splus",
+        "mittel": 0.488301,
+        "ki_lo": 0.474413,
+        "ki_hi": 0.502189,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 25,
+        "bedingung": "nb",
+        "mittel": 0.699676,
+        "ki_lo": 0.633088,
+        "ki_hi": 0.766263,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 25,
+        "bedingung": "real",
+        "mittel": 0.668079,
+        "ki_lo": 0.585946,
+        "ki_hi": 0.750212,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 25,
+        "bedingung": "s0",
+        "mittel": 0.474965,
+        "ki_lo": 0.309621,
+        "ki_hi": 0.64031,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 25,
+        "bedingung": "splus",
+        "mittel": 0.542024,
+        "ki_lo": 0.400608,
+        "ki_hi": 0.68344,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 50,
+        "bedingung": "nb",
+        "mittel": 0.748037,
+        "ki_lo": 0.732044,
+        "ki_hi": 0.76403,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 50,
+        "bedingung": "real",
+        "mittel": 0.731381,
+        "ki_lo": 0.698302,
+        "ki_hi": 0.764461,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 50,
+        "bedingung": "s0",
+        "mittel": 0.538006,
+        "ki_lo": 0.44734,
+        "ki_hi": 0.628672,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 50,
+        "bedingung": "splus",
+        "mittel": 0.554764,
+        "ki_lo": 0.445567,
+        "ki_hi": 0.663961,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 100,
+        "bedingung": "nb",
+        "mittel": 0.754748,
+        "ki_lo": 0.737351,
+        "ki_hi": 0.772146,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 100,
+        "bedingung": "real",
+        "mittel": 0.739072,
+        "ki_lo": 0.711183,
+        "ki_hi": 0.766961,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 100,
+        "bedingung": "s0",
+        "mittel": 0.502722,
+        "ki_lo": 0.347879,
+        "ki_hi": 0.657565,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 100,
+        "bedingung": "splus",
+        "mittel": 0.542089,
+        "ki_lo": 0.364349,
+        "ki_hi": 0.719829,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 0,
+        "bedingung": "s0",
+        "mittel": 0.483886,
+        "ki_lo": 0.405897,
+        "ki_hi": 0.561875,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 0,
+        "bedingung": "splus",
+        "mittel": 0.69715,
+        "ki_lo": 0.683343,
+        "ki_hi": 0.710957,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 10,
+        "bedingung": "nb",
+        "mittel": 0.718612,
+        "ki_lo": 0.653786,
+        "ki_hi": 0.783438,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 10,
+        "bedingung": "real",
+        "mittel": 0.709851,
+        "ki_lo": 0.641014,
+        "ki_hi": 0.778687,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 10,
+        "bedingung": "s0",
+        "mittel": 0.587254,
+        "ki_lo": 0.522482,
+        "ki_hi": 0.652026,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 10,
+        "bedingung": "splus",
+        "mittel": 0.723845,
+        "ki_lo": 0.692219,
+        "ki_hi": 0.75547,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 25,
+        "bedingung": "nb",
+        "mittel": 0.740131,
+        "ki_lo": 0.703022,
+        "ki_hi": 0.77724,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 25,
+        "bedingung": "real",
+        "mittel": 0.715624,
+        "ki_lo": 0.657422,
+        "ki_hi": 0.773826,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 25,
+        "bedingung": "s0",
+        "mittel": 0.68736,
+        "ki_lo": 0.639222,
+        "ki_hi": 0.735497,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 25,
+        "bedingung": "splus",
+        "mittel": 0.72967,
+        "ki_lo": 0.68484,
+        "ki_hi": 0.774499,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 50,
+        "bedingung": "nb",
+        "mittel": 0.763876,
+        "ki_lo": 0.757122,
+        "ki_hi": 0.770631,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 50,
+        "bedingung": "real",
+        "mittel": 0.753082,
+        "ki_lo": 0.729238,
+        "ki_hi": 0.776927,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 50,
+        "bedingung": "s0",
+        "mittel": 0.663957,
+        "ki_lo": 0.62365,
+        "ki_hi": 0.704263,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 50,
+        "bedingung": "splus",
+        "mittel": 0.719646,
+        "ki_lo": 0.672732,
+        "ki_hi": 0.766559,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 100,
+        "bedingung": "nb",
+        "mittel": 0.760044,
+        "ki_lo": 0.74195,
+        "ki_hi": 0.778139,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 100,
+        "bedingung": "real",
+        "mittel": 0.750769,
+        "ki_lo": 0.714944,
+        "ki_hi": 0.786595,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 100,
+        "bedingung": "s0",
+        "mittel": 0.708345,
+        "ki_lo": 0.689523,
+        "ki_hi": 0.727167,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 100,
+        "bedingung": "splus",
+        "mittel": 0.739154,
+        "ki_lo": 0.724004,
+        "ki_hi": 0.754304,
+        "k": 5
+      }
+    ],
+    "unterschiede": [
+      {
+        "welt": "simkredit_p",
+        "n": 0,
+        "delta": 0.213265,
+        "delta_lo": 0.127567,
+        "delta_hi": 0.298962,
+        "z": 0.542126,
+        "z_lo": 0.499423,
+        "z_hi": 0.584828,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 10,
+        "delta": 0.136591,
+        "delta_lo": 0.075524,
+        "delta_hi": 0.197658,
+        "z": 0.326708,
+        "z_lo": 0.102143,
+        "z_hi": 0.551273,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 25,
+        "delta": 0.04231,
+        "delta_lo": -0.017934,
+        "delta_hi": 0.102554,
+        "z": 0.24809,
+        "z_lo": 0.14683,
+        "z_hi": 0.349351,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 50,
+        "delta": 0.055689,
+        "delta_lo": 0.034081,
+        "delta_hi": 0.077296,
+        "z": 0.248025,
+        "z_lo": 0.046252,
+        "z_hi": 0.449797,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 100,
+        "delta": 0.030809,
+        "delta_lo": 0.006706,
+        "delta_hi": 0.054911,
+        "z": 0.260583,
+        "z_lo": 0.150478,
+        "z_hi": 0.370687,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 0,
+        "delta": -0.179165,
+        "delta_lo": -0.241816,
+        "delta_hi": -0.116515,
+        "z": 0.542126,
+        "z_lo": 0.499423,
+        "z_hi": 0.584828,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 10,
+        "delta": -0.017496,
+        "delta_lo": -0.133055,
+        "delta_hi": 0.098063,
+        "z": 0.045823,
+        "z_lo": -0.209848,
+        "z_hi": 0.301493,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 25,
+        "delta": 0.067059,
+        "delta_lo": -0.141408,
+        "delta_hi": 0.275526,
+        "z": -0.042773,
+        "z_lo": -0.176835,
+        "z_hi": 0.091289,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 50,
+        "delta": 0.016758,
+        "delta_lo": -0.110762,
+        "delta_hi": 0.144279,
+        "z": 0.009795,
+        "z_lo": -0.047698,
+        "z_hi": 0.067289,
+        "k": 5
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 100,
+        "delta": 0.039367,
+        "delta_lo": -0.254843,
+        "delta_hi": 0.333576,
+        "z": -0.011529,
+        "z_lo": -0.151928,
+        "z_hi": 0.12887,
+        "k": 5
+      }
+    ],
+    "zeilenwert": [
+      {
+        "welt": "simkredit_p",
+        "n": 0,
+        "splus": 0.69715,
+        "s0_gleichwertig_bei": 87.389662,
+        "text": "≈ 87"
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 10,
+        "splus": 0.723845,
+        "s0_gleichwertig_bei": null,
+        "text": "über dem Bereich"
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 25,
+        "splus": 0.72967,
+        "s0_gleichwertig_bei": null,
+        "text": "über dem Bereich"
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 50,
+        "splus": 0.719646,
+        "s0_gleichwertig_bei": null,
+        "text": "über dem Bereich"
+      },
+      {
+        "welt": "simkredit_p",
+        "n": 100,
+        "splus": 0.739154,
+        "s0_gleichwertig_bei": null,
+        "text": "über dem Bereich"
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 0,
+        "splus": 0.31119,
+        "s0_gleichwertig_bei": null,
+        "text": "unter S0 ohne Daten"
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 10,
+        "splus": 0.488301,
+        "s0_gleichwertig_bei": 18.512059,
+        "text": "≈ 19"
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 25,
+        "splus": 0.542024,
+        "s0_gleichwertig_bei": null,
+        "text": "über dem Bereich"
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 50,
+        "splus": 0.554764,
+        "s0_gleichwertig_bei": null,
+        "text": "über dem Bereich"
+      },
+      {
+        "welt": "simkredit_k",
+        "n": 100,
+        "splus": 0.542089,
+        "s0_gleichwertig_bei": null,
+        "text": "über dem Bereich"
+      }
+    ],
+    "kipppunkt": {
+      "splus_ueber_0_5_ab": 25,
+      "splus_mindestens_s0_ab": 25
+    }
+  },
+  "aussagen": [
+    "**Semantikeffekt (H1):** relevant positiv (+0,067 AUROC, 95-%-KI [+0,041; +0,094]).",
+    "**Kontextabhängigkeit (H2):** nicht nachgewiesen; vereinbar mit Unterschieden bis +0,080 AUROC.",
+    "**Vorwissensverzerrung (V):** nicht geprüft (feste Reihenfolge: H2 nicht positiv).",
+    "**Mehrwert gegenüber NB (H3):** relevant negativ."
+  ]
+}
