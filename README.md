@@ -50,7 +50,7 @@ Adult und Online Shoppers lädt `python run.py daten` aus dem UCI-Archiv. Schlä
 | 3 | Selbsttest | `python run.py selbsttest` | 5 min | `ergebnisse/selbsttest.json` |
 | 4 | Pilot | `caffeinate -i python run.py pilot` | ≈ 4,5 h | `ergebnisse/pilot.md` |
 | 5 | Freeze | siehe unten | – | Git-Tag `freeze` |
-| 6 | Hauptlauf | `caffeinate -i python run.py haupt` | ≈ 44 h | `laeufe/haupt/` |
+| 6 | Hauptlauf | `caffeinate -i python run.py haupt` | 33,2 h (gemessen) | `laeufe/haupt/` |
 | 7 | Explorativ | `caffeinate -i python run.py explorativ` | ≈ 11 h | `laeufe/explorativ/` |
 | 8 | Bewerten | `python run.py bewerten` | 10–20 min | `ergebnisse/messwerte.csv` |
 | 9 | Analyse | `python run.py analyse` | Sekunden | `ergebnisse/bericht.md` und Abbildungen |

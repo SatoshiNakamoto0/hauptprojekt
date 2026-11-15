@@ -1,0 +1,90 @@
+"""Independent recomputation of TSTR results from the raw generated rows (main run).
+
+Usage: python3 -I recompute.py <project_dir> <out_csv> [worlds...]
+Writes one row per (world, context, condition) with standard and post-hoc class-balanced AUROCs.
+"""
+import sys, time, warnings
+import numpy as np
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+warnings.filterwarnings("ignore")
+
+SPEC = {
+    "adult": [("age", "int", 0), ("workclass", "cat", 0), ("education", "cat", 0), ("marital-status", "cat", 0),
+              ("occupation", "cat", 0), ("race", "cat", 0), ("sex", "cat", 0), ("hours-per-week", "int", 0)],
+    "osi": [("Administrative", "int", 0), ("ProductRelated", "int", 0), ("ProductRelated_Duration", "int", 0),
+            ("BounceRates", "float", 3), ("ExitRates", "float", 3), ("PageValues", "float", 1),
+            ("Month", "cat", 0), ("VisitorType", "cat", 0)],
+    "simkredit": [("age", "int", 0), ("employment_status", "cat", 0), ("monthly_income_eur", "int", 0),
+                  ("housing", "cat", 0), ("debt_to_income_pct", "int", 0), ("savings_rate_pct", "int", 0),
+                  ("missed_payments_24m", "int", 0), ("loans_repaid_on_time", "int", 0)],
+}
+Q = np.array([0.0, 0.05, 0.25, 0.5, 0.75, 0.95, 1.0])
+
+
+def fam(w):
+    return "simkredit" if w.startswith("simkredit") else w
+
+
+def runde(x, st=0):
+    m = 10.0 ** st
+    return np.floor(np.asarray(x, dtype=float) * m + 0.5) / m + 0.0
+
+
+def read(path, spec, **kw):
+    return pd.read_csv(path, dtype={n: str for n, t, _ in spec if t == "cat"}, keep_default_na=False, **kw)
+
+
+def nb_sample(train, spec, m, seed):
+    rng = np.random.default_rng(seed)
+    y = (rng.random(m) < train["target"].mean()).astype(int)
+    out = {n: np.empty(m, dtype=object) for n, _, _ in spec}
+    for k in (0, 1):
+        idx = np.where(y == k)[0]
+        part = train[train["target"] == k] if (train["target"] == k).any() else train
+        for n, t, _ in spec:
+            if t == "cat":
+                cats = sorted(train[n].astype(str).unique())
+                w = np.array([(part[n].astype(str) == c).sum() for c in cats], float) + 1
+                out[n][idx] = rng.choice(np.array(cats, dtype=object), len(idx), p=w / w.sum())
+            else:
+                q = np.quantile(part[n].to_numpy(float), Q)
+                j = rng.choice(6, len(idx), p=np.diff(Q))
+                out[n][idx] = rng.uniform(q[j], q[j + 1])
+    df = pd.DataFrame({n: out[n] if t == "cat" else runde(out[n].astype(float), s).astype(int if t == "int" else float)
+                       for n, t, s in spec})
+    df["target"] = y
+    return df
+
+
+def tstr(train, test, spec, balanced=False):
+    y = train["target"].to_numpy(int)
+    if len(train) == 0 or len(np.unique(y)) < 2:
+        return 0.5, 0.5
+    num = [n for n, t, _ in spec if t != "cat"]
+    cat = [n for n, t, _ in spec if t == "cat"]
+    cw = "balanced" if balanced else None
+    prep = lambda s: ColumnTransformer([("num", StandardScaler() if s else "passthrough", num),
+                                        ("kat", OneHotEncoder(handle_unknown="ignore"), cat)])
+    lr = Pipeline([("v", prep(True)), ("m", LogisticRegression(C=1.0, max_iter=2000, class_weight=cw))])
+    rf = Pipeline([("v", prep(False)), ("m", RandomForestClassifier(n_estimators=300, max_features="sqrt",
+                                                                    random_state=0, n_jobs=-1, class_weight=cw))])
+    X, Xt, yt = train[num + cat], test[num + cat], test["target"].to_numpy(int)
+    res = []
+    for mdl in (lr, rf):
+        mdl.fit(X, y)
+        res.append(float(roc_auc_score(yt, mdl.predict_proba(Xt)[:, 1])))
+    return tuple(res)
+
+
+def key(df, spec):
+    cols = [n for n, _, _ in spec] + ["target"]
+    return [tuple(f"{v:.6g}" if isinstance(v, float) else str(v) for v in z) for z in df[cols].itertuples(index=False)]
+
+

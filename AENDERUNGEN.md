@@ -39,7 +39,4 @@ Läuft nach dem Hauptlauf und ändert an der konfirmatorischen Auswertung nichts
 
 ## C Abweichungen nach dem Freeze
 
-Keine. Seit dem Freeze (Tag `freeze`) haben sich nur die Ergebnisse (`laeufe/`, `ergebnisse/`) und die
-Dokumentation geändert; Code, Konfiguration, Daten, Prompt, Seeds und Modell sind unverändert (`git diff freeze`).
-Die Spalte `modell` in `laeufe/*/status.csv` belegt das Modell je Lauf. Unterbrochene Läufe begannen nach der
-Fortsetzen-Regel aus Teil A neu (im Hauptlauf 7); kein Lauf fiel aus.
+Code, Konfiguration, Läufe und konfirmatorische Auswertung unverändert. Nachträglich ergänzt am 15.11.2026, explorativ und ohne neue LLM-Läufe: Ordner explorativ_nach_freeze/ mit weiteren Baselines (SMOTE, Gauß-Copula), Zerlegung des Rückstands nach Prävalenz, zweitem Evaluator, Augmentierung, Abstandsanalyse sowie Zerlegung von Datentreue und Prior-Zug; Ergebnisse im dortigen README. Hinweise: Der „Zeilenwert“ in ergebnisse/bericht.md (≈ 87 für P, ≈ 19 für K) ist nicht belastbar, weil er auf einer flachen bzw. nicht monotonen S0-Kurve interpoliert ist. Der Hauptlauf dauerte 33,2 h, nicht ≈ 44 h.
