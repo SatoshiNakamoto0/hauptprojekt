@@ -39,4 +39,12 @@ Läuft nach dem Hauptlauf und ändert an der konfirmatorischen Auswertung nichts
 
 ## C Abweichungen nach dem Freeze
 
-Code, Konfiguration, Läufe und konfirmatorische Auswertung unverändert. Nachträglich ergänzt am 15.11.2026, explorativ und ohne neue LLM-Läufe: Ordner explorativ_nach_freeze/ mit weiteren Baselines (SMOTE, Gauß-Copula), Zerlegung des Rückstands nach Prävalenz, zweitem Evaluator, Augmentierung, Abstandsanalyse sowie Zerlegung von Datentreue und Prior-Zug; Ergebnisse im dortigen README. Hinweise: Der „Zeilenwert“ in ergebnisse/bericht.md (≈ 87 für P, ≈ 19 für K) ist nicht belastbar, weil er auf einer flachen bzw. nicht monotonen S0-Kurve interpoliert ist. Der Hauptlauf dauerte 33,2 h, nicht ≈ 44 h.
+Code, Konfiguration, Läufe und konfirmatorische Auswertung unverändert. Nachträglich ergänzt am 15.11.2026, explorativ und ohne neue LLM-Läufe: Ordner explorativ_nach_freeze/ mit weiteren Baselines (SMOTE, Gauß-Copula), Zerlegung des Rückstands nach Prävalenz, zweitem Evaluator, Augmentierung, Abstandsanalyse sowie Zerlegung von Datentreue und Prior-Zug; Ergebnisse im dortigen README. Hinweise: Der „Zeilenwert“ in ergebnisse/bericht.md (≈ 87 für P, ≈ 19 für K) ist nicht belastbar, weil er auf einer flachen bzw. nicht monotonen S0-Kurve interpoliert ist. Der Hauptlauf dauerte 33,2 h, nicht ≈ 44 h. Tag `explorativ-1`.
+
+Zweite Runde, ergänzt vom 16. bis 21.11.2026, explorativ, Tag `explorativ-2`:
+- **Ohne neue LLM-Läufe (B1 bis B9):** Minimalpaar der Prompts und Datenaufteilung, Treue jenseits von TSTR, Stärke der erzeugten Zusammenhänge relativ zum Prompt, Geschlecht in Adult und Unsicherheit durch den festen Holdout.
+- **Mit neuen LLM-Läufen, als einzige Ausnahme:** Replikation mit einem zweiten Modell (Llama 3.1 8B Instruct, 4 Bit, MLX, Revision 90215b2). Dazu kamen 60 Läufe am 19. und 20.11.2026: SimKredit-P, SimKredit-K und Adult, je 10 Kontexte unter S+ und S0.
+  - Prompt, Seeds, Parser, Sampling und Lauf-Schleife sind wie im Hauptlauf.
+  - Die Ausgabe liegt nur in explorativ_nach_freeze/zweitmodell/. Die Läufe in laeufe/ und die konfirmatorischen Ergebnisse sind unverändert.
+
+Ergebnisse im README von explorativ_nach_freeze/.

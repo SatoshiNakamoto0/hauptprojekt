@@ -111,7 +111,39 @@ def fig_prior():
         fig.savefig(f"{lib.OUT}/fig_prior.{ext}", dpi=300, bbox_inches="tight")
 
 
+def fig_ratio():
+    """Association strength of the generated data relative to the prompt (everyday direction), SimKredit P vs K.
+    A generator without prior has the same ratio in both worlds; a prior raises it in P and lowers it in K."""
+    d = pd.read_csv(f"{lib.OUT}/b4_b5_verhaeltnisse.csv")
+    order = [("S+", "names (S+)", ORANGE, "s"), ("S0", "codes (S0)", BLUE, "o"), ("NB", "NB sampler", MUTED, "D"),
+             ("SMOTE", "SMOTE", MUTED, "v"), ("Copula je Klasse", "class-wise copula", MUTED, "^")]
+    fig, ax = plt.subplots(figsize=(W_IN, 2.3))
+    for yi, (key, lab, col, mk) in enumerate(order):
+        for w, filled, dy in (("simkredit_p", True, -0.13), ("simkredit_k", False, 0.13)):
+            r = d[(d.welt == w) & (d.daten == key)].iloc[0]
+            ax.plot([r.lo, r.hi], [yi + dy] * 2, color=col, lw=1.0, zorder=2)
+            ax.plot([r.verhaeltnis], [yi + dy], ls="none", marker=mk, ms=5.5, mfc=col if filled else "white", mec=col,
+                    mew=1.2, zorder=3)
+    ax.axvline(1.0, color=MUTED, lw=0.8, ls=(0, (3, 2)), zorder=1)
+    ax.set_yticks(range(len(order)), [o[1] for o in order])
+    ax.set_ylim(len(order) - 0.5, -0.6)
+    ax.set_xlim(-0.1, 1.75)
+    ax.set_xlabel("association strength of generated data / prompt rows (mean, 95% bootstrap CI)")
+    ax.grid(axis="x", color=GRID, lw=0.5, zorder=0)
+    for s in ("top", "right", "left"):
+        ax.spines[s].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    from matplotlib.lines import Line2D
+    h = [Line2D([], [], ls="none", marker="o", mfc=INK, mec=INK, ms=5, label="plausible world P"),
+         Line2D([], [], ls="none", marker="o", mfc="white", mec=INK, ms=5, label="counterfactual world K")]
+    ax.legend(handles=h, loc="upper center", bbox_to_anchor=(0.5, 1.18), ncol=2, frameon=False, fontsize=7)
+    fig.tight_layout()
+    for ext in ("pdf", "png"):
+        fig.savefig(f"{lib.OUT}/fig_ratio.{ext}", dpi=300, bbox_inches="tight")
+
+
 if __name__ == "__main__":
     fig_decomposition()
     fig_prior()
+    fig_ratio()
     print("ok")

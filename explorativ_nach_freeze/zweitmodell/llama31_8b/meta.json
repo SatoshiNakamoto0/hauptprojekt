@@ -1,0 +1,33 @@
+{
+  "name": "llama31_8b",
+  "modell_revision": "mlx-community/Llama-3.1-8B-Instruct-4bit@90215b22ec18e72f623dde2ea7af4097025160e2",
+  "stopp_tokens": [
+    "<|eot_id|>",
+    "<|end_of_text|>",
+    "<|eom_id|>"
+  ],
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "max_tokens": 1600
+  },
+  "nicht_unterstuetzt": [],
+  "welten": [
+    "simkredit_p",
+    "simkredit_k",
+    "adult"
+  ],
+  "kontexte": 10,
+  "n_synth": 500,
+  "max_aufrufe": 40,
+  "start": "2026-11-19T13:10:48",
+  "python": "3.12.15",
+  "maschine": "macOS-27.0.1-arm64-arm-64bit",
+  "pakete": {
+    "mlx": null,
+    "mlx_lm": "0.32.2",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0"
+  }
+}
