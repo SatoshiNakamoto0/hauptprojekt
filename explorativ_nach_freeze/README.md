@@ -1,276 +1,304 @@
-# Explorative Zusatzanalysen nach dem Freeze
+# Exploratory analyses after the freeze
 
-Stand: 21.11.2026. Alle Analysen sind **nachträglich und explorativ**. Sie berichten Schätzer mit 95-%-Konfidenzintervall und enthalten keine Tests. Neue LLM-Läufe gibt es **nur in der Replikation mit einem zweiten Modell** (`zweitmodell/`, zweite Prüfrunde). Alle übrigen Analysen beruhen auf den 160 Hauptläufen, den Kontexten, Pools und Holdouts in `daten/` sowie `ergebnisse/messwerte.csv`. Die konfirmatorische Auswertung (Tag `freeze`) bleibt unangetastet. Tags: `explorativ-1` (erste Runde) und `explorativ-2` (zweite Runde); beide sind in `AENDERUNGEN.md`, Teil C, eingetragen.
+Status: 26 November 2026. All analyses are **post hoc and exploratory**. They report estimates with 95% confidence intervals and contain no tests. New LLM runs exist **only in the replication with a second model** (`zweitmodell/`, second round). All other analyses rest on the 160 main runs, the contexts, pools and holdouts in `daten/` and on `ergebnisse/messwerte.csv`. The confirmatory analysis (tag `freeze`) remains untouched. Tags: `explorativ-1` (first round), `explorativ-2` (second round) and `explorativ-3` (third round); all are listed in `AENDERUNGEN.md`, Part C. German original of this file: tag `explorativ-2`.
 
-Konventionen wie im Projekt:
-- Kontexte sind die Einheiten. Über mehrere Ziehungen eines Generators wird je Kontext zuerst gemittelt.
-- Über die plausiblen Welten wird mit `gepoolt` aus `analyse.py` gemittelt: gleich gewichtet, Welch-Satterthwaite. Je Welt gilt ein gepaartes t-Intervall.
-- Gemessen wird TSTR mit dem Projektprotokoll: Mittel aus logistischer Regression und Random Forest, AUROC auf dem Holdout. Ein Lauf mit nur einer Zielklasse zählt als AUROC 0,5.
-- Die Standardwerte von REAL, NB, S+ und S0 stammen aus der unabhängigen Neubewertung `recompute_main.csv`. Bei LR ist sie identisch mit `messwerte.csv`, bei RF weicht sie höchstens um 0,0025 ab.
+Conventions as in the project:
+- Contexts are the units. Several draws of a generator are first averaged per context.
+- Over the plausible worlds, estimates are pooled with `gepoolt` from `analyse.py`: equal weights, Welch–Satterthwaite. Per world, a paired t-interval applies.
+- TSTR is measured with the project protocol: mean of logistic regression and random forest, AUROC on the holdout. A run with only one target class counts as AUROC 0.5.
+- The standard values of REAL, NB, S+ and S0 come from the independent re-evaluation `recompute_main.csv`. For LR it is identical to `messwerte.csv`, for RF it deviates by at most 0.0025.
+- A10 and B4/B5 measure associations by the Pearson correlation r with the target. The third round (A11) repeats them on the prevalence-free Somers' D(X|Y), the scale used in the paper.
 
-## Skripte
+## Scripts
 
-| Datei | Inhalt | Laufzeit (2 Kerne) |
+| File | Content | Run time (2 cores) |
 |---|---|---|
-| `lib.py` | Laden, TSTR, neue Generatoren: NB mit fester Positivzahl, SMOTE-NC, Gauß-Copula unbedingt und je Klasse; Zusammenhänge r; Risikoterm von SimKredit | – |
-| `check_lib.py` | Plausibilitätstests der Generatoren; Risikoterm gegen den Generator (Korrelation 0,9999998) | 1 min |
-| `run_batch.py` | A1, A2, A8, A9; je Welt und Kontext eine CSV in `ergebnisse/batch/` | 72 min |
-| `a5_tuned_gb.py` | A5: getuntes Gradient Boosting als zweiter Evaluator | 30 min |
-| `a4_abstaende.py` | A4: Kopien und Abstände | 2 min |
-| `a7_power.py` | A7: δ-Sensitivität und minimal nachweisbare Effekte | Sekunden |
-| `a10_prior.py`, `a10_robust.py`, `a10_loo.py` | A10: Vorwissen gegen Abschwächung, mit Robustheitsprüfungen | 1 min |
-| `auswertung.py` | Aggregation aller Tabellen | Sekunden |
-| `figures.py` | `fig_decomposition`, `fig_prior` (englisch, 12,2 cm breit) | Sekunden |
-| `verify.py` | Konsistenzprüfungen gegen die offiziellen Werte | Sekunden |
+| `lib.py` | loading, TSTR, new generators: NB with a fixed number of positives, SMOTE-NC, Gaussian copula unconditional and per class; associations r; risk term of SimKredit | – |
+| `check_lib.py` | plausibility tests of the generators; risk term against the generator (correlation 0.9999998) | 1 min |
+| `run_batch.py` | A1, A2, A8, A9; one CSV per world and context in `ergebnisse/batch/` | 72 min |
+| `a5_tuned_gb.py` | A5: tuned gradient boosting as a second evaluator | 30 min |
+| `a4_abstaende.py` | A4: copies and distances | 2 min |
+| `a7_power.py` | A7: δ sensitivity and minimum detectable effects | seconds |
+| `a10_prior.py`, `a10_robust.py`, `a10_loo.py` | A10: prior knowledge against attenuation, with robustness checks | 1 min |
+| `auswertung.py` | aggregation of all tables | seconds |
+| `figures.py` | `fig_decomposition`, `fig_prior` (English, 12.2 cm wide) | seconds |
+| `verify.py` | consistency checks against the official values | seconds |
 
-Reihenfolge: `check_lib.py`, `run_batch.py`, `a5_tuned_gb.py`, `a4_abstaende.py`, dann `auswertung.py`, `a7_power.py`, `a10_prior.py baselines`, `a10_prior.py extra`, `a10_robust.py baselines`, `a10_loo.py`, `figures.py` und `verify.py`. Die Pfade stehen oben in `lib.py`.
+Order: `check_lib.py`, `run_batch.py`, `a5_tuned_gb.py`, `a4_abstaende.py`, then `auswertung.py`, `a7_power.py`, `a10_prior.py baselines`, `a10_prior.py extra`, `a10_robust.py baselines`, `a10_loo.py`, `figures.py` and `verify.py`. The paths are set at the top of `lib.py`.
 
-## Konsistenzprüfungen (`verify.py`): alle bestanden
+## Consistency checks (`verify.py`): all passed
 
-- NB mit LLM-Prävalenz hat in allen 160 Läufen genau so viele Positive wie der LLM-Lauf.
-- REAL ist identisch mit der Neubewertung.
-- Die Zusammenhänge r der LLM-Läufe stimmen mit `messwerte.csv` überein (größte Abweichung 2·10⁻¹⁴).
-- Die NB-Ziehungen sind die offiziellen Ziehungen 2101–2110.
-- Die Kürzung auf 300 Zeilen reproduziert die explorativen Werte bei n = 100: LR identisch, RF bis 0,0017.
-- Die Zerlegung in A10 gewinnt bekannte Steigungen und Verschiebungen exakt zurück.
-- Alle nicht-semantischen Generatoren liefern einen Prior-Zug von π ≈ 0.
+- NB with the LLM prevalence has exactly as many positives as the LLM run in all 160 runs.
+- REAL is identical to the re-evaluation.
+- The associations r of the LLM runs match `messwerte.csv` (largest deviation 2·10⁻¹⁴).
+- The NB draws are the official draws 2101–2110.
+- The truncation to 300 rows reproduces the exploratory values at n = 100: LR identical, RF up to 0.0017.
+- The decomposition in A10 recovers known slopes and shifts exactly.
+- All non-semantic generators give a prior pull of π ≈ 0.
 
-## Ergebnisse
+## Results
 
-### A1: Weitere einfache Baselines (je 10 Ziehungen, 500 Zeilen)
+### A1: Further simple baselines (10 draws each, 500 rows)
 
-Mittlere TSTR-AUROC:
+Mean TSTR AUROC:
 
-| Welt | REAL | NB | Copula je Klasse | SMOTE | Copula (SDV-artig) | S+ | S0 |
+| World | REAL | NB | Copula per class | SMOTE | Copula (SDV-like) | S+ | S0 |
 |---|---|---|---|---|---|---|---|
-| Adult | 0,827 | 0,817 | 0,822 | 0,795 | 0,709 | 0,788 | 0,714 |
-| OSI | 0,851 | 0,843 | 0,837 | 0,835 | 0,761 | 0,737 | 0,651 |
-| SimKredit-P | 0,741 | 0,751 | 0,734 | 0,713 | 0,680 | 0,721 | 0,679 |
-| SimKredit-K | 0,737 | 0,748 | 0,723 | 0,714 | 0,642 | 0,560 | 0,533 |
+| Adult | 0.827 | 0.817 | 0.822 | 0.795 | 0.709 | 0.788 | 0.714 |
+| OSI | 0.851 | 0.843 | 0.837 | 0.835 | 0.761 | 0.737 | 0.651 |
+| SimKredit-P | 0.741 | 0.751 | 0.734 | 0.713 | 0.680 | 0.721 | 0.679 |
+| SimKredit-K | 0.737 | 0.748 | 0.723 | 0.714 | 0.642 | 0.560 | 0.533 |
 
-Abstände, gepoolt über die plausiblen Welten:
+Gaps, pooled over the plausible worlds:
 
-| Vergleich | Abstand [95-%-KI] |
+| Comparison | Gap [95% CI] |
 |---|---|
-| S+ − NB | −0,055 [−0,076; −0,033] |
-| S+ − SMOTE | −0,032 [−0,055; −0,010] |
-| S+ − Copula je Klasse | −0,049 [−0,070; −0,027] |
-| S+ − Copula (SDV-artig) | +0,032 [+0,011; +0,053] |
+| S+ − NB | −0.055 [−0.076; −0.033] |
+| S+ − SMOTE | −0.032 [−0.055; −0.010] |
+| S+ − Copula per class | −0.049 [−0.070; −0.027] |
+| S+ − Copula (SDV-like) | +0.032 [+0.011; +0.053] |
 
-H3 hängt also nicht an NB: Drei von vier Standard-Baselines schlagen S+. Nur die unbedingte Copula ist schwächer, weil sie die Zusammenhänge mit dem Ziel stark abschwächt (Steigung 0,35 in A10).
+H3 therefore does not hinge on NB: three of four standard baselines beat S+. Only the unconditional copula is weaker, because it strongly attenuates the associations with the target (slope 0.35 in A10).
 
-### A2: Wie viel des Rückstands zu NB ist Prävalenz?
+### A2: How much of the gap to NB is prevalence?
 
-NB wird mit exakt so vielen Positiven gezogen, wie der jeweilige LLM-Lauf erzeugt hat (NB@Präv). Gesamtabstand = (NB@Präv − NB) + (S+ − NB@Präv).
+NB is drawn with exactly as many positives as the respective LLM run produced (NB@prev). Total gap = (NB@prev − NB) + (S+ − NB@prev).
 
-| | Adult | OSI | SimKredit-P | SimKredit-K | gepoolt (plausibel) |
+| | Adult | OSI | SimKredit-P | SimKredit-K | pooled (plausible) |
 |---|---|---|---|---|---|
-| S+ − NB gesamt | −0,029 | −0,106 | −0,030 | −0,188 | −0,055 [−0,076; −0,033] |
-| davon Prävalenz | −0,001 | −0,084 | −0,010 | −0,062 | −0,032 [−0,051; −0,013] |
-| davon Rest | −0,028 | −0,022 (KI schließt 0 ein) | −0,019 | −0,126 | −0,023 [−0,035; −0,011] |
+| S+ − NB total | −0.029 | −0.106 | −0.030 | −0.188 | −0.055 [−0.076; −0.033] |
+| of which prevalence | −0.001 | −0.084 | −0.010 | −0.062 | −0.032 [−0.051; −0.013] |
+| of which rest | −0.028 | −0.022 (CI includes 0) | −0.019 | −0.126 | −0.023 [−0.035; −0.011] |
 
-Über die plausiblen Welten erklärt die geschrumpfte Minderheitsklasse rund 58 % des Rückstands, in OSI fast alles. In Adult spielt die Prävalenz keine Rolle. In SimKredit-K überwiegt der Rest: Dort stimmt der Zusammenhang selbst nicht (A3b). Der Namenseffekt H1 ist kein Prävalenzeffekt (Prävalenzteil +0,011 [−0,020; +0,041]).
+Over the plausible worlds, the shrunken minority class explains about 58% of the gap, in OSI almost all of it. In Adult, prevalence plays no role. In SimKredit-K the rest dominates: there the association itself is wrong (A3b). The name effect H1 is not a prevalence effect (prevalence part +0.011 [−0.020; +0.041]).
 
-### A3: Prävalenz und Label-Treue
+### A3: Prevalence and label fidelity
 
-- Verhältnis von erzeugter zu Prompt-Prävalenz, Median: OSI 0,09 (S+) und 0,06 (S0); SimKredit-K 0,10 (S+) und 0,77 (S0); SimKredit-P 0,56 und 0,59; Adult 1,22 und 1,80 (überproduziert).
-- In OSI hängt die AUROC stark an der Zahl der Positiven (Spearman 0,65 für S+, 0,72 für S0).
-- Label-Treue, gemessen als AUROC des wahren Risikoterms für die erzeugten Labels (Population 0,81):
+- Ratio of generated to prompt prevalence, median: OSI 0.09 (S+) and 0.06 (S0); SimKredit-K 0.10 (S+) and 0.77 (S0); SimKredit-P 0.56 and 0.59; Adult 1.22 and 1.80 (overproduced).
+- In OSI, the AUROC depends strongly on the number of positives (Spearman 0.65 for S+, 0.72 for S0).
+- Label fidelity (called oracle alignment in the paper), measured as the AUROC of the true risk term for the generated labels (population 0.81):
 
-  | Welt | Prompt | S+ | S0 | NB | SMOTE | Copula je Klasse |
+  | World | Prompt | S+ | S0 | NB | SMOTE | Copula per class |
   |---|---|---|---|---|---|---|
-  | P | 0,81 | **0,93** | 0,68 | 0,84 | 0,86 | 0,82 |
-  | K | 0,78 | **0,64** | 0,53 | 0,80 | 0,81 | 0,78 |
+  | P | 0.81 | **0.93** | 0.68 | 0.84 | 0.85 | 0.82 |
+  | K | 0.78 | **0.64** | 0.53 | 0.80 | 0.81 | 0.78 |
 
-  In P macht S+ die Labels „sauberer“ als die Wirklichkeit. In K folgen sie der Gegenwelt nur schwach. Die einfachen Generatoren halten die Label-Treue in beiden Welten. Die Gegenwelt ist also für Generatoren nicht an sich schwerer, die Schwäche ist LLM-spezifisch.
+  In P, S+ makes the labels "cleaner" than reality. In K, they follow the counterfactual world only weakly. The simple generators keep the label fidelity in both worlds. The counterfactual world is therefore not harder for generators as such; the weakness is specific to the LLM.
 
-### A10: Vorwissen gegen Abschwächung (SimKredit)
+### A10: Prior knowledge against attenuation (SimKredit)
 
-Je Kontext wird eine Gerade y = β·x + π über 7 Zusammenhänge × 2 Welten angepasst. Dabei gilt x = e·r(Prompt) und y = e·r(erzeugt), mit e = Vorzeichen der Alltagserwartung. β ist der Anteil des Prompt-Musters, den der Generator wiedergibt. π ist die Verschiebung zur Alltagserwartung, die nicht vom Prompt abhängt, also der Prior-Zug.
+Per context, a line y = β·x + π is fitted over 7 associations × 2 worlds. Here x = e·r(prompt) and y = e·r(generated), with e = sign of the everyday expectation. β is the share of the prompt pattern that the generator reproduces. π is the shift toward the everyday expectation that does not depend on the prompt, i.e. the prior pull. Correlation scale; A11 gives the same analysis on Somers' D.
 
-| Generator (Hauptlauf, n = 100) | β | π |
+| Generator (main run, n = 100) | β | π |
 |---|---|---|
-| S+ | 0,92 [0,75; 1,10] | **+0,111 [+0,089; +0,132]** |
-| S0 | 0,34 [0,24; 0,44] | +0,026 [+0,011; +0,040] |
-| NB | 0,92 | +0,001 |
-| SMOTE | 1,15 | +0,003 |
-| Copula (SDV-artig) | 0,35 | +0,003 |
-| Copula je Klasse | 0,97 | +0,000 |
+| S+ | 0.92 [0.75; 1.10] | **+0.111 [+0.089; +0.132]** |
+| S0 | 0.34 [0.24; 0.44] | +0.026 [+0.011; +0.040] |
+| NB | 0.92 | +0.001 |
+| SMOTE | 1.15 | +0.003 |
+| Copula (SDV-like) | 0.35 | +0.003 |
+| Copula per class | 0.97 | +0.000 |
 
-- **Namenseffekt** (S+ − S0, gepaart, 16 Kontexte): Δπ = +0,083 [+0,055; +0,112], Δβ = +0,55 [+0,38; +0,71].
-- **Mit den vorab definierten Z-Werten:** Es gilt Z_P = Δβ·x̄_P + Δπ und Z_K = Δβ·x̄_K + Δπ, mit x̄_K < 0. Daraus folgen (Z_P + Z_K)/2 = **+0,098 [+0,069; +0,127]** (Prior-Zug der Namen) und (Z_P − Z_K)/2 = +0,127 [+0,099; +0,154] (bessere Wiedergabe des Prompts). Z_K ≈ 0 entsteht, weil sich beide Effekte in K aufheben.
-- **Beschreibend:** S+ überzeichnet in P die plausiblen Zusammenhänge (Mittel 0,207 → 0,285) und dämpft in K die konträren auf rund ein Drittel (−0,166 → −0,050).
-- **Robustheit:**
-  - Mit dem prävalenzunabhängigen Maß Somers' D ergibt sich π(S+) = +0,139 [+0,095; +0,182] und Δπ = +0,106 [+0,044; +0,169].
-  - Mit Populations- statt Prompt-Zusammenhängen ist π(S+) = +0,128.
-  - Lässt man je einen Zusammenhang weg, bleibt π(S+) zwischen 0,097 und 0,123.
-- **S0:** π(S0) > 0 hängt allein an `missed_payments_24m`; ohne diesen Zusammenhang ist π = −0,008 [−0,023; +0,007]. Mit Codes bekommt die Zahl verpasster Zahlungen in beiden Welten einen positiven Zusammenhang mit dem Ausfall. Ob Wertsemantik dahintersteckt (Zählwerte 0–8) oder eine allgemeine Heuristik, lässt sich ohne einen wertneutralen Arm nicht trennen.
-- **Dosis-Wirkung** (explorativ, 5 Kontexte, 300 Zeilen): π(S+) sinkt von 0,52 bei 0 Zeilen auf 0,16, 0,14, 0,13 und 0,13 bei 10, 25, 50 und 100 Zeilen. β(S+) steigt von 0,07 auf 0,92. Der Prior-Zug sinkt also stark, verschwindet aber nicht.
+- **Name effect** (S+ − S0, paired, 16 contexts): Δπ = +0.083 [+0.055; +0.112], Δβ = +0.55 [+0.38; +0.71].
+- **With the pre-specified Z values:** Z_P = Δβ·x̄_P + Δπ and Z_K = Δβ·x̄_K + Δπ, with x̄_K < 0. This gives (Z_P + Z_K)/2 = **+0.098 [+0.069; +0.127]** (prior pull of the names) and (Z_P − Z_K)/2 = +0.127 [+0.099; +0.154] (better reproduction of the prompt). Z_K ≈ 0 arises because the two effects largely offset each other in K.
+- **Descriptive:** S+ exaggerates the plausible associations in P (mean 0.207 → 0.285) and dampens the counterfactual ones in K to about a third (−0.166 → −0.050).
+- **Robustness:**
+  - With the prevalence-independent measure Somers' D, π(S+) = +0.139 [+0.095; +0.182] and Δπ = +0.106 [+0.044; +0.169].
+  - With population instead of prompt associations, π(S+) = +0.128.
+  - Leaving out one association at a time, π(S+) stays between 0.097 and 0.123.
+- **S0:** π(S0) > 0 depends only on `missed_payments_24m`; without this association, π = −0.008 [−0.023; +0.007]. With codes, the number of missed payments gets a positive association with default in both worlds. Whether value semantics (count values 0–8) or a general heuristic is behind this cannot be separated without a value-neutral arm.
+- **Dose–response** (exploratory, 5 contexts, 300 rows): π(S+) falls from 0.52 at 0 rows to 0.16, 0.14, 0.13 and 0.13 at 10, 25, 50 and 100 rows. β(S+) rises from 0.07 to 0.92. The prior pull thus falls sharply but does not vanish.
 
-### A4: Kopien und Abstände
+### A4: Copies and distances
 
-Abstand zur nächsten Prompt-Zeile (Gower) relativ zu echten, ungesehenen Zeilen (Median = 1):
+Distance to the nearest prompt row (Gower) relative to real, unseen rows (median = 1):
 
-| Generator | Median-Abstand | Anteil naher Kopien (echte Zeilen: 5 %) |
+| Generator | Median distance | Share of near copies (real rows: 5%) |
 |---|---|---|
-| S+ | 0,70–0,81 | 5–15 % |
-| S0 | 0,38–0,89 | 9–17 % |
-| SMOTE | 0,22–0,54 | 19–46 % |
-| NB, Copulas | > 1 | unter 6 % |
+| S+ | 0.70–0.81 | 5–15% |
+| S0 | 0.38–0.89 | 9–17% |
+| SMOTE | 0.22–0.54 | 19–46% |
+| NB, copulas | > 1 | below 6% |
 
-Die LLM-Daten liegen näher an den Prompt-Zeilen als neue echte Zeilen, kopieren aber deutlich weniger als SMOTE. Der grobe Indikator für Nähe zum Holdout ohne Nähe zum Prompt liegt in Adult für S+ nicht über S0 (0,061 gegen 0,070). Das spricht nicht für eine namensspezifische Memorisierung. Die Prüfung mit dem Modell selbst (A6) steht aus.
+The LLM data lie closer to the prompt rows than new real rows, but copy far less than SMOTE. The coarse indicator for closeness to the holdout without closeness to the prompt is not higher for S+ than for S0 in Adult (0.061 vs 0.070). This does not point to name-specific memorization. The check with the model itself (A6) is pending.
 
-### A5: Zweiter Evaluator (getuntes Gradient Boosting, 3-fach-CV auf den Trainingsdaten)
+### A5: Second evaluator (tuned gradient boosting, 3-fold CV on the training data)
 
-| Vergleich | Abstand [95-%-KI] |
+| Comparison | Gap [95% CI] |
 |---|---|
-| H1-Analogon S+ − S0 | +0,063 [+0,032; +0,093] |
-| H3-Analogon S+ − NB | −0,073 [−0,096; −0,049] |
+| H1 analog S+ − S0 | +0.063 [+0.032; +0.093] |
+| H3 analog S+ − NB | −0.073 [−0.096; −0.049] |
 
-Gleiche Richtungen, der Rückstand zu NB ist sogar größer.
+Same directions; the gap to NB is even larger.
 
-### A7: δ-Sensitivität und Power (Projektschätzer)
+### A7: δ sensitivity and power (project estimator)
 
-- H1 bleibt „relevant positiv“ bis δ = 0,040.
-- H3 bleibt „relevant negativ“ nur bis δ = 0,029; bei δ = 0,03 gilt „negativ, Größe offen“.
-- H2 ist bei jedem δ inkonklusiv.
-- Minimal nachweisbare Effekte bei 80 % Power (≠ 0): H1 0,038, H2 0,087, H3 0,034, Δ_K 0,082, Z_K 0,049.
-- Äquivalenz bei δ = 0,02 war für H2 mit 20 Kontexten unerreichbar (halbe TOST-Breite 0,046).
-- Für einen Nachweis einer Interaktion von 0,05 bräuchte H2 56 Kontexte.
+- H1 stays "relevant positive" up to δ = 0.040.
+- H3 stays "relevant negative" only up to δ = 0.029; at δ = 0.03 it is "negative, size open".
+- H2 is inconclusive at every δ.
+- Minimum detectable effects at 80% power (≠ 0): H1 0.038, H2 0.087, H3 0.034, Δ_K 0.082, Z_K 0.049.
+- Equivalence at δ = 0.02 was out of reach for H2 with 20 contexts (half TOST width 0.046).
+- Detecting an interaction of 0.05 would require 56 contexts for H2.
 
-### A8: Zerlegung und Stichprobengröße
+### A8: Decomposition and sample size
 
-Abbildung `fig_decomposition`: Sie zeigt je Welt die Bedingungen „nur Namen“ (0 Zeilen, explorativ), „Codes + Zeilen“, „Namen + Zeilen“, NB und REAL. Die Kürzung von 500 auf 300 erzeugte Zeilen kostet im Mittel 0,008 (S+) bzw. 0,020 (S0). Der Vergleich mit den Null-Zeilen-Läufen (300 Zeilen) ist damit leicht konservativ.
+Figure `fig_decomposition`: it shows, per world, the conditions "names only" (0 rows, exploratory), "codes + rows", "names + rows", NB and REAL. Truncating from 500 to 300 generated rows costs 0.008 (S+) and 0.020 (S0) on average. The comparison with the zero-row runs (300 rows) is therefore slightly conservative.
 
-### A9: Augmentierung (100 echte + 500 synthetische Zeilen, gegen REAL allein)
+### A9: Augmentation (100 real + 500 synthetic rows, against REAL alone)
 
-| Daten | gepoolt (plausibel) |
+| Data | pooled (plausible) |
 |---|---|
-| S+ | +0,001 [−0,003; +0,006] |
-| NB | −0,001 |
-| S0 | −0,018 |
-| SMOTE | −0,018 |
-| Copula je Klasse | −0,009 |
-| Copula (SDV-artig) | −0,045 |
+| S+ | +0.001 [−0.003; +0.006] |
+| NB | −0.001 |
+| S0 | −0.018 |
+| SMOTE | −0.018 |
+| Copula per class | −0.009 |
+| Copula (SDV-like) | −0.045 |
 
-In SimKredit-K kostet die Augmentierung mit S+ −0,053 [−0,069; −0,037]. Als Augmentierung liegt S+ gleichauf mit NB (+0,002 [−0,002; +0,007]) und vor SMOTE (+0,020 [+0,014; +0,025]). Den echten Zeilen allein fügt es nichts hinzu.
+In SimKredit-K, augmentation with S+ costs −0.053 [−0.069; −0.037]. As augmentation, S+ is on a par with NB (+0.002 [−0.002; +0.007]) and ahead of SMOTE (+0.020 [+0.014; +0.025]). It adds nothing to the real rows alone.
 
-## Grenzen
+## Limitations
 
-- Alles ist nachträglich und explorativ, mit nur einem Modell.
-- Die Zerlegung in A10 nimmt einen linearen Zusammenhang auf der Korrelationsskala an. Die Kontrollen (π ≈ 0 für alle nicht-semantischen Generatoren, auch für die stark abschwächende Copula) und Somers' D stützen sie, beweisen sie aber nicht.
-- Die explorative Dosis-Wirkung beruht auf 5 Kontexten; bei 10 Zeilen sind 2 von 5 S+-Läufen einklassig.
-- Nicht ohne das Modell möglich: Memorisierungsprüfung (A6), klassenbedingte Generierung (E1) und ein wertneutraler Arm (E2).
+- Everything is post hoc and exploratory; the first round uses only one model.
+- The decomposition in A10 assumes a linear relation on the correlation scale. The controls (π ≈ 0 for all non-semantic generators, also for the strongly attenuating copula) and Somers' D support it but do not prove it.
+- The exploratory dose–response rests on 5 contexts; at 10 rows, 2 of 5 S+ runs are single-class.
+- Not possible without the model: memorization check (A6), class-conditional generation (E1) and a value-neutral arm (E2).
 
-# Zweite Prüfrunde nach dem Freeze (16. bis 21.11.2026)
+# Second round after the freeze (16 to 21 November 2026)
 
-Wieder explorativ. B1 bis B9 kommen ohne neue LLM-Läufe aus. Neue Läufe gibt es nur für das Zweitmodell (60 Läufe mit Llama 3.1 8B am 19. und 20.11.2026). Tag `explorativ-2`.
+Again exploratory. B1 to B9 need no new LLM runs. New runs exist only for the second model (60 runs with Llama 3.1 8B on 19 and 20 November 2026). Tag `explorativ-2`.
 
-| Datei | Inhalt |
+| File | Content |
 |---|---|
-| `b1_b2_checks.py` | Minimalpaar aller 160 Prompts, Datenaufteilung und Leckagen |
-| `b3_treue.py`, `b3b_merkmale.py` | Treue jenseits von TSTR: Randverteilungen, auch innerhalb der Positiven; paarweise Zusammenhänge; je Merkmal; Häufung runder Zahlen |
-| `b4_b5_zusammenhaenge.py` | Stärke der erzeugten Zusammenhänge relativ zum Prompt, je Welt und Generator; Geschlecht in Adult |
-| `b9_holdout_bootstrap.py` | Unsicherheit durch den festen Holdout (200 Resamples) |
-| `zweitmodell.py`, `zweitmodell_auswertung.py` | Replikation mit einem zweiten Modell: SimKredit P und K sowie Adult, 10 Kontexte, S+ und S0, also 60 Läufe. Neue Läufe, explorativ. Prompt, Seeds, Parser und Lauf-Schleife des Projekts unverändert. Mit `--probelauf` ohne Modell getestet, inklusive Positivkontrolle (`--verzerrung 0.6`); `--test` prüft das echte Modell vorab mit einem Aufruf je Arm. Ausgabe in `zweitmodell/<name>/`. Gestartet mit `zweitmodell_start.command` (Download mit Commit-Hash, Selbsttest, 60 Läufe unter `caffeinate`, Auswertung; Protokoll in `lauf.log`). Die Auswertung behandelt Ausfälle wie `analyse.py` als fehlend (Differenzen nur über Kontexte mit beiden Armen ok) und meldet ihre Zahl. Sensitivitätsprüfung, weil Llama in einem Teil der Aufrufe bis zum Tokenlimit statt 25 Zeilen schreibt: zusätzlich nur die ersten 25 gültigen Zeilen je Aufruf (Zuordnung über die `.jsonl` des Laufs) und als Kontrolle zufällige Teilmengen gleicher Zeilenzahl (Mittel über 10 Ziehungen). |
-| `zweitmodell_diagnose.py` | Datenprüfung der Zweitmodell-Läufe neben Qwen: Kopien von Prompt-Zeilen, Werte außerhalb des Bereichs im Pool, S+ − S0 ohne Kopien (wie S5); Ausgabe `zweitmodell/<name>/diagnose.csv` (Sekunden) |
-| `figures.py` | zusätzlich `fig_ratio`: Asymmetrie P gegen K je Generator |
+| `b1_b2_checks.py` | minimal pair of all 160 prompts, data split and leakage |
+| `b3_treue.py`, `b3b_merkmale.py` | fidelity beyond TSTR: marginal distributions, also within the positives; pairwise associations; per feature; heaping of round numbers |
+| `b4_b5_zusammenhaenge.py` | strength of the generated associations relative to the prompt, per world and generator; gender in Adult |
+| `b9_holdout_bootstrap.py` | uncertainty due to the fixed holdout (200 resamples) |
+| `zweitmodell.py`, `zweitmodell_auswertung.py` | replication with a second model: SimKredit P and K and Adult, 10 contexts, S+ and S0, i.e. 60 runs. New runs, exploratory. Prompt, seeds, parser and run loop of the project unchanged. Tested without a model with `--probelauf`, including the positive control (`--verzerrung 0.6`); `--test` checks the real model beforehand with one call per arm. Output in `zweitmodell/<name>/`. Started with `zweitmodell_start.command` (download with commit hash, self-test, 60 runs under `caffeinate`, evaluation; log in `lauf.log`). The evaluation treats failures as missing, like `analyse.py` (differences only over contexts with both arms ok), and reports their number. Sensitivity check, because Llama writes up to the token limit instead of 25 rows in part of the calls: additionally only the first 25 valid rows per call (assigned via the run's `.jsonl`) and, as a control, random subsets with the same number of rows (mean over 10 draws). |
+| `zweitmodell_diagnose.py` | data check of the second-model runs next to Qwen: copies of prompt rows, values outside the range in the pool, S+ − S0 without copies (as S5); output `zweitmodell/<name>/diagnose.csv` (seconds) |
+| `figures.py` | additionally `fig_ratio`: asymmetry P vs K per generator (correlation scale; superseded by `fig_ratio_somersD`, A11) |
 
-## Ergebnisse
+## Results
 
-**B1 Minimalpaar.** Alle 160 Prompt-Paare unterscheiden sich nur in den Namen, geprüft mit `pruefe_minimalpaar` des Projekts. Der Prompt enthält keine Beschreibung der Domäne. Die Kategorienlisten zeigen nur die im Prompt beobachteten Kategorien und enthalten damit dieselbe Information, die NB bekommt. Der S+-Prompt ist 1,4- bis 2,5-mal so lang (Adult: 7 763 gegen 3 164 Zeichen). Das gehört zur Manipulation selbst, sollte aber erwähnt werden.
+**B1 Minimal pair.** All 80 prompt pairs (160 prompts) differ only in the names, checked with the project's `pruefe_minimalpaar`. The prompt contains no description of the domain. The category lists show only the categories observed in the prompt and thus contain the same information that NB receives. The S+ prompt is 1.4 to 2.5 times as long (Adult: 7,763 vs 3,164 characters). This is part of the manipulation itself but should be mentioned.
 
-**B2 Aufteilung.**
-- Holdout und Pool sind in allen Welten disjunkt, und die Kontexte stammen nur aus dem Pool.
-- Adult- und OSI-Kontexte sind exakt auf 25 % bzw. 15 % Prävalenz geschichtet; SimKredit schwankt zwischen 9 und 23 %.
-- P und K haben identische Zeilen in identischer Reihenfolge; die Labels stimmen zu 76,2 % überein.
-- Kontexte überlappen im Mittel in 0,1 bis 1,1 Zeilen.
+**B2 Split.**
+- Holdout and pool are disjoint in all worlds, and the contexts come only from the pool.
+- Adult and OSI contexts are stratified exactly to 25% and 15% prevalence; SimKredit varies between 9 and 23%.
+- P and K have identical rows in identical order; the labels agree in 76.2% of rows.
+- Contexts overlap in 0.1 to 1.1 rows on average.
 
-**B3 Treue jenseits von TSTR** (Mittel über 20 Kontexte; Randverteilung = mittlere TV- bzw. KS-Distanz zum Holdout):
+**B3 Fidelity beyond TSTR** (mean over 20 contexts; marginal distribution = mean TV or KS distance to the holdout):
 
-| Welt | 500 neue echte Zeilen | Prompt (100) | NB | Copula je Klasse | SMOTE | S+ | S0 |
+| World | 500 new real rows | Prompt (100) | NB | Copula per class | SMOTE | S+ | S0 |
 |---|---|---|---|---|---|---|---|
-| Adult | 0,033 | 0,076 | 0,101 | 0,084 | 0,154 | 0,180 | 0,262 |
-| OSI | 0,034 | 0,070 | 0,096 | 0,085 | 0,108 | 0,310 | 0,322 |
-| SimKredit-P | 0,031 | 0,065 | 0,072 | 0,074 | 0,099 | 0,167 | 0,187 |
-| SimKredit-K | 0,029 | 0,065 | 0,064 | 0,073 | 0,101 | 0,166 | 0,183 |
+| Adult | 0.033 | 0.076 | 0.101 | 0.084 | 0.154 | 0.180 | 0.262 |
+| OSI | 0.034 | 0.070 | 0.096 | 0.085 | 0.108 | 0.310 | 0.322 |
+| SimKredit-P | 0.031 | 0.065 | 0.072 | 0.074 | 0.099 | 0.167 | 0.187 |
+| SimKredit-K | 0.029 | 0.065 | 0.064 | 0.073 | 0.101 | 0.166 | 0.183 |
 
-- Die LLM-Daten verzerren die Randverteilungen deutlich stärker als alle einfachen Generatoren und stärker als die 100 Prompt-Zeilen selbst.
-- Am stärksten betroffen sind die numerischen Merkmale in OSI (KS 0,36–0,46) und `education`/`occupation` in Adult.
-- `hours-per-week` ist bei S+ zu 88 % ein Vielfaches von 10, im Holdout zu 70 %.
-- Bei den paarweisen Zusammenhängen liegt das LLM auf dem Niveau der Baselines: Adult 0,044 gegen 0,041, OSI 0,075 gegen 0,073, SimKredit 0,11 gegen 0,09.
+- The LLM data distort the marginal distributions much more than all simple generators and more than the 100 prompt rows themselves.
+- Most affected are the numerical features in OSI (KS 0.36–0.46) and `education`/`occupation` in Adult.
+- Under S+, `hours-per-week` is a multiple of 10 in 88% of rows, in the holdout in 70%.
+- For the pairwise associations, the LLM is on the level of the baselines: Adult 0.044 vs 0.041, OSI 0.075 vs 0.073, SimKredit 0.11 vs 0.09.
 
-**B4/B5 Stärke der erzeugten Zusammenhänge relativ zum Prompt** (Alltagsrichtung, Mittel über die 7 Zusammenhänge; 1 = wie der Prompt):
+**B4/B5 Strength of the generated associations relative to the prompt** (everyday direction, mean over the 7 associations; 1 = as in the prompt; correlation scale, A11 gives Somers' D):
 
 | Generator | Adult | OSI | SimKredit-P | SimKredit-K |
 |---|---|---|---|---|
-| S+ | 1,30 [1,18; 1,42] | 0,71 [0,57; 0,83] | **1,37 [1,14; 1,60]** | **0,26 [0,11; 0,41]** |
-| S0 | 0,60 | 0,53 | 0,40 | 0,07 |
-| NB | 0,81 | 0,96 | 0,92 | 0,91 |
-| SMOTE | 1,36 | 1,10 | 1,14 | 1,10 |
-| Copula je Klasse | 0,99 | 1,00 | 0,96 | 0,95 |
+| S+ | 1.30 [1.18; 1.42] | 0.71 [0.57; 0.83] | **1.37 [1.14; 1.60]** | **0.26 [0.11; 0.41]** |
+| S0 | 0.60 | 0.53 | 0.40 | 0.07 |
+| NB | 0.81 | 0.96 | 0.92 | 0.91 |
+| SMOTE | 1.36 | 1.10 | 1.14 | 1.10 |
+| Copula per class | 0.99 | 1.00 | 0.96 | 0.95 |
 
-- Ohne Vorwissen ist das Verhältnis in P und K gleich, wie bei NB, SMOTE und Copula.
-- S+ überzeichnet in P und dämpft in K. Das ist der anschaulichste Beleg für den Prior-Zug (Abbildung `fig_ratio`).
+- Without prior knowledge, the ratio is the same in P and K, as for NB, SMOTE and the copula.
+- S+ exaggerates in P and dampens in K. This is the clearest evidence of the prior pull (figure `fig_ratio`; on Somers' D `fig_ratio_somersD`, A11).
 
-**Geschlecht in Adult** (20 Kontexte):
+**Gender in Adult** (20 contexts):
 
-| | Einkommenslücke Männer − Frauen | Korrelation Geschlecht–Familienstand | Korrelation Geschlecht–Stunden |
+| | Income gap men − women | Correlation gender–marital status | Correlation gender–hours |
 |---|---|---|---|
-| Prompt | +0,178 [+0,146; +0,208] | 0,42 | 0,22 |
-| S+ | −0,016 [−0,063; +0,025] | 0,05 | 0,07 |
-| S0 | +0,122 [+0,008; +0,223] | 0,13 | 0,07 |
+| Prompt | +0.178 [+0.146; +0.208] | 0.42 | 0.22 |
+| S+ | −0.016 [−0.063; +0.025] | 0.05 | 0.07 |
+| S0 | +0.122 [+0.008; +0.223] | 0.13 | 0.07 |
 
-- S+ löscht die Lücke aus den Prompt-Zeilen (−0,194 [−0,239; −0,150]) und entkoppelt das Geschlecht von den übrigen Merkmalen.
-- Bildungs-, Berufs- und Stundenzusammenhänge überzeichnet S+ dagegen.
-- Ohne Daten erzeugt S+ den Geschlechterzusammenhang durchaus (r = 0,236).
-- Das ist für Fairness-Analysen mit synthetischen Daten relevant. Ein Modell, explorativ, kein Mechanismus belegt.
+- S+ erases the gap of the prompt rows (−0.194 [−0.239; −0.150]) and decouples gender from the other features.
+- S+, by contrast, exaggerates the associations of education, occupation and hours.
+- Without data, S+ does produce the gender association (r = 0.236).
+- This is relevant for fairness analyses with synthetic data. One model, exploratory, no mechanism shown.
 
-**B9 Fester Holdout.** Zieht man den Holdout neu (200 Resamples), streut H1 um 0,0020 und H3 um 0,0021. Das sind 2 % bzw. 4 % der Gesamtvarianz neben dem berichteten SE (0,0129 bzw. 0,0104). Die Intervalle würden um etwa 1 % bzw. 2 % breiter. Vernachlässigbar.
+**B9 Fixed holdout.** Redrawing the holdout (200 resamples), H1 varies by 0.0020 and H3 by 0.0021. That is 2% and 4% of the total variance next to the reported SE (0.0129 and 0.0104). The intervals would become about 1% and 2% wider. Negligible.
 
-**Validierung der Zerlegung aus A10 mit dem Ersatzmodell des Projekts.**
-- Ohne eingebauten Prior: π(S+) = π(S0) = +0,006.
-- Mit Alltagsregel unter S+ (`verzerrung = 0.6`): π(S+) = +0,137 [+0,126; +0,149], π(S0) = +0,006.
-- Die Zerlegung findet also einen bekannten Prior und erfindet keinen.
+**Validation of the decomposition in A10 with the project's stand-in model.**
+- Without built-in prior: π(S+) = π(S0) = +0.006.
+- With an everyday rule under S+ (`verzerrung = 0.6`): π(S+) = +0.137 [+0.126; +0.149], π(S0) = +0.006.
+- The decomposition thus finds a known prior and does not invent one.
 
-**Generierungseinstellungen.**
-- Temperatur 0,7, top_p 0,8, top_k 20 entsprechen der Empfehlung von Qwen für den Modus ohne Thinking.
-- Die für quantisierte Modelle zusätzlich empfohlene Presence Penalty (1,5) wurde nicht gesetzt. Für Duplikate (Adult-S0 20 %) ist das eine mögliche Mitursache.
+**Generation settings.**
+- Temperature 0.7, top_p 0.8 and top_k 20 follow Qwen's recommendation for the non-thinking mode.
+- The presence penalty (1.5) additionally recommended for quantized models was not set. For duplicates (Adult-S0 20%) this is a possible contributing cause.
 
-**Zweitmodell: Llama 3.1 8B Instruct** (`mlx-community/Llama-3.1-8B-Instruct-4bit`, Revision `90215b2`; Tabellen in `zweitmodell/llama31_8b/auswertung.md` und `diagnose.csv`).
-- **Umfang:** SimKredit-P, SimKredit-K und Adult, jeweils die ersten 10 Kontexte des Hauptlaufs unter S+ und S0. Das sind 60 Läufe mit 10,4 h Generierung am 19. und 20.11.2026.
-- **Wie im Hauptlauf:** Prompt, Seeds, Parser, Lauf-Schleife und Sampling (Temperatur 0,7, top_p 0,8, top_k 20, höchstens 1600 Tokens). Das Sampling ist die Empfehlung für Qwen und nicht eigens auf Llama abgestimmt.
-- **Läufe:**
-  - Alle 60 Läufe erreichten 500 gültige Zeilen. Es gab keine Ausfälle und keine einklassigen Läufe.
-  - Die Gültigkeit lag unter S+ bei mindestens 0,99 und unter S0 bei 0,66 bis 1,00; meist fehlten Spalten.
-  - Adult-S0 fiel im ersten Selbsttest durch (0 von 24 gültigen Zeilen), im Lauf nicht.
-  - Nach 10 Läufen wurde der Lauf unterbrochen und am nächsten Tag fortgesetzt. Der unterbrochene Lauf wurde mit denselben Seeds vollständig neu erzeugt.
+**Second model: Llama 3.1 8B Instruct** (`mlx-community/Llama-3.1-8B-Instruct-4bit`, revision `90215b2`; tables in `zweitmodell/llama31_8b/auswertung.md`, written in German by `zweitmodell_auswertung.py`, and `diagnose.csv`).
+- **Scope:** SimKredit-P, SimKredit-K and Adult, each with the first 10 contexts of the main run under S+ and S0. These are 60 runs with 10.4 h of generation on 19 and 20 November 2026.
+- **As in the main run:** prompt, seeds, parser, run loop and sampling (temperature 0.7, top_p 0.8, top_k 20, at most 1600 tokens). The sampling is Qwen's recommendation and not specifically tuned for Llama.
+- **Runs:**
+  - All 60 runs reached 500 valid rows. There were no failures and no single-class runs.
+  - Validity was at least 0.99 under S+ and 0.66 to 1.00 under S0; mostly, columns were missing.
+  - Adult-S0 failed the first self-test (0 of 24 valid rows), but not in the run.
+  - After 10 runs, the run was interrupted and continued the next day. The interrupted run was regenerated completely with the same seeds.
 
-Vergleich mit Qwen3-8B auf denselben 10 Kontexten (deshalb weichen die Qwen-Werte von denen über 20 Kontexte ab):
+Comparison with Qwen3-8B on the same 10 contexts (hence the Qwen values differ from those over 20 contexts):
 
 | | Llama 3.1 8B | Qwen3-8B |
 |---|---|---|
-| S+ − S0 Adult | +0,061 [+0,022; +0,100] | +0,070 [+0,051; +0,090] |
-| S+ − S0 SimKredit-P | +0,003 [−0,029; +0,036] | +0,032 [+0,007; +0,057] |
-| S+ − S0 SimKredit-K | +0,040 [−0,033; +0,113] | +0,019 [−0,080; +0,119] |
-| S+ − NB (P / K / Adult) | −0,084 / −0,159 / −0,082 | −0,023 / −0,205 / −0,021 |
-| Zusammenhangsstärke / Prompt unter S+ (P / K / Adult) | 0,44 / 0,20 / 0,53 | 1,57 / 0,17 / 1,36 |
-| β unter S+ (SimKredit) | 0,33 [0,23; 0,42] | 0,89 [0,62; 1,17] |
-| π unter S+ (SimKredit) | +0,022 [+0,008; +0,036] | +0,120 [+0,092; +0,149] |
-| Prävalenz S+ (P / K / Adult) | 1,8 / 1,5 / 12,6 % | 13,1 / 5,1 / 31,2 % |
-| Prävalenz S0 (P / K / Adult) | 3,7 / 4,0 / 14,8 % | 20,8 / 19,5 / 39,5 % |
+| S+ − S0 Adult | +0.061 [+0.022; +0.100] | +0.070 [+0.051; +0.090] |
+| S+ − S0 SimKredit-P | +0.003 [−0.029; +0.036] | +0.032 [+0.007; +0.057] |
+| S+ − S0 SimKredit-K | +0.040 [−0.033; +0.113] | +0.019 [−0.080; +0.119] |
+| S+ − NB (P / K / Adult) | −0.084 / −0.159 / −0.082 | −0.023 / −0.205 / −0.021 |
+| Association strength / prompt under S+ (P / K / Adult) | 0.44 / 0.20 / 0.53 | 1.57 / 0.17 / 1.36 |
+| β under S+ (SimKredit) | 0.33 [0.23; 0.42] | 0.89 [0.62; 1.17] |
+| π under S+ (SimKredit) | +0.022 [+0.008; +0.036] | +0.120 [+0.092; +0.149] |
+| Prevalence S+ (P / K / Adult) | 1.8 / 1.5 / 12.6% | 13.1 / 5.1 / 31.2% |
+| Prevalence S0 (P / K / Adult) | 3.7 / 4.0 / 14.8% | 20.8 / 19.5 / 39.5% |
 
-- **Namenseffekt:** In Adult zeigt Llama ihn in ähnlicher Größe wie Qwen, in SimKredit-P nicht. In K ist er bei beiden Modellen nicht von 0 verschieden. Ohne Kopien von Prompt-Zeilen bleibt S+ − S0 in Adult bei +0,061 [+0,025; +0,097].
-- **Abstand zu NB:** Beide Modelle liegen in allen drei Welten unter NB, Llama in P und Adult deutlich stärker.
-- **Zusammenhänge:** Llama schwächt die Zusammenhänge der Prompt-Zeilen auch unter S+ ab (Verhältnis unter 1), Qwen überzeichnet sie in P und Adult. Llama übernimmt das Muster der Prompt-Zeilen nur zu etwa einem Drittel (β) und zeigt höchstens einen schwachen Prior-Zug (π).
-- **Prävalenz:** Llama erzeugt deutlich zu wenige Positive; in den Prompt-Zeilen sind es 18,2 / 17,1 / 25 %. Das drückt den AUROC, einklassige Läufe gibt es trotzdem nicht.
-- **Geschlecht in Adult:** Die Einkommenslücke verschwindet unter S+ auch bei Llama, sie beträgt +0,021 [−0,032; +0,074] gegenüber +0,187 in den Prompt-Zeilen.
-- **Datenqualität:**
-  - Bis zu 3 % der Zeilen enthalten Werte außerhalb des Bereichs im Pool, zum Beispiel Alter 13 oder ein Einkommen von 120 €. Bei Qwen sind es in SimKredit 0 %. Der Parser des Projekts prüft für beide Modelle keine Bereiche.
-  - In Adult-S+ sind 5,9 % der Zeilen exakte Kopien von Prompt-Zeilen (Qwen 0,7 %).
-- **Sensitivität:**
-  - Etwa 20 % der S+-Aufrufe schreiben bis zum Tokenlimit statt 25 Zeilen, unter S0 höchstens 3,4 %.
-  - Mit nur den ersten 25 gültigen Zeilen je Aufruf bleiben unter S+ 347 / 346 / 390 Zeilen je Lauf.
-  - AUROC und S+ − S0 ändern sich dadurch um höchstens 0,011.
-  - Die Zusammenhangsstärke unter S+ steigt leicht (Adult 0,53 auf 0,60, Kontrolle mit gleicher Zeilenzahl 0,53). Die Aussagen bleiben gleich.
-- **Einordnung:** ein weiteres Modell, 10 Kontexte, explorativ. Die Replikation stützt den Namenseffekt in Adult. Den Prior-Zug aus B4/B5 und A10 zeigt Llama kaum.
+Association strength, β and π in this table are on the correlation scale; A11 gives them on Somers' D.
+
+- **Name effect:** In Adult, Llama shows it at a similar size as Qwen, in SimKredit-P not. In K it cannot be distinguished from 0 for either model. Without copies of prompt rows, S+ − S0 in Adult stays at +0.061 [+0.025; +0.097].
+- **Gap to NB:** Both models are below NB in all three worlds, Llama much more so in P and Adult.
+- **Associations:** On the correlation scale, Llama attenuates the associations of the prompt rows even under S+ (ratio below 1), while Qwen exaggerates them in P and Adult; Llama reproduces the pattern of the prompt rows only to about a third (β) and shows at most a weak prior pull (π). Because Llama produces very few positives, this picture is largely a scale artifact: on Somers' D, Llama reproduces the pattern about as well as Qwen, and its prior pull is smaller than Qwen's but not zero (A11).
+- **Prevalence:** Llama produces far too few positives; in the prompt rows they are 18.2 / 17.1 / 25%. This depresses the AUROC; still there are no single-class runs.
+- **Gender in Adult:** The income gap vanishes under S+ also with Llama; it is +0.021 [−0.032; +0.074] compared with +0.187 in the prompt rows.
+- **Data quality:**
+  - Up to 3% of the rows contain values outside the range in the pool, for example age 13 or an income of €120. For Qwen it is 0% in SimKredit. The project's parser checks no ranges for either model.
+  - In Adult-S+, 5.9% of the rows are exact copies of prompt rows (Qwen 0.7%).
+- **Sensitivity:**
+  - About 20% of the S+ calls write up to the token limit instead of 25 rows, under S0 at most 3.4%.
+  - With only the first 25 valid rows per call, 347 / 346 / 390 rows per run remain under S+.
+  - AUROC and S+ − S0 change by at most 0.011.
+  - The association strength under S+ rises slightly (Adult 0.53 to 0.60, control with the same number of rows 0.53). The statements stay the same.
+- **Assessment:** one more model, 10 contexts, exploratory. The replication supports the name effect in Adult. On the correlation scale, Llama hardly shows the prior pull from B4/B5 and A10; on Somers' D it is smaller than for Qwen (A11).
+
+# Third round after the freeze (26 November 2026)
+
+Exploratory, without new LLM runs. Tag `explorativ-3`. Correlations with a binary target depend on prevalence, which the LLM arms shift strongly (S+ produces only 3.8% positives in K, Llama 1.5–1.8%). A11 therefore repeats the association analyses on Somers' D(X|Y) = 2·AUROC(feature, target) − 1, which does not depend on prevalence; the paper uses this scale.
+
+| File | Content | Run time |
+|---|---|---|
+| `a11_somersD.py` | decomposition (β, π) for S+, S0 and the baselines, now averaged over all 10 draws (`a10_robust.py` used draw 0); strength ratio per world with the figure `fig_ratio_somersD`; model-free split of Z; second model on 10 contexts; positive control with the stand-in model | about 1 min |
+| `zweitmodell/pk20_v0`, `zweitmodell/pk20_v06` | 160 runs of the project's stand-in model for the positive control (without and with built-in prior, 20 contexts), created with `zweitmodell.py --probelauf` as described in the header of `a11_somersD.py` | seconds |
+
+Results (Somers' D(X|Y), means over contexts with 95% t-intervals; outputs `ergebnisse/a11_*.csv`):
+
+| Generator | β | π | Strength ratio P | Strength ratio K |
+|---|---|---|---|---|
+| S+ | 1.09 [0.85; 1.32] | +0.139 [+0.095; +0.182] | 1.71 [1.51; 1.92] | 0.52 [0.13; 0.91] |
+| S0 | 0.41 [0.28; 0.54] | +0.040 [+0.008; +0.072] | 0.49 [0.29; 0.69] | 0.17 [0.03; 0.30] |
+| NB | 0.98 [0.96; 1.01] | −0.003 [−0.007; +0.001] | 0.96 | 0.98 |
+| SMOTE | 1.13 [1.09; 1.17] | +0.002 [−0.006; +0.009] | 1.10 | 1.08 |
+| Copula per class | 0.96 [0.95; 0.96] | +0.001 [−0.002; +0.004] | 0.96 | 0.95 |
+| Copula (SDV-like) | 0.39 [0.37; 0.42] | +0.004 [−0.001; +0.009] | 0.40 | 0.36 |
+
+- For S+ and S0, β and π rest on the 17 and 19 contexts in which the runs of both worlds contain both classes; the same holds for the strength ratio in K. All other values rest on 20 contexts.
+- Model-free split of Z (16 contexts): prior part (Z_P + Z_K)/2 = +0.123 [+0.061; +0.185], fidelity part (Z_P − Z_K)/2 = +0.194 [+0.135; +0.254], Z_K = −0.072 [−0.148; +0.005].
+- Positive control (20 contexts): without built-in prior π = +0.007 in both arms; with the everyday rule under S+, π(S+) = +0.148 [+0.135; +0.162] (correlation scale +0.137 [+0.127; +0.146]).
+- Second model (10 contexts): under S+, Llama has β = 0.89 [0.66; 1.12] and π = +0.064 [+0.011; +0.118], Qwen on the same contexts 0.98 and +0.171; Qwen − Llama in π = +0.106 [+0.017; +0.196]. The label-specific part for Llama (S+ − S0) is +0.038 [−0.025; +0.101]. The low Llama β on the correlation scale (0.33) is an artifact of the collapsed prevalence.

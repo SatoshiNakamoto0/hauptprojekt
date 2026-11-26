@@ -1,25 +1,28 @@
-# Semantik oder Statistik? – Hauptprojekt
+# Semantics or Statistics? – Main Project
 
-Ein lokales Sprachmodell (Qwen3-8B, 4 Bit, über MLX) erzeugt aus 100 echten Tabellenzeilen 500 synthetische Zeilen –
-einmal mit echten Spalten- und Kategorienamen (**S+**), einmal mit neutralen Codes (**S0**), sonst identisch.
-Gemessen wird, wie gut ein darauf trainiertes Modell auf echten Testdaten abschneidet (TSTR-AUROC). Eine simulierte
-Kreditwelt mit umgekehrten Zusammenhängen (**SimKredit-K**) zeigt, ob das Modell sein Vorwissen gegen die Daten
-durchsetzt. Grundlage ist das vorab festgelegte Konzept mit den Änderungen in
-[`AENDERUNGEN.md`](AENDERUNGEN.md).
+A local language model (Qwen3-8B, 4-bit, via MLX) generates 500 synthetic rows from 100 real table rows – once with the
+real column and category names (**S+**), once with opaque codes (**S0**), a one-to-one recoding of all names; the
+prompts are otherwise identical. We measure how well a model trained on these rows performs on real test data (TSTR
+AUROC). A simulated credit world with reversed relationships (**SimKredit-K**, called SimCredit-C in the paper) shows
+whether the model imposes its prior knowledge against the data. The study follows the pre-specified concept with the
+changes listed in [`AENDERUNGEN.md`](AENDERUNGEN.md).
 
-| Datei | Aufgabe |
+| File | Purpose |
 |---|---|
-| `config.yaml` | alle Parameter (Welten, Seeds, Modell, Auswertung, explorativer Teil) |
-| `run.py` | Einstieg: `python run.py <schritt>` |
-| `daten.py` | Datensätze laden, SimKredit simulieren, Holdout und Kontexte festlegen |
-| `generierung.py` | Prompts unter S+ und S0, Qwen über MLX, Parser, Läufe, Selbsttest, Pilotbericht |
-| `bewertung.py` | TSTR (logistische Regression, Random Forest), Referenzen NB und REAL, Diagnosen |
-| `analyse.py` | Hypothesen H1, H2 → V, H3, Robustheit, explorativer Teil, Bericht und Abbildungen |
-| `tests.py` | Prüfungen ohne Modell (Minimalpaar, Invarianz, Positivkontrolle, Fortsetzen, MLX-Logik, G5 Analysecode) |
+| `config.yaml` | all parameters (worlds, seeds, model, analysis, exploratory part) |
+| `run.py` | entry point: `python run.py <step>` |
+| `daten.py` | load data sets, simulate SimKredit, fix holdout and contexts |
+| `generierung.py` | prompts under S+ and S0, Qwen via MLX, parser, runs, self-test, pilot report |
+| `bewertung.py` | TSTR (logistic regression, random forest), references NB and REAL, diagnostics |
+| `analyse.py` | hypotheses H1, H2 → V, H3, robustness, exploratory part, report and figures |
+| `tests.py` | checks without the model (minimal pair, invariance, positive control, resuming, MLX logic, G5 analysis code) |
 
-## 1 Einrichtung
+The pre-specified code keeps its original German identifiers, comments and file names, so that it stays identical to
+the state at the Git tag `freeze`. Section 8 translates the names.
 
-Voraussetzungen: Mac mit Apple Silicon (für MLX), Python 3.12 und Git.
+## 1 Setup
+
+Requirements: Mac with Apple silicon (for MLX), Python 3.12 and Git.
 
 ```bash
 git clone https://github.com/SatoshiNakamoto0/hauptprojekt.git
@@ -28,7 +31,7 @@ python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Modell in fester Version (≈ 4,6 GB):
+Model at a fixed revision (≈ 4.6 GB):
 
 ```bash
 REV=$(python -c "from huggingface_hub import HfApi; print(HfApi().model_info('mlx-community/Qwen3-8B-4bit').sha)")
@@ -36,66 +39,68 @@ hf download mlx-community/Qwen3-8B-4bit --revision $REV --local-dir models/qwen3
 echo $REV > models/qwen3-8b-4bit/REVISION
 ```
 
-Tests ohne Modell (etwa 1–2 Minuten): `python -m unittest tests`
+Tests without the model (about 1–2 minutes): `python -m unittest tests`
 
-Adult und Online Shoppers lädt `python run.py daten` aus dem UCI-Archiv. Schlägt der Download fehl, die Dateien
-`adult.data`, `adult.test` und `online_shoppers_intention.csv` von archive.ics.uci.edu nach `daten/roh/` legen.
+`python run.py daten` downloads Adult and Online Shoppers from the UCI archive. If the download fails, place
+`adult.data`, `adult.test` and `online_shoppers_intention.csv` from archive.ics.uci.edu in `daten/roh/`.
 
-## 2 Ablauf
+## 2 Workflow
 
-| # | Schritt | Befehl | Dauer | Ergebnis |
+| # | Step | Command | Duration | Output |
 |---|---|---|---|---|
-| 1 | Daten | `python run.py daten` | 1 min | `daten/`, Prüfung aller Prompt-Paare |
-| 2 | Sichtprüfung | `python run.py prompt simkredit_k --arm s0` | – | Prompt im Terminal |
-| 3 | Selbsttest | `python run.py selbsttest` | 5 min | `ergebnisse/selbsttest.json` |
-| 4 | Pilot | `caffeinate -i python run.py pilot` | ≈ 4,5 h | `ergebnisse/pilot.md` |
-| 5 | Freeze | siehe unten | – | Git-Tag `freeze` |
-| 6 | Hauptlauf | `caffeinate -i python run.py haupt` | 33,2 h (gemessen) | `laeufe/haupt/` |
-| 7 | Explorativ | `caffeinate -i python run.py explorativ` | ≈ 11 h | `laeufe/explorativ/` |
-| 8 | Bewerten | `python run.py bewerten` | 10–20 min | `ergebnisse/messwerte.csv` |
-| 9 | Analyse | `python run.py analyse` | Sekunden | `ergebnisse/bericht.md` und Abbildungen |
+| 1 | Data | `python run.py daten` | 1 min | `daten/`, check of all prompt pairs |
+| 2 | Visual check | `python run.py prompt simkredit_k --arm s0` | – | prompt in the terminal |
+| 3 | Self-test | `python run.py selbsttest` | 5 min | `ergebnisse/selbsttest.json` |
+| 4 | Pilot | `caffeinate -i python run.py pilot` | ≈ 4.5 h | `ergebnisse/pilot.md` |
+| 5 | Freeze | see below | – | Git tag `freeze` |
+| 6 | Main run | `caffeinate -i python run.py haupt` | 33.2 h (measured) | `laeufe/haupt/` |
+| 7 | Exploratory | `caffeinate -i python run.py explorativ` | ≈ 11 h | `laeufe/explorativ/` |
+| 8 | Evaluate | `python run.py bewerten` | 10–20 min | `ergebnisse/messwerte.csv` |
+| 9 | Analysis | `python run.py analyse` | seconds | `ergebnisse/bericht.md` and figures |
 
-- `python run.py status` zeigt jederzeit den Fortschritt. Läufe lassen sich mit Ctrl-C unterbrechen; derselbe Befehl
-  macht beim nächsten offenen Lauf weiter.
-- `caffeinate -i` hält den Mac während langer Läufe wach.
-- Rechnet der Pilot für 20 Kontexte mehr als 60 h hoch, in `config.yaml` `kontexte_je_welt: 15` setzen und
-  `python run.py daten` erneut ausführen (die ersten 15 Kontexte bleiben gleich). Bei vielen Ausfällen die Rohtexte in
-  `laeufe/pilot/<welt>/*.jsonl` prüfen. Vor einem erneuten Pilot `laeufe/pilot/` umbenennen (etwa in
-  `laeufe/pilot_alt/`), sonst überspringt `run.py pilot` alle fertigen Läufe.
-- **Freeze** (nach bestandenem Pilot, vor dem Hauptlauf):
+- `python run.py status` shows the progress at any time. Runs can be interrupted with Ctrl-C; the same command
+  continues with the next open run.
+- `caffeinate -i` keeps the Mac awake during long runs.
+- If the pilot projects more than 60 h for 20 contexts, set `kontexte_je_welt: 15` in `config.yaml` and run
+  `python run.py daten` again (the first 15 contexts stay the same). With many failures, check the raw texts in
+  `laeufe/pilot/<welt>/*.jsonl`. Before repeating the pilot, rename `laeufe/pilot/` (for example to
+  `laeufe/pilot_alt/`); otherwise `run.py pilot` skips all finished runs.
+- **Freeze** (after the pilot has passed, before the main run):
   ```bash
   .venv/bin/python -m pip freeze > requirements.lock
   git add -A && git commit -m "Freeze: Pilot bestanden" && git tag freeze
   ```
-  `python run.py haupt` startet nur mit sauberem Git-Stand und schreibt die Modellversion in jeden Lauf.
+  `python run.py haupt` only starts from a clean Git state and writes the model revision into every run.
 
-## 3 Ordner und Ausgaben
+## 3 Folders and outputs
 
 ```
-daten/        roh/ (Downloads), <welt>_pool.csv, <welt>_holdout.csv, kontexte.csv, s0_codes.csv
-laeufe/       <phase>/status.csv          eine Zeile je fertigem Lauf (Status, Zeilen, Aufrufe, Tokens, Minuten)
-              <phase>/<welt>/ctx07_splus.csv    die synthetischen Zeilen eines Laufs
-              <phase>/<welt>/ctx07_splus.jsonl  jeder Aufruf mit Seed, Rohtext und Ablehnungsgründen
+daten/        roh/ (downloads), <welt>_pool.csv, <welt>_holdout.csv, kontexte.csv, s0_codes.csv
+laeufe/       <phase>/status.csv          one row per finished run (status, rows, calls, tokens, minutes)
+              <phase>/<welt>/ctx07_splus.csv    the synthetic rows of one run
+              <phase>/<welt>/ctx07_splus.jsonl  every call with seed, raw text and rejection reasons
 ergebnisse/   selbsttest.json, pilot.md
-              messwerte.csv     eine Zeile je synthetischem Datensatz bzw. Referenz – Grundlage aller Zahlen
-              bericht.md        Kernaussagen, Hypothesen, Robustheit, Diagnosen, explorativer Teil
-              kennzahlen.json   alle Schätzer maschinenlesbar
+              messwerte.csv     one row per synthetic data set or reference – the basis of all numbers
+              bericht.md        key results, hypotheses, robustness, diagnostics, exploratory part (German)
+              kennzahlen.json   all estimates, machine-readable
               abb1_semantikeffekt.png, abb2_gegenwelt.png, abb3_dosis_wirkung.png, abb4_zusammenhaenge.png
 ```
 
-## 4 Regeln ab dem Freeze
+`bericht.md` and the figures `abb1`–`abb4` are written by the frozen `analyse.py` and are therefore in German; the
+figures used in the paper are listed in Section 7.
 
-- Keine Änderungen an `config.yaml`, Prompts, Seeds, Modell oder Auswertung. Erlaubt sind nur Korrekturen am
-  Parser, die beide Arme gleich betreffen – jede mit Datum und Grund in `AENDERUNGEN.md`, Teil C.
-- Keine Zwischenauswertung: `bewerten` läuft erst, wenn alle 160 Läufe des Hauptlaufs fertig sind.
-- Ausgefallene Läufe (keine 500 gültigen Zeilen nach 40 Aufrufen) werden nicht wiederholt; sie gehen nach den
-  festgelegten Ausfallregeln in die Auswertung ein.
+## 4 Rules from the freeze on
 
-## 5 Probelauf ohne Modell
+- No changes to `config.yaml`, prompts, seeds, model or analysis. Only parser corrections that affect both arms
+  equally are allowed – each with date and reason in `AENDERUNGEN.md`, Part C.
+- No interim analysis: `bewerten` runs only after all 160 runs of the main run are finished.
+- Failed runs (fewer than 500 valid rows after 40 calls) are not repeated; they enter the analysis according to the
+  pre-specified failure rules.
 
-`--ersatzmodell` ersetzt Qwen durch ein einfaches Rekombinationsmodell und schreibt Läufe und Ergebnisse nach
-`probelauf/` (`daten/` bleibt das echte Verzeichnis). So lassen sich die Läufe in wenigen Minuten ausprobieren; die
-Zahlen sind bedeutungslos.
+## 5 Dry run without the model
+
+`--ersatzmodell` replaces Qwen with a simple recombination model and writes runs and results to `probelauf/`
+(`daten/` remains the real directory). This lets you try the runs within a few minutes; the numbers are meaningless.
 
 ```bash
 python run.py pilot --ersatzmodell
@@ -103,9 +108,50 @@ python run.py haupt --ersatzmodell
 python run.py explorativ --ersatzmodell
 ```
 
-`bewerten` liest auch im Probelauf die echten Holdouts in `daten/`. Es läuft deshalb erst nach dem kompletten echten
-Hauptlauf, `analyse` braucht sein Ergebnis; bis dahin prüfen die Tests den Weg bis zum Bericht auf künstlichen Daten.
-Danach zeigt `python run.py bewerten --ersatzmodell && python run.py analyse --ersatzmodell` den Probelauf. Für die
-Positivkontrolle vorher `probelauf/` löschen und `python run.py haupt --ersatzmodell --verzerrung 0.3` neu laufen
-lassen (fertige Läufe werden sonst übersprungen): Das Ersatzmodell baut dann unter S+ in SimKredit eine
-Vorwissensverzerrung ein, und der Bericht muss V als belegt zeigen.
+Even in the dry run, `bewerten` reads the real holdouts in `daten/`. It therefore runs only after the complete real
+main run, and `analyse` needs its result; until then, the tests check the path up to the report on artificial data.
+Afterwards, `python run.py bewerten --ersatzmodell && python run.py analyse --ersatzmodell` shows the dry run. For the
+positive control, first delete `probelauf/` and rerun `python run.py haupt --ersatzmodell --verzerrung 0.3` (finished
+runs are skipped otherwise): the stand-in model then builds a prior bias into S+ in SimKredit, and the report must
+show V as supported.
+
+## 6 Exploratory analyses after the freeze
+
+All analyses beyond the pre-specified ones are in [`explorativ_nach_freeze/`](explorativ_nach_freeze/README.md). They
+are exploratory, report estimates with 95% confidence intervals and contain no tests. They leave the frozen code, the
+main runs and the confirmatory results unchanged; each round is listed with date and tag in `AENDERUNGEN.md`, Part C.
+
+## 7 Figures and tables of the paper
+
+| Paper | File | Script |
+|---|---|---|
+| Hypotheses and confirmatory results | `ergebnisse/bericht.md`, `ergebnisse/kennzahlen.json` | `analyse.py` |
+| TSTR AUROC per world | `explorativ_nach_freeze/ergebnisse/fig_decomposition.pdf` | `explorativ_nach_freeze/figures.py` |
+| Strength ratio of the generated associations | `explorativ_nach_freeze/ergebnisse/fig_ratio_somersD.pdf` | `explorativ_nach_freeze/a11_somersD.py` |
+| Generator profiles | `explorativ_nach_freeze/ergebnisse/a1_*.csv`, `a3b_label_treue.csv`, `a9_augmentierung.csv`, `a11_zerlegung.csv` | `explorativ_nach_freeze/auswertung.py`, `a11_somersD.py` |
+| Second model | `explorativ_nach_freeze/ergebnisse/a11_zweitmodell.csv`, `explorativ_nach_freeze/zweitmodell/llama31_8b/` | `zweitmodell_auswertung.py`, `a11_somersD.py` |
+
+## 8 Names in the code and data
+
+| Name | Meaning |
+|---|---|
+| `daten`, `laeufe`, `ergebnisse` | data, runs, results |
+| `explorativ_nach_freeze` | exploratory analyses after the freeze |
+| `haupt`, `pilot`, `explorativ` | main run, pilot, exploratory runs (phases) |
+| `welt`, `kontext`, `bedingung`, `arm` | world, context (100 example rows), condition, prompt arm |
+| `splus`, `s0` | labels arm S+, codes arm S0 |
+| `real`, `nb` | references: learners on the 100 real rows (TRTR), class-conditional independence sampler |
+| `adult`, `osi` | Adult, Online Shoppers (OSI) |
+| `simkredit_p`, `simkredit_k` | SimCredit-P (plausible), SimCredit-C (counterfactual; K = kontrafaktisch) |
+| `n_beispiele`, `praevalenz`, `kopien`, `duplikate` | number of example rows, prevalence, exact copies of prompt rows, duplicates |
+| `gueltig_quote`, `aufrufe`, `zeit`, `minuten` | share of valid rows, model calls, time stamp, minutes |
+| `Ersatzmodell`, `probelauf`, `verzerrung` | stand-in model, dry run, built-in prior bias (positive control) |
+| `zerlegung`, `verhaeltnisse`, `ziehung` | decomposition, ratios, draw |
+| `zug` (Z), `V` | association shift Z, prior bias V (both pre-specified) |
+
+## 9 License and data
+
+The code and all files created in this project are released under the MIT License (see [`LICENSE`](LICENSE)). The
+Adult and Online Shoppers data in `daten/` are derived from the UCI Machine Learning Repository and remain under
+CC BY 4.0: Becker, B., Kohavi, R.: Adult (1996), doi:10.24432/C5XW20; Sakar, C., Kastro, Y.: Online Shoppers
+Purchasing Intention Dataset (2018), doi:10.24432/C5F88Q.
