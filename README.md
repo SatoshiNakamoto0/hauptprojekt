@@ -28,13 +28,17 @@ Requirements: Mac with Apple silicon (for MLX), Python 3.12 and Git.
 git clone https://github.com/SatoshiNakamoto0/hauptprojekt.git
 cd hauptprojekt
 python3.12 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.lock
 ```
 
-Model at a fixed revision (≈ 4.6 GB):
+`requirements.lock` holds the exact package versions of the frozen state (tag `freeze`) and is the environment for
+reproducing the paper; `requirements.txt` only gives minimum versions for development. The Python patch version of
+the main run was not recorded.
+
+Model at the revision used in the main run (≈ 4.6 GB; every run in `laeufe/haupt/status.csv` records it):
 
 ```bash
-REV=$(python -c "from huggingface_hub import HfApi; print(HfApi().model_info('mlx-community/Qwen3-8B-4bit').sha)")
+REV=545dc4251c05440727734bcd94334791f6ab0192
 hf download mlx-community/Qwen3-8B-4bit --revision $REV --local-dir models/qwen3-8b-4bit
 echo $REV > models/qwen3-8b-4bit/REVISION
 ```
@@ -70,7 +74,9 @@ Tests without the model (about 1–2 minutes): `python -m unittest tests`
   .venv/bin/python -m pip freeze > requirements.lock
   git add -A && git commit -m "Freeze: Pilot bestanden" && git tag freeze
   ```
-  `python run.py haupt` only starts from a clean Git state and writes the model revision into every run.
+  `python run.py haupt` only starts from a clean Git state and writes the model revision into every run. It checks
+  for uncommitted changes, not for the tag itself, and `--ohne-freeze` skips the check. The runs do not record the Git
+  commit; the history shows no commit between `freeze` (29 October 2026) and the commit that added the main runs.
 
 ## 3 Folders and outputs
 
@@ -129,6 +135,8 @@ main runs and the confirmatory results unchanged; each round is listed with date
 | TSTR AUROC per world | `explorativ_nach_freeze/ergebnisse/fig_decomposition.pdf` | `explorativ_nach_freeze/figures.py` |
 | Strength ratio of the generated associations | `explorativ_nach_freeze/ergebnisse/fig_ratio_somersD.pdf` | `explorativ_nach_freeze/a11_somersD.py` |
 | Generator profiles | `explorativ_nach_freeze/ergebnisse/a1_*.csv`, `a3b_label_treue.csv`, `a9_augmentierung.csv`, `a11_zerlegung.csv` | `explorativ_nach_freeze/auswertung.py`, `a11_somersD.py` |
+| Fidelity and prior pull, split of Z, positive control | `explorativ_nach_freeze/ergebnisse/a11_zerlegung.csv`, `a11_verhaeltnisse.csv`, `a11_z.csv`, `a11_positivkontrolle.csv` | `explorativ_nach_freeze/a11_somersD.py` |
+| Income gap by sex in Adult | `explorativ_nach_freeze/ergebnisse/a12_geschlecht.csv` | `explorativ_nach_freeze/a12_geschlecht.py` |
 | Second model | `explorativ_nach_freeze/ergebnisse/a11_zweitmodell.csv`, `explorativ_nach_freeze/zweitmodell/llama31_8b/` | `zweitmodell_auswertung.py`, `a11_somersD.py` |
 
 ## 8 Names in the code and data

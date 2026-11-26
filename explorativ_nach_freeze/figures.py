@@ -1,10 +1,12 @@
 """Figures for the paper (English, decimal point, LNCS text width 12.2 cm).
 
-fig_decomposition: what the generator gets from names alone, rows alone and both, per world, with the
-                   NB and REAL references (main run: 20 contexts, 500 rows; names only: explorative n = 0,
-                   5 repetitions, 300 rows). Mean with 95 % t-interval.
-fig_prior:         data fidelity beta and prior pull pi (A10) over the number of example rows (SimKredit).
-Colours: names = orange (filled with rows, hollow without rows), codes = blue; references in neutral ink.
+fig_decomposition: Fig. 2 of the paper. What the generator gets from labels alone, rows alone and both, per world,
+                   with the NB and REAL references (main run: 20 contexts, 500 rows; labels without rows:
+                   explorative n = 0, 5 repetitions, 300 rows, drawn small, grey and hollow). Mean with 95 % t-interval.
+fig_prior:         data fidelity beta and prior pull pi (A10, correlation scale) over the number of example rows
+                   (SimKredit; not in the paper). At 10 rows, S+ rests on 3 of the 5 contexts.
+fig_ratio:         superseded by fig_ratio_somersD (a11_somersD.py, Fig. 3 of the paper).
+Colours: labels = orange, codes = blue; references in neutral ink. SimKredit-K is called SimCredit-C in the paper.
 """
 import os
 import sys
@@ -25,7 +27,7 @@ plt.rcParams.update({"font.size": 8, "font.family": "DejaVu Sans", "axes.edgecol
                      "xtick.color": "#52514e", "ytick.color": "#52514e", "axes.linewidth": 0.6})
 W_IN = 12.2 / 2.54
 NAMES = {"adult": "Adult", "osi": "Online Shoppers", "simkredit_p": "SimCredit-P\n(plausible)",
-         "simkredit_k": "SimCredit-K\n(counterfactual)"}
+         "simkredit_k": "SimCredit-C\n(counterfactual)"}
 
 
 def ci(x):
@@ -37,11 +39,12 @@ def ci(x):
 def fig_decomposition():
     m = pd.read_csv(f"{lib.B}/ergebnisse/messwerte.csv")
     h, e = m[m.phase == "haupt"], m[m.phase == "explorativ"]
-    conds = [("names, no rows", lambda w: e[(e.welt == w) & (e.n_beispiele == 0) & (e.bedingung == "splus")].auroc,
-              dict(marker="s", mfc="white", mec=ORANGE, color=ORANGE)),
+    conds = [("labels, no rows (exploratory)",
+              lambda w: e[(e.welt == w) & (e.n_beispiele == 0) & (e.bedingung == "splus")].auroc,
+              dict(marker="s", mfc="white", mec=MUTED, color=MUTED, ms=4.0, lw=0.7)),
              ("codes + 100 rows (S0)", lambda w: h[(h.welt == w) & (h.bedingung == "s0")].auroc,
               dict(marker="o", mfc=BLUE, mec="white", color=BLUE)),
-             ("names + 100 rows (S+)", lambda w: h[(h.welt == w) & (h.bedingung == "splus")].auroc,
+             ("labels + 100 rows (S+)", lambda w: h[(h.welt == w) & (h.bedingung == "splus")].auroc,
               dict(marker="s", mfc=ORANGE, mec="white", color=ORANGE)),
              ("NB sampler", lambda w: h[(h.welt == w) & (h.bedingung == "nb")].auroc,
               dict(marker="D", mfc=MUTED, mec="white", color=MUTED)),
@@ -55,8 +58,9 @@ def fig_decomposition():
         for (lab, f, st), o in zip(conds, off):
             v, lo, hi = ci(f(w))
             rows.append({"world": w, "condition": lab, "mean": v, "lo": lo, "hi": hi})
-            ax.plot([lo, hi], [yi + o] * 2, color=st["color"], lw=1.0, solid_capstyle="round", zorder=2)
-            ax.plot([v], [yi + o], ls="none", marker=st["marker"], ms=5.5, mfc=st["mfc"], mec=st["mec"], mew=1.0,
+            ax.plot([lo, hi], [yi + o] * 2, color=st["color"], lw=st.get("lw", 1.0), solid_capstyle="round", zorder=2)
+            ax.plot([v], [yi + o], ls="none", marker=st["marker"], ms=st.get("ms", 5.5), mfc=st["mfc"], mec=st["mec"],
+                    mew=1.0,
                     zorder=3, label=lab if yi == 0 else None)
     ax.axvline(0.5, color=MUTED, lw=0.8, ls=(0, (3, 2)), zorder=1)
     ax.text(0.505, len(worlds) - 0.55, "chance", color="#52514e", fontsize=7, ha="left", va="bottom")
@@ -81,20 +85,20 @@ def fig_prior():
     ns = [0, 10, 25, 50, 100]
     fig, axes = plt.subplots(1, 2, figsize=(W_IN, 2.2), sharex=True)
     for ax, col, title, ylim in ((axes[0], "beta", "data fidelity β (share of the prompt's\nassociations reproduced)", (-0.1, 1.3)),
-                                 (axes[1], "pi", "prior pull π (shift towards everyday\nexpectation, correlation units)", (-0.1, 0.6))):
-        for arm, colr, mk, lab, dx in (("splus", ORANGE, "s", "names (S+)", 0.08), ("s0", BLUE, "o", "codes (S0)", -0.08)):
+                                 (axes[1], "pi", "prior pull π (shift towards common-sense\nexpectation, correlation units)", (-0.1, 0.6))):
+        for arm, colr, mk, lab, dx in (("splus", ORANGE, "s", "labels (S+)", 0.08), ("s0", BLUE, "o", "codes (S0)", -0.08)):
             g = d[(d.arm == arm) & d.gruppe.str.startswith("explorativ")].copy()
             g["n"] = g.gruppe.str[-3:].astype(int)
             g = g.set_index("n").reindex(ns)
             x = np.arange(len(ns)) + dx
             ax.plot(x, g[col], color=colr, lw=1.2, zorder=2)
             ax.vlines(x, g[f"{col}_lo"], g[f"{col}_hi"], color=colr, lw=0.9, zorder=2)
-            ax.plot(x, g[col], ls="none", marker=mk, ms=5, mfc=colr, mec="white", mew=1.0, zorder=3, label=lab + ", 5 contexts")
+            ax.plot(x, g[col], ls="none", marker=mk, ms=5, mfc=colr, mec="white", mew=1.0, zorder=3, label=lab + ", ≤ 5 contexts")
             mrow = d[(d.arm == arm) & (d.gruppe == "haupt_n100")].iloc[0]
             xm = len(ns) - 1 + (0.36 if arm == "splus" else 0.24)
             ax.vlines(xm, mrow[f"{col}_lo"], mrow[f"{col}_hi"], color=colr, lw=0.9, zorder=2)
             ax.plot([xm], [mrow[col]], ls="none", marker=mk, ms=5, mfc="white", mec=colr, mew=1.2, zorder=3,
-                    label=lab + ", main run (20)")
+                    label=f"{lab}, main run ({int(mrow.n)})")
         ax.axhline(0, color=MUTED, lw=0.8, zorder=1)
         if col == "beta":
             ax.axhline(1, color=MUTED, lw=0.8, ls=(0, (3, 2)), zorder=1)
@@ -112,10 +116,11 @@ def fig_prior():
 
 
 def fig_ratio():
-    """Association strength of the generated data relative to the prompt (everyday direction), SimKredit P vs K.
+    """Association strength of the generated data relative to the prompt (common-sense direction), SimKredit P vs K,
+    correlation scale. Superseded by fig_ratio_somersD (a11_somersD.py).
     A generator without prior has the same ratio in both worlds; a prior raises it in P and lowers it in K."""
     d = pd.read_csv(f"{lib.OUT}/b4_b5_verhaeltnisse.csv")
-    order = [("S+", "names (S+)", ORANGE, "s"), ("S0", "codes (S0)", BLUE, "o"), ("NB", "NB sampler", MUTED, "D"),
+    order = [("S+", "labels (S+)", ORANGE, "s"), ("S0", "codes (S0)", BLUE, "o"), ("NB", "NB sampler", MUTED, "D"),
              ("SMOTE", "SMOTE", MUTED, "v"), ("Copula je Klasse", "class-wise copula", MUTED, "^")]
     fig, ax = plt.subplots(figsize=(W_IN, 2.3))
     for yi, (key, lab, col, mk) in enumerate(order):
@@ -128,14 +133,14 @@ def fig_ratio():
     ax.set_yticks(range(len(order)), [o[1] for o in order])
     ax.set_ylim(len(order) - 0.5, -0.6)
     ax.set_xlim(-0.1, 1.75)
-    ax.set_xlabel("association strength of generated data / prompt rows (mean, 95% bootstrap CI)")
+    ax.set_xlabel("association strength of generated data / prompt rows\n(correlation scale; mean, 95% bootstrap CI)")
     ax.grid(axis="x", color=GRID, lw=0.5, zorder=0)
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
     ax.tick_params(axis="y", length=0)
     from matplotlib.lines import Line2D
     h = [Line2D([], [], ls="none", marker="o", mfc=INK, mec=INK, ms=5, label="plausible world P"),
-         Line2D([], [], ls="none", marker="o", mfc="white", mec=INK, ms=5, label="counterfactual world K")]
+         Line2D([], [], ls="none", marker="o", mfc="white", mec=INK, ms=5, label="counterfactual world C")]
     ax.legend(handles=h, loc="upper center", bbox_to_anchor=(0.5, 1.18), ncol=2, frameon=False, fontsize=7)
     fig.tight_layout()
     for ext in ("pdf", "png"):

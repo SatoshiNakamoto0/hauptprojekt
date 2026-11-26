@@ -50,8 +50,8 @@ Second round, added from 16 to 21 November 2026, exploratory, tag `explorativ-2`
 - **Without new LLM runs (B1 to B9):** minimal pair of the prompts and data split, fidelity beyond TSTR, strength of
   the generated associations relative to the prompt, gender in Adult and uncertainty due to the fixed holdout.
 - **With new LLM runs, as the only exception:** replication with a second model (Llama 3.1 8B Instruct, 4-bit, MLX,
-  revision 90215b2). This added 60 runs on 19 and 20 November 2026: SimKredit-P, SimKredit-K and Adult, 10 contexts
-  each under S+ and S0.
+  revision 90215b22ec18e72f623dde2ea7af4097025160e2). This added 60 runs on 19 and 20 November 2026: SimKredit-P,
+  SimKredit-K and Adult, 10 contexts each under S+ and S0.
   - Prompt, seeds, parser, sampling and run loop are as in the main run.
   - The output is only in explorativ_nach_freeze/zweitmodell/. The runs in laeufe/ and the confirmatory results are
     unchanged.
@@ -61,5 +61,12 @@ recomputes all association analyses on Somers' D(X|Y) = 2·AUROC − 1, which do
 decomposition into fidelity and prior pull (baselines now averaged over all 10 draws), the strength ratio (figure
 `fig_ratio_somersD`), the model-free split of Z, the comparison with the second model and a positive control with
 160 runs of the project's stand-in model (`zweitmodell/pk20_v0`, `zweitmodell/pk20_v06`).
+
+Fourth round, added on 26 November 2026, exploratory and without new LLM runs, tag `explorativ-4`:
+`a12_geschlecht.py` adds the paired contrasts S+ − S0 and S0 − prompt for the income gap by sex in Adult, with
+bootstrap and t-intervals in one output file. `figures.py` uses the terms of the paper (labels, SimCredit-C), draws the
+exploratory points without example rows smaller, grey and hollow, and gives the actual numbers of contexts in the
+legend of `fig_prior`; the data are unchanged. The README pins the model revision of the main run and installs the
+exact package versions from `requirements.lock`.
 
 Results in the README of explorativ_nach_freeze/. German original of this file: Git tag `explorativ-2`.

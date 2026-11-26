@@ -1,6 +1,6 @@
 # Exploratory analyses after the freeze
 
-Status: 26 November 2026. All analyses are **post hoc and exploratory**. They report estimates with 95% confidence intervals and contain no tests. New LLM runs exist **only in the replication with a second model** (`zweitmodell/`, second round). All other analyses rest on the 160 main runs, the contexts, pools and holdouts in `daten/` and on `ergebnisse/messwerte.csv`. The confirmatory analysis (tag `freeze`) remains untouched. Tags: `explorativ-1` (first round), `explorativ-2` (second round) and `explorativ-3` (third round); all are listed in `AENDERUNGEN.md`, Part C. German original of this file: tag `explorativ-2`.
+Status: 26 November 2026. All analyses are **post hoc and exploratory**. They report estimates with 95% confidence intervals and contain no tests. New LLM runs exist **only in the replication with a second model** (`zweitmodell/`, second round). All other analyses rest on the 160 main runs, the contexts, pools and holdouts in `daten/` and on `ergebnisse/messwerte.csv`. The confirmatory analysis (tag `freeze`) remains untouched. Tags: `explorativ-1` (first round), `explorativ-2` (second round), `explorativ-3` (third round) and `explorativ-4` (fourth round); all are listed in `AENDERUNGEN.md`, Part C. German original of this file: tag `explorativ-2`.
 
 Conventions as in the project:
 - Contexts are the units. Several draws of a generator are first averaged per context.
@@ -21,7 +21,7 @@ Conventions as in the project:
 | `a7_power.py` | A7: δ sensitivity and minimum detectable effects | seconds |
 | `a10_prior.py`, `a10_robust.py`, `a10_loo.py` | A10: prior knowledge against attenuation, with robustness checks | 1 min |
 | `auswertung.py` | aggregation of all tables | seconds |
-| `figures.py` | `fig_decomposition`, `fig_prior` (English, 12.2 cm wide) | seconds |
+| `figures.py` | `fig_decomposition` (Fig. 2 of the paper), `fig_prior` (English, 12.2 cm wide) | seconds |
 | `verify.py` | consistency checks against the official values | seconds |
 
 Order: `check_lib.py`, `run_batch.py`, `a5_tuned_gb.py`, `a4_abstaende.py`, then `auswertung.py`, `a7_power.py`, `a10_prior.py baselines`, `a10_prior.py extra`, `a10_robust.py baselines`, `a10_loo.py`, `figures.py` and `verify.py`. The paths are set at the top of `lib.py`.
@@ -34,7 +34,7 @@ Order: `check_lib.py`, `run_batch.py`, `a5_tuned_gb.py`, `a4_abstaende.py`, then
 - The NB draws are the official draws 2101–2110.
 - The truncation to 300 rows reproduces the exploratory values at n = 100: LR identical, RF up to 0.0017.
 - The decomposition in A10 recovers known slopes and shifts exactly.
-- All non-semantic generators give a prior pull of π ≈ 0.
+- All non-LLM baselines (NB, SMOTE, both copulas) give a prior pull of π ≈ 0; the codes arm S0 is not prior-free (A10, A11).
 
 ## Results
 
@@ -99,7 +99,7 @@ Per context, a line y = β·x + π is fitted over 7 associations × 2 worlds. He
 | Copula per class | 0.97 | +0.000 |
 
 - **Name effect** (S+ − S0, paired, 16 contexts): Δπ = +0.083 [+0.055; +0.112], Δβ = +0.55 [+0.38; +0.71].
-- **With the pre-specified Z values:** Z_P = Δβ·x̄_P + Δπ and Z_K = Δβ·x̄_K + Δπ, with x̄_K < 0. This gives (Z_P + Z_K)/2 = **+0.098 [+0.069; +0.127]** (prior pull of the names) and (Z_P − Z_K)/2 = +0.127 [+0.099; +0.154] (better reproduction of the prompt). Z_K ≈ 0 arises because the two effects largely offset each other in K.
+- **With the pre-specified Z values (correlation scale, Z^(r)):** Z_P = Δβ·x̄_P + Δπ and Z_K = Δβ·x̄_K + Δπ, with x̄_K < 0. This gives (Z_P + Z_K)/2 = **+0.098 [+0.069; +0.127]** (prior pull of the names) and (Z_P − Z_K)/2 = +0.127 [+0.099; +0.154] (better reproduction of the prompt). Z_K ≈ 0 arises because the two effects largely offset each other in K.
 - **Descriptive:** S+ exaggerates the plausible associations in P (mean 0.207 → 0.285) and dampens the counterfactual ones in K to about a third (−0.166 → −0.050).
 - **Robustness:**
   - With the prevalence-independent measure Somers' D, π(S+) = +0.139 [+0.095; +0.182] and Δπ = +0.106 [+0.044; +0.169].
@@ -141,7 +141,7 @@ Same directions; the gap to NB is even larger.
 
 ### A8: Decomposition and sample size
 
-Figure `fig_decomposition`: it shows, per world, the conditions "names only" (0 rows, exploratory), "codes + rows", "names + rows", NB and REAL. Truncating from 500 to 300 generated rows costs 0.008 (S+) and 0.020 (S0) on average. The comparison with the zero-row runs (300 rows) is therefore slightly conservative.
+Figure `fig_decomposition`: it shows, per world, the conditions "labels, no rows" (0 rows, exploratory), "codes + 100 rows", "labels + 100 rows", NB and REAL. Truncating from 500 to 300 generated rows costs 0.008 (S+) and 0.020 (S0) on average. The comparison with the zero-row runs (300 rows) is therefore slightly conservative.
 
 ### A9: Augmentation (100 real + 500 synthetic rows, against REAL alone)
 
@@ -154,12 +154,12 @@ Figure `fig_decomposition`: it shows, per world, the conditions "names only" (0 
 | Copula per class | −0.009 |
 | Copula (SDV-like) | −0.045 |
 
-In SimKredit-K, augmentation with S+ costs −0.053 [−0.069; −0.037]. As augmentation, S+ is on a par with NB (+0.002 [−0.002; +0.007]) and ahead of SMOTE (+0.020 [+0.014; +0.025]). It adds nothing to the real rows alone.
+In SimKredit-K, augmentation with S+ costs −0.053 [−0.069; −0.037]. As augmentation, S+ is on a par with NB (+0.002 [−0.002; +0.007]) and ahead of SMOTE (+0.020 [+0.014; +0.025]). It shows no clear added value over the real rows alone (exploratory; not an equivalence test).
 
 ## Limitations
 
 - Everything is post hoc and exploratory; the first round uses only one model.
-- The decomposition in A10 assumes a linear relation on the correlation scale. The controls (π ≈ 0 for all non-semantic generators, also for the strongly attenuating copula) and Somers' D support it but do not prove it.
+- The decomposition in A10 assumes a linear relation on the correlation scale. The controls (π ≈ 0 for all non-LLM baselines, also for the strongly attenuating copula) and Somers' D support it but do not prove it.
 - The exploratory dose–response rests on 5 contexts; at 10 rows, 2 of 5 S+ runs are single-class.
 - Not possible without the model: memorization check (A6), class-conditional generation (E1) and a value-neutral arm (E2).
 
@@ -214,7 +214,7 @@ Again exploratory. B1 to B9 need no new LLM runs. New runs exist only for the se
 - Without prior knowledge, the ratio is the same in P and K, as for NB, SMOTE and the copula.
 - S+ exaggerates in P and dampens in K. This is the clearest evidence of the prior pull (figure `fig_ratio`; on Somers' D `fig_ratio_somersD`, A11).
 
-**Gender in Adult** (20 contexts):
+**Gender in Adult** (20 contexts; the S0 gap rests on 19, because one S0 run contains no women):
 
 | | Income gap men − women | Correlation gender–marital status | Correlation gender–hours |
 |---|---|---|---|
@@ -226,6 +226,7 @@ Again exploratory. B1 to B9 need no new LLM runs. New runs exist only for the se
 - S+, by contrast, exaggerates the associations of education, occupation and hours.
 - Without data, S+ does produce the gender association (r = 0.236).
 - This is relevant for fairness analyses with synthetic data. One model, exploratory, no mechanism shown.
+- The paper takes all values of this block from A12 (fourth round), which adds S+ − S0 and recomputes the bootstrap with its own seed; its intervals differ from the ones above by at most 0.001.
 
 **B9 Fixed holdout.** Redrawing the holdout (200 resamples), H1 varies by 0.0020 and H3 by 0.0021. That is 2% and 4% of the total variance next to the reported SE (0.0129 and 0.0104). The intervals would become about 1% and 2% wider. Negligible.
 
@@ -238,7 +239,7 @@ Again exploratory. B1 to B9 need no new LLM runs. New runs exist only for the se
 - Temperature 0.7, top_p 0.8 and top_k 20 follow Qwen's recommendation for the non-thinking mode.
 - The presence penalty (1.5) additionally recommended for quantized models was not set. For duplicates (Adult-S0 20%) this is a possible contributing cause.
 
-**Second model: Llama 3.1 8B Instruct** (`mlx-community/Llama-3.1-8B-Instruct-4bit`, revision `90215b2`; tables in `zweitmodell/llama31_8b/auswertung.md`, written in German by `zweitmodell_auswertung.py`, and `diagnose.csv`).
+**Second model: Llama 3.1 8B Instruct** (`mlx-community/Llama-3.1-8B-Instruct-4bit`, revision `90215b22ec18e72f623dde2ea7af4097025160e2`; tables in `zweitmodell/llama31_8b/auswertung.md`, written in German by `zweitmodell_auswertung.py`, and `diagnose.csv`).
 - **Scope:** SimKredit-P, SimKredit-K and Adult, each with the first 10 contexts of the main run under S+ and S0. These are 60 runs with 10.4 h of generation on 19 and 20 November 2026.
 - **As in the main run:** prompt, seeds, parser, run loop and sampling (temperature 0.7, top_p 0.8, top_k 20, at most 1600 tokens). The sampling is Qwen's recommendation and not specifically tuned for Llama.
 - **Runs:**
@@ -299,6 +300,28 @@ Results (Somers' D(X|Y), means over contexts with 95% t-intervals; outputs `erge
 | Copula (SDV-like) | 0.39 [0.37; 0.42] | +0.004 [−0.001; +0.009] | 0.40 | 0.36 |
 
 - For S+ and S0, β and π rest on the 17 and 19 contexts in which the runs of both worlds contain both classes; the same holds for the strength ratio in K. All other values rest on 20 contexts.
-- Model-free split of Z (16 contexts): prior part (Z_P + Z_K)/2 = +0.123 [+0.061; +0.185], fidelity part (Z_P − Z_K)/2 = +0.194 [+0.135; +0.254], Z_K = −0.072 [−0.148; +0.005].
+- Model-free split of Z on Somers' D (Z^(D), 16 contexts; the pre-specified Z^(r) on the correlation scale has Z_K = −0.029): prior part (Z_P + Z_K)/2 = +0.123 [+0.061; +0.185], fidelity part (Z_P − Z_K)/2 = +0.194 [+0.135; +0.254], Z_K = −0.072 [−0.148; +0.005].
 - Positive control (20 contexts): without built-in prior π = +0.007 in both arms; with the everyday rule under S+, π(S+) = +0.148 [+0.135; +0.162] (correlation scale +0.137 [+0.127; +0.146]).
 - Second model (10 contexts): under S+, Llama has β = 0.89 [0.66; 1.12] and π = +0.064 [+0.011; +0.118], Qwen on the same contexts 0.98 and +0.171; Qwen − Llama in π = +0.106 [+0.017; +0.196]. The label-specific part for Llama (S+ − S0) is +0.038 [−0.025; +0.101]. The low Llama β on the correlation scale (0.33) is an artifact of the collapsed prevalence.
+
+# Fourth round after the freeze (26 November 2026)
+
+Exploratory, without new LLM runs. Tag `explorativ-4`.
+
+| File | Content | Run time |
+|---|---|---|
+| `a12_geschlecht.py` | income gap between men and women in Adult (share above 50K) per data set and the paired contrasts S+ − prompt, S+ − S0 and S0 − prompt, each with a 95% percentile bootstrap over contexts (B = 20000, seed 1) and a 95% t-interval; input `b4_adult_geschlecht_je_kontext.csv`, output `ergebnisse/a12_geschlecht.csv` | seconds |
+| `figures.py` | labels as in the paper: "labels" instead of "names", SimCredit-C instead of SimCredit-K; the exploratory points without rows in `fig_decomposition` are drawn small, grey and hollow; `fig_prior` shows the actual numbers of contexts (main run 17 for S+, 19 for S0); data unchanged | seconds |
+
+Results (income gap men − women; bootstrap interval, t-interval in parentheses):
+
+| Data or contrast | Gap | Contexts |
+|---|---|---|
+| Prompt | +0.178 [+0.146; +0.209] | 20 |
+| S+ | −0.016 [−0.064; +0.025] | 20 |
+| S0 | +0.122 [+0.008; +0.224] | 19 |
+| S+ − prompt | −0.194 [−0.238; −0.149] ([−0.243; −0.144]) | 20 |
+| S+ − S0 | −0.142 [−0.267; −0.016] ([−0.279; −0.005]) | 19 |
+| S0 − prompt | −0.058 [−0.178; +0.060] ([−0.188; +0.072]) | 19 |
+
+- With labels, the gap shrank more than with codes (Qwen3-8B; exploratory, no mechanism shown).
