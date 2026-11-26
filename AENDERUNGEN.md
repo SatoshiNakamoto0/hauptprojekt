@@ -69,4 +69,12 @@ exploratory points without example rows smaller, grey and hollow, and gives the 
 legend of `fig_prior`; the data are unchanged. The README pins the model revision of the main run and installs the
 exact package versions from `requirements.lock`.
 
+Fifth round, added on 26 November 2026, exploratory and without new LLM runs, tag `explorativ-5`:
+`a13_somersD_zusatz.py` computes the remaining Somers' D values of the paper plan (leave-one-out, population x,
+dose-response, labels without rows, spread between draws, strength ratio in Adult and OSI, second model) with the
+definitions of A11. `a14_optionsreihenfolge.py` documents that both arms sort the category options by the displayed
+name, so that their order differs between S+ and S0; the frozen check `pruefe_minimalpaar` compares the options as
+sets. The README names the model licenses and corrects the half TOST width for H2 (0.055, not 0.046); `figures.py`
+labels the x-axis of `fig_decomposition` as AUROC, because the figure also shows REAL (TRTR).
+
 Results in the README of explorativ_nach_freeze/. German original of this file: Git tag `explorativ-2`.

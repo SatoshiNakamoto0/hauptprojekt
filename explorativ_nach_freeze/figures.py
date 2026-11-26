@@ -67,7 +67,7 @@ def fig_decomposition():
     ax.set_yticks(range(len(worlds)), [NAMES[w] for w in worlds])
     ax.set_ylim(len(worlds) - 0.45, -0.7)
     ax.set_xlim(0.25, 0.9)
-    ax.set_xlabel("TSTR AUROC on the real holdout (mean, 95% CI)")
+    ax.set_xlabel("AUROC on the real holdout (mean, 95% CI)")
     ax.grid(axis="x", color=GRID, lw=0.5, zorder=0)
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)

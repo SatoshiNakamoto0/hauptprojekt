@@ -2,7 +2,9 @@
 
 A local language model (Qwen3-8B, 4-bit, via MLX) generates 500 synthetic rows from 100 real table rows – once with the
 real column and category names (**S+**), once with opaque codes (**S0**), a one-to-one recoding of all names; the
-prompts are otherwise identical. We measure how well a model trained on these rows performs on real test data (TSTR
+prompts are otherwise identical except for the order of the category options, which both arms sort by the
+displayed name (alphabetically under S+, by code number under S0; A14 in `explorativ_nach_freeze/README.md`).
+We measure how well a model trained on these rows performs on real test data (TSTR
 AUROC). A simulated credit world with reversed relationships (**SimKredit-K**, called SimCredit-C in the paper) shows
 whether the model imposes its prior knowledge against the data. The study follows the pre-specified concept with the
 changes listed in [`AENDERUNGEN.md`](AENDERUNGEN.md).
@@ -137,6 +139,8 @@ main runs and the confirmatory results unchanged; each round is listed with date
 | Generator profiles | `explorativ_nach_freeze/ergebnisse/a1_*.csv`, `a3b_label_treue.csv`, `a9_augmentierung.csv`, `a11_zerlegung.csv` | `explorativ_nach_freeze/auswertung.py`, `a11_somersD.py` |
 | Fidelity and prior pull, split of Z, positive control | `explorativ_nach_freeze/ergebnisse/a11_zerlegung.csv`, `a11_verhaeltnisse.csv`, `a11_z.csv`, `a11_positivkontrolle.csv` | `explorativ_nach_freeze/a11_somersD.py` |
 | Income gap by sex in Adult | `explorativ_nach_freeze/ergebnisse/a12_geschlecht.csv` | `explorativ_nach_freeze/a12_geschlecht.py` |
+| Further Somers' D values (leave-one-out, population x, dose-response, labels without rows, spread between draws, strength ratio in Adult and OSI, second model) | `explorativ_nach_freeze/ergebnisse/a13_somersD_zusatz.csv` | `explorativ_nach_freeze/a13_somersD_zusatz.py` |
+| Order of the category options in the prompt pairs | `explorativ_nach_freeze/ergebnisse/a14_optionslisten.csv` | `explorativ_nach_freeze/a14_optionsreihenfolge.py` |
 | Second model | `explorativ_nach_freeze/ergebnisse/a11_zweitmodell.csv`, `explorativ_nach_freeze/zweitmodell/llama31_8b/` | `zweitmodell_auswertung.py`, `a11_somersD.py` |
 
 ## 8 Names in the code and data
@@ -163,3 +167,7 @@ The code and all files created in this project are released under the MIT Licens
 Adult and Online Shoppers data in `daten/` are derived from the UCI Machine Learning Repository and remain under
 CC BY 4.0: Becker, B., Kohavi, R.: Adult (1996), doi:10.24432/C5XW20; Sakar, C., Kastro, Y.: Online Shoppers
 Purchasing Intention Dataset (2018), doi:10.24432/C5F88Q.
+
+The model weights are not part of this repository. The main runs were generated with Qwen3-8B (Apache License
+2.0), the replication in `explorativ_nach_freeze/zweitmodell/llama31_8b/` with Llama 3.1 8B Instruct, which is
+licensed under the Llama 3.1 Community License Agreement.

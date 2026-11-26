@@ -1,6 +1,6 @@
 # Exploratory analyses after the freeze
 
-Status: 26 November 2026. All analyses are **post hoc and exploratory**. They report estimates with 95% confidence intervals and contain no tests. New LLM runs exist **only in the replication with a second model** (`zweitmodell/`, second round). All other analyses rest on the 160 main runs, the contexts, pools and holdouts in `daten/` and on `ergebnisse/messwerte.csv`. The confirmatory analysis (tag `freeze`) remains untouched. Tags: `explorativ-1` (first round), `explorativ-2` (second round), `explorativ-3` (third round) and `explorativ-4` (fourth round); all are listed in `AENDERUNGEN.md`, Part C. German original of this file: tag `explorativ-2`.
+Status: 26 November 2026. All analyses are **post hoc and exploratory**. They report estimates with 95% confidence intervals and contain no tests. New LLM runs exist **only in the replication with a second model** (`zweitmodell/`, second round). All other analyses rest on the 160 main runs, the contexts, pools and holdouts in `daten/` and on `ergebnisse/messwerte.csv`. The confirmatory analysis (tag `freeze`) remains untouched. Tags: `explorativ-1` (first round), `explorativ-2` (second round), `explorativ-3` (third round), `explorativ-4` (fourth round) and `explorativ-5` (fifth round); all are listed in `AENDERUNGEN.md`, Part C. German original of this file: tag `explorativ-2`.
 
 Conventions as in the project:
 - Contexts are the units. Several draws of a generator are first averaged per context.
@@ -136,7 +136,7 @@ Same directions; the gap to NB is even larger.
 - H3 stays "relevant negative" only up to δ = 0.029; at δ = 0.03 it is "negative, size open".
 - H2 is inconclusive at every δ.
 - Minimum detectable effects at 80% power (≠ 0): H1 0.038, H2 0.087, H3 0.034, Δ_K 0.082, Z_K 0.049.
-- Equivalence at δ = 0.02 was out of reach for H2 with 20 contexts (half TOST width 0.046).
+- Equivalence at δ = 0.02 was out of reach for H2 with 20 contexts (half width of the 95% TOST interval 0.055 at α = 0.025).
 - Detecting an interaction of 0.05 would require 56 contexts for H2.
 
 ### A8: Decomposition and sample size
@@ -179,7 +179,7 @@ Again exploratory. B1 to B9 need no new LLM runs. New runs exist only for the se
 
 ## Results
 
-**B1 Minimal pair.** All 80 prompt pairs (160 prompts) differ only in the names, checked with the project's `pruefe_minimalpaar`. The prompt contains no description of the domain. The category lists show only the categories observed in the prompt and thus contain the same information that NB receives. The S+ prompt is 1.4 to 2.5 times as long (Adult: 7,763 vs 3,164 characters). This is part of the manipulation itself but should be mentioned.
+**B1 Minimal pair.** All 80 prompt pairs (160 prompts) differ only in the names and, as a consequence, in the order of the category options, checked with the project's `pruefe_minimalpaar`; this check sorts the options before comparing and therefore does not see the order (A14, fifth round). The prompt contains no description of the domain. The category lists show only the categories observed in the prompt and thus contain the same information that NB receives. The S+ prompt is 1.4 to 2.5 times as long (Adult: 7,763 vs 3,164 characters). This is part of the manipulation itself but should be mentioned.
 
 **B2 Split.**
 - Holdout and pool are disjoint in all worlds, and the contexts come only from the pool.
@@ -325,3 +325,23 @@ Results (income gap men − women; bootstrap interval, t-interval in parentheses
 | S0 − prompt | −0.058 [−0.178; +0.060] ([−0.188; +0.072]) | 19 |
 
 - With labels, the gap shrank more than with codes (Qwen3-8B; exploratory, no mechanism shown).
+
+# Fifth round after the freeze (26 November 2026)
+
+Exploratory, without new LLM runs. Tag `explorativ-5`.
+
+| File | Content | Run time |
+|---|---|---|
+| `a13_somersD_zusatz.py` | further Somers' D values of the paper with the definitions of A11: leave-one-out over the 7 associations, population instead of prompt associations as x, dose-response (5 contexts), labels without rows item by item, spread of π between the 10 baseline draws, strength ratio in Adult and OSI, and for the second model the strength ratio under S+ next to Qwen and the Spearman correlation between TSTR AUROC and the number of positive rows; output `ergebnisse/a13_somersD_zusatz.csv` | about 1 min |
+| `a14_optionsreihenfolge.py` | order of the category options in the 80 prompt pairs; output `ergebnisse/a14_optionslisten.csv` | seconds |
+
+Results (Somers' D, means over contexts with 95% t-intervals):
+
+- Leave-one-out: π(S+) stays between +0.118 and +0.167 when one association is left out, all intervals above 0. π(S0) without `missed_payments_24m` is −0.003 [−0.038; +0.031].
+- Population associations as x: π(S+) = +0.162 [+0.119; +0.204].
+- Dose-response (5 contexts, 300 rows): π(S+) +0.57 without rows, then +0.22 / +0.18 / +0.18 / +0.18 at 10 / 25 / 50 / 100 rows (at 10 rows only 3 contexts); β(S+) rises from 0.03 to 0.89.
+- Labels without rows (5 runs): all 7 associations have the common-sense sign, debt-to-income only barely (+0.014).
+- Spread of π between the 10 draws of a baseline: median SD per context from 0.014 (NB, SMOTE) to 0.033 (unconditional copula); averaged over the draws, |π| ≤ 0.004 (A11).
+- Strength ratio under S+ in the real worlds: Adult 1.06 [0.95; 1.18], OSI 0.83 [0.65; 1.01] (17 OSI contexts whose runs contain both classes).
+- Second model, first 10 contexts, strength ratio under S+ (P / K / Adult): Llama 1.24 / 0.67 / 0.49, Qwen 1.83 / 0.23 / 1.08. Over the 20 Llama runs of a world, TSTR AUROC and the number of positive rows correlate with Spearman +0.47 in P and −0.18 in K.
+- Option order (A14): both arms list the options of a categorical column sorted by the displayed name, alphabetically under S+ and by code number under S0. Apart from this order, every back-translated S0 prompt equals its S+ prompt character for character (80 pairs); the order differs in all 240 option lists (Kendall's τ median −0.33), the first option in 215. Whether the order changes the generated data cannot be estimated from the main runs: within an arm, each category keeps its position in all contexts.

@@ -1,0 +1,241 @@
+welt,kontext,spalte,optionen,gleiche_menge,gleiche_reihenfolge,gleiche_erste_option,kendall_tau,reihenfolge_splus,reihenfolge_s0
+adult,0,workclass,6,True,False,False,-0.2,Federal-gov | Local-gov | Private | Self-emp-inc | Self-emp-not-inc | State-gov,Self-emp-inc | Private | Local-gov | State-gov | Self-emp-not-inc | Federal-gov
+adult,0,education,12,True,False,False,0.0909090909090909,10th | 11th | 5th-6th | 7th-8th | 9th | Assoc-acdm | Assoc-voc | Bachelors | HS-grad | Masters | Prof-school | Some-college,HS-grad | 10th | Masters | Bachelors | 11th | Assoc-voc | 7th-8th | Some-college | 5th-6th | 9th | Assoc-acdm | Prof-school
+adult,0,marital-status,6,True,False,True,0.2,Divorced | Married-civ-spouse | Married-spouse-absent | Never-married | Separated | Widowed,Divorced | Married-spouse-absent | Separated | Widowed | Never-married | Married-civ-spouse
+adult,0,occupation,13,True,False,False,-0.17948717948717946,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Priv-house-serv | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Priv-house-serv | Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,0,race,4,True,False,True,0.3333333333333334,Asian-Pac-Islander | Black | Other | White,Asian-Pac-Islander | Other | White | Black
+adult,0,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,1,workclass,5,True,False,False,-0.19999999999999998,Federal-gov | Local-gov | Private | Self-emp-not-inc | State-gov,Private | Local-gov | State-gov | Self-emp-not-inc | Federal-gov
+adult,1,education,13,True,False,False,0.12820512820512817,10th | 11th | 12th | 1st-4th | 9th | Assoc-acdm | Assoc-voc | Bachelors | Doctorate | HS-grad | Masters | Prof-school | Some-college,HS-grad | 10th | Masters | 1st-4th | Bachelors | 11th | Assoc-voc | Some-college | 9th | Assoc-acdm | 12th | Doctorate | Prof-school
+adult,1,marital-status,6,True,False,True,0.2,Divorced | Married-civ-spouse | Married-spouse-absent | Never-married | Separated | Widowed,Divorced | Married-spouse-absent | Separated | Widowed | Never-married | Married-civ-spouse
+adult,1,occupation,12,True,False,False,-0.1818181818181818,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,1,race,4,True,False,False,0.0,Amer-Indian-Eskimo | Asian-Pac-Islander | Black | White,Asian-Pac-Islander | White | Amer-Indian-Eskimo | Black
+adult,1,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,2,workclass,6,True,False,False,-0.2,Federal-gov | Local-gov | Private | Self-emp-inc | Self-emp-not-inc | State-gov,Self-emp-inc | Private | Local-gov | State-gov | Self-emp-not-inc | Federal-gov
+adult,2,education,14,True,False,False,0.05494505494505495,10th | 11th | 12th | 1st-4th | 5th-6th | 7th-8th | 9th | Assoc-acdm | Assoc-voc | Bachelors | HS-grad | Masters | Prof-school | Some-college,HS-grad | 10th | Masters | 1st-4th | Bachelors | 11th | Assoc-voc | 7th-8th | Some-college | 5th-6th | 9th | Assoc-acdm | 12th | Prof-school
+adult,2,marital-status,6,True,False,True,0.2,Divorced | Married-civ-spouse | Married-spouse-absent | Never-married | Separated | Widowed,Divorced | Married-spouse-absent | Separated | Widowed | Never-married | Married-civ-spouse
+adult,2,occupation,13,True,False,False,-0.17948717948717946,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Priv-house-serv | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Priv-house-serv | Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,2,race,5,True,False,False,0.0,Amer-Indian-Eskimo | Asian-Pac-Islander | Black | Other | White,Asian-Pac-Islander | Other | White | Amer-Indian-Eskimo | Black
+adult,2,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,3,workclass,6,True,False,False,-0.2,Federal-gov | Local-gov | Private | Self-emp-inc | Self-emp-not-inc | State-gov,Self-emp-inc | Private | Local-gov | State-gov | Self-emp-not-inc | Federal-gov
+adult,3,education,13,True,False,False,0.10256410256410255,10th | 11th | 12th | 7th-8th | 9th | Assoc-acdm | Assoc-voc | Bachelors | Doctorate | HS-grad | Masters | Prof-school | Some-college,HS-grad | 10th | Masters | Bachelors | 11th | Assoc-voc | 7th-8th | Some-college | 9th | Assoc-acdm | 12th | Doctorate | Prof-school
+adult,3,marital-status,5,True,False,True,0.0,Divorced | Married-civ-spouse | Never-married | Separated | Widowed,Divorced | Separated | Widowed | Never-married | Married-civ-spouse
+adult,3,occupation,12,True,False,False,-0.1818181818181818,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,3,race,4,True,False,False,0.0,Amer-Indian-Eskimo | Asian-Pac-Islander | Black | White,Asian-Pac-Islander | White | Amer-Indian-Eskimo | Black
+adult,3,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,4,workclass,6,True,False,False,-0.2,Federal-gov | Local-gov | Private | Self-emp-inc | Self-emp-not-inc | State-gov,Self-emp-inc | Private | Local-gov | State-gov | Self-emp-not-inc | Federal-gov
+adult,4,education,12,True,False,False,-0.0909090909090909,10th | 12th | 5th-6th | 7th-8th | 9th | Assoc-acdm | Assoc-voc | Bachelors | HS-grad | Masters | Prof-school | Some-college,HS-grad | 10th | Masters | Bachelors | Assoc-voc | 7th-8th | Some-college | 5th-6th | 9th | Assoc-acdm | 12th | Prof-school
+adult,4,marital-status,6,True,False,True,0.2,Divorced | Married-civ-spouse | Married-spouse-absent | Never-married | Separated | Widowed,Divorced | Married-spouse-absent | Separated | Widowed | Never-married | Married-civ-spouse
+adult,4,occupation,11,True,False,False,-0.1272727272727273,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Prof-specialty | Protective-serv | Sales | Transport-moving,Transport-moving | Farming-fishing | Other-service | Adm-clerical | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,4,race,4,True,False,False,0.0,Amer-Indian-Eskimo | Asian-Pac-Islander | Black | White,Asian-Pac-Islander | White | Amer-Indian-Eskimo | Black
+adult,4,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,5,workclass,6,True,False,False,-0.2,Federal-gov | Local-gov | Private | Self-emp-inc | Self-emp-not-inc | State-gov,Self-emp-inc | Private | Local-gov | State-gov | Self-emp-not-inc | Federal-gov
+adult,5,education,12,True,False,False,0.0,10th | 11th | 12th | 7th-8th | Assoc-acdm | Assoc-voc | Bachelors | HS-grad | Masters | Preschool | Prof-school | Some-college,HS-grad | 10th | Preschool | Masters | Bachelors | 11th | Assoc-voc | 7th-8th | Some-college | Assoc-acdm | 12th | Prof-school
+adult,5,marital-status,6,True,False,True,0.2,Divorced | Married-civ-spouse | Married-spouse-absent | Never-married | Separated | Widowed,Divorced | Married-spouse-absent | Separated | Widowed | Never-married | Married-civ-spouse
+adult,5,occupation,12,True,False,False,-0.1818181818181818,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,5,race,5,True,False,False,0.0,Amer-Indian-Eskimo | Asian-Pac-Islander | Black | Other | White,Asian-Pac-Islander | Other | White | Amer-Indian-Eskimo | Black
+adult,5,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,6,workclass,6,True,False,False,-0.2,Federal-gov | Local-gov | Private | Self-emp-inc | Self-emp-not-inc | State-gov,Self-emp-inc | Private | Local-gov | State-gov | Self-emp-not-inc | Federal-gov
+adult,6,education,13,True,False,False,0.2051282051282051,10th | 11th | 1st-4th | 5th-6th | 9th | Assoc-acdm | Assoc-voc | Bachelors | Doctorate | HS-grad | Masters | Prof-school | Some-college,HS-grad | 10th | Masters | 1st-4th | Bachelors | 11th | Assoc-voc | Some-college | 5th-6th | 9th | Assoc-acdm | Doctorate | Prof-school
+adult,6,marital-status,5,True,False,True,0.0,Divorced | Married-civ-spouse | Never-married | Separated | Widowed,Divorced | Separated | Widowed | Never-married | Married-civ-spouse
+adult,6,occupation,12,True,False,False,-0.1818181818181818,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,6,race,5,True,False,False,0.0,Amer-Indian-Eskimo | Asian-Pac-Islander | Black | Other | White,Asian-Pac-Islander | Other | White | Amer-Indian-Eskimo | Black
+adult,6,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,7,workclass,6,True,False,False,-0.2,Federal-gov | Local-gov | Private | Self-emp-inc | Self-emp-not-inc | State-gov,Self-emp-inc | Private | Local-gov | State-gov | Self-emp-not-inc | Federal-gov
+adult,7,education,12,True,False,False,0.2424242424242424,10th | 11th | 1st-4th | 7th-8th | Assoc-acdm | Assoc-voc | Bachelors | Doctorate | HS-grad | Masters | Prof-school | Some-college,HS-grad | 10th | Masters | 1st-4th | Bachelors | 11th | Assoc-voc | 7th-8th | Some-college | Assoc-acdm | Doctorate | Prof-school
+adult,7,marital-status,6,True,False,True,0.2,Divorced | Married-civ-spouse | Married-spouse-absent | Never-married | Separated | Widowed,Divorced | Married-spouse-absent | Separated | Widowed | Never-married | Married-civ-spouse
+adult,7,occupation,13,True,False,False,-0.17948717948717946,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Priv-house-serv | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Priv-house-serv | Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,7,race,4,True,False,False,0.0,Amer-Indian-Eskimo | Asian-Pac-Islander | Black | White,Asian-Pac-Islander | White | Amer-Indian-Eskimo | Black
+adult,7,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,8,workclass,6,True,False,False,-0.2,Federal-gov | Local-gov | Private | Self-emp-inc | Self-emp-not-inc | State-gov,Self-emp-inc | Private | Local-gov | State-gov | Self-emp-not-inc | Federal-gov
+adult,8,education,11,True,False,False,-0.1272727272727273,11th | 12th | 7th-8th | 9th | Assoc-acdm | Assoc-voc | Bachelors | HS-grad | Masters | Prof-school | Some-college,HS-grad | Masters | Bachelors | 11th | Assoc-voc | 7th-8th | Some-college | 9th | Assoc-acdm | 12th | Prof-school
+adult,8,marital-status,6,True,False,True,0.2,Divorced | Married-civ-spouse | Married-spouse-absent | Never-married | Separated | Widowed,Divorced | Married-spouse-absent | Separated | Widowed | Never-married | Married-civ-spouse
+adult,8,occupation,12,True,False,False,-0.1818181818181818,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,8,race,5,True,False,False,0.0,Amer-Indian-Eskimo | Asian-Pac-Islander | Black | Other | White,Asian-Pac-Islander | Other | White | Amer-Indian-Eskimo | Black
+adult,8,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,9,workclass,6,True,False,False,-0.2,Federal-gov | Local-gov | Private | Self-emp-inc | Self-emp-not-inc | State-gov,Self-emp-inc | Private | Local-gov | State-gov | Self-emp-not-inc | Federal-gov
+adult,9,education,15,True,False,False,0.12380952380952381,10th | 11th | 12th | 1st-4th | 5th-6th | 7th-8th | 9th | Assoc-acdm | Assoc-voc | Bachelors | Doctorate | HS-grad | Masters | Prof-school | Some-college,HS-grad | 10th | Masters | 1st-4th | Bachelors | 11th | Assoc-voc | 7th-8th | Some-college | 5th-6th | 9th | Assoc-acdm | 12th | Doctorate | Prof-school
+adult,9,marital-status,6,True,False,True,0.2,Divorced | Married-civ-spouse | Married-spouse-absent | Never-married | Separated | Widowed,Divorced | Married-spouse-absent | Separated | Widowed | Never-married | Married-civ-spouse
+adult,9,occupation,13,True,False,False,-0.17948717948717946,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Priv-house-serv | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Priv-house-serv | Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,9,race,5,True,False,False,0.0,Amer-Indian-Eskimo | Asian-Pac-Islander | Black | Other | White,Asian-Pac-Islander | Other | White | Amer-Indian-Eskimo | Black
+adult,9,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,10,workclass,5,True,False,False,0.19999999999999998,Local-gov | Private | Self-emp-inc | Self-emp-not-inc | State-gov,Self-emp-inc | Private | Local-gov | State-gov | Self-emp-not-inc
+adult,10,education,13,True,False,False,0.12820512820512817,10th | 11th | 12th | 1st-4th | 9th | Assoc-acdm | Assoc-voc | Bachelors | Doctorate | HS-grad | Masters | Prof-school | Some-college,HS-grad | 10th | Masters | 1st-4th | Bachelors | 11th | Assoc-voc | Some-college | 9th | Assoc-acdm | 12th | Doctorate | Prof-school
+adult,10,marital-status,6,True,False,False,0.3333333333333333,Divorced | Married-AF-spouse | Married-civ-spouse | Married-spouse-absent | Never-married | Widowed,Married-AF-spouse | Divorced | Married-spouse-absent | Widowed | Never-married | Married-civ-spouse
+adult,10,occupation,13,True,False,False,-0.17948717948717946,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Priv-house-serv | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Priv-house-serv | Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,10,race,4,True,False,False,0.0,Amer-Indian-Eskimo | Asian-Pac-Islander | Black | White,Asian-Pac-Islander | White | Amer-Indian-Eskimo | Black
+adult,10,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,11,workclass,5,True,False,False,-0.19999999999999998,Federal-gov | Local-gov | Private | Self-emp-not-inc | State-gov,Private | Local-gov | State-gov | Self-emp-not-inc | Federal-gov
+adult,11,education,14,True,False,False,0.07692307692307693,10th | 12th | 1st-4th | 5th-6th | 7th-8th | 9th | Assoc-acdm | Assoc-voc | Bachelors | Doctorate | HS-grad | Masters | Prof-school | Some-college,HS-grad | 10th | Masters | 1st-4th | Bachelors | Assoc-voc | 7th-8th | Some-college | 5th-6th | 9th | Assoc-acdm | 12th | Doctorate | Prof-school
+adult,11,marital-status,5,True,False,True,0.0,Divorced | Married-civ-spouse | Never-married | Separated | Widowed,Divorced | Separated | Widowed | Never-married | Married-civ-spouse
+adult,11,occupation,12,True,False,False,-0.1818181818181818,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,11,race,4,True,False,False,0.0,Amer-Indian-Eskimo | Asian-Pac-Islander | Black | White,Asian-Pac-Islander | White | Amer-Indian-Eskimo | Black
+adult,11,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,12,workclass,5,True,False,False,0.19999999999999998,Local-gov | Private | Self-emp-inc | Self-emp-not-inc | State-gov,Self-emp-inc | Private | Local-gov | State-gov | Self-emp-not-inc
+adult,12,education,14,True,False,False,0.07692307692307693,10th | 11th | 5th-6th | 7th-8th | 9th | Assoc-acdm | Assoc-voc | Bachelors | Doctorate | HS-grad | Masters | Preschool | Prof-school | Some-college,HS-grad | 10th | Preschool | Masters | Bachelors | 11th | Assoc-voc | 7th-8th | Some-college | 5th-6th | 9th | Assoc-acdm | Doctorate | Prof-school
+adult,12,marital-status,6,True,False,True,0.2,Divorced | Married-civ-spouse | Married-spouse-absent | Never-married | Separated | Widowed,Divorced | Married-spouse-absent | Separated | Widowed | Never-married | Married-civ-spouse
+adult,12,occupation,13,True,False,False,-0.17948717948717946,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Priv-house-serv | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Priv-house-serv | Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,12,race,3,True,False,True,0.33333333333333337,Asian-Pac-Islander | Black | White,Asian-Pac-Islander | White | Black
+adult,12,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,13,workclass,5,True,False,False,-0.19999999999999998,Federal-gov | Local-gov | Private | Self-emp-not-inc | State-gov,Private | Local-gov | State-gov | Self-emp-not-inc | Federal-gov
+adult,13,education,13,True,False,False,0.10256410256410255,10th | 11th | 1st-4th | 5th-6th | 7th-8th | 9th | Assoc-acdm | Assoc-voc | Bachelors | Doctorate | HS-grad | Masters | Some-college,HS-grad | 10th | Masters | 1st-4th | Bachelors | 11th | Assoc-voc | 7th-8th | Some-college | 5th-6th | 9th | Assoc-acdm | Doctorate
+adult,13,marital-status,6,True,False,True,0.2,Divorced | Married-civ-spouse | Married-spouse-absent | Never-married | Separated | Widowed,Divorced | Married-spouse-absent | Separated | Widowed | Never-married | Married-civ-spouse
+adult,13,occupation,13,True,False,False,-0.17948717948717946,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Priv-house-serv | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Priv-house-serv | Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,13,race,3,True,False,True,0.33333333333333337,Asian-Pac-Islander | Black | White,Asian-Pac-Islander | White | Black
+adult,13,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,14,workclass,6,True,False,False,-0.2,Federal-gov | Local-gov | Private | Self-emp-inc | Self-emp-not-inc | State-gov,Self-emp-inc | Private | Local-gov | State-gov | Self-emp-not-inc | Federal-gov
+adult,14,education,13,True,False,False,0.23076923076923073,10th | 11th | 1st-4th | 7th-8th | 9th | Assoc-acdm | Assoc-voc | Bachelors | Doctorate | HS-grad | Masters | Prof-school | Some-college,HS-grad | 10th | Masters | 1st-4th | Bachelors | 11th | Assoc-voc | 7th-8th | Some-college | 9th | Assoc-acdm | Doctorate | Prof-school
+adult,14,marital-status,6,True,False,True,0.2,Divorced | Married-civ-spouse | Married-spouse-absent | Never-married | Separated | Widowed,Divorced | Married-spouse-absent | Separated | Widowed | Never-married | Married-civ-spouse
+adult,14,occupation,12,True,False,False,-0.1818181818181818,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,14,race,4,True,False,True,0.3333333333333334,Asian-Pac-Islander | Black | Other | White,Asian-Pac-Islander | Other | White | Black
+adult,14,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,15,workclass,6,True,False,False,-0.2,Federal-gov | Local-gov | Private | Self-emp-inc | Self-emp-not-inc | State-gov,Self-emp-inc | Private | Local-gov | State-gov | Self-emp-not-inc | Federal-gov
+adult,15,education,13,True,False,False,0.12820512820512817,10th | 1st-4th | 7th-8th | 9th | Assoc-acdm | Assoc-voc | Bachelors | Doctorate | HS-grad | Masters | Preschool | Prof-school | Some-college,HS-grad | 10th | Preschool | Masters | 1st-4th | Bachelors | Assoc-voc | 7th-8th | Some-college | 9th | Assoc-acdm | Doctorate | Prof-school
+adult,15,marital-status,6,True,False,True,0.2,Divorced | Married-civ-spouse | Married-spouse-absent | Never-married | Separated | Widowed,Divorced | Married-spouse-absent | Separated | Widowed | Never-married | Married-civ-spouse
+adult,15,occupation,13,True,False,False,-0.17948717948717946,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Priv-house-serv | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Priv-house-serv | Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,15,race,4,True,False,False,0.0,Amer-Indian-Eskimo | Asian-Pac-Islander | Black | White,Asian-Pac-Islander | White | Amer-Indian-Eskimo | Black
+adult,15,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,16,workclass,6,True,False,False,-0.2,Federal-gov | Local-gov | Private | Self-emp-inc | Self-emp-not-inc | State-gov,Self-emp-inc | Private | Local-gov | State-gov | Self-emp-not-inc | Federal-gov
+adult,16,education,15,True,False,False,0.009523809523809525,10th | 11th | 12th | 5th-6th | 7th-8th | 9th | Assoc-acdm | Assoc-voc | Bachelors | Doctorate | HS-grad | Masters | Preschool | Prof-school | Some-college,HS-grad | 10th | Preschool | Masters | Bachelors | 11th | Assoc-voc | 7th-8th | Some-college | 5th-6th | 9th | Assoc-acdm | 12th | Doctorate | Prof-school
+adult,16,marital-status,6,True,False,True,0.2,Divorced | Married-civ-spouse | Married-spouse-absent | Never-married | Separated | Widowed,Divorced | Married-spouse-absent | Separated | Widowed | Never-married | Married-civ-spouse
+adult,16,occupation,11,True,False,False,-0.2,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Machine-op-inspct | Other-service | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Prof-specialty
+adult,16,race,5,True,False,False,0.0,Amer-Indian-Eskimo | Asian-Pac-Islander | Black | Other | White,Asian-Pac-Islander | Other | White | Amer-Indian-Eskimo | Black
+adult,16,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,17,workclass,6,True,False,False,-0.2,Federal-gov | Local-gov | Private | Self-emp-inc | Self-emp-not-inc | State-gov,Self-emp-inc | Private | Local-gov | State-gov | Self-emp-not-inc | Federal-gov
+adult,17,education,15,True,False,False,0.12380952380952381,10th | 11th | 12th | 1st-4th | 5th-6th | 7th-8th | 9th | Assoc-acdm | Assoc-voc | Bachelors | Doctorate | HS-grad | Masters | Prof-school | Some-college,HS-grad | 10th | Masters | 1st-4th | Bachelors | 11th | Assoc-voc | 7th-8th | Some-college | 5th-6th | 9th | Assoc-acdm | 12th | Doctorate | Prof-school
+adult,17,marital-status,5,True,False,True,0.0,Divorced | Married-civ-spouse | Never-married | Separated | Widowed,Divorced | Separated | Widowed | Never-married | Married-civ-spouse
+adult,17,occupation,12,True,False,False,-0.1818181818181818,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,17,race,3,True,False,False,-0.33333333333333337,Amer-Indian-Eskimo | Black | White,White | Amer-Indian-Eskimo | Black
+adult,17,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,18,workclass,6,True,False,False,-0.2,Federal-gov | Local-gov | Private | Self-emp-inc | Self-emp-not-inc | State-gov,Self-emp-inc | Private | Local-gov | State-gov | Self-emp-not-inc | Federal-gov
+adult,18,education,14,True,False,False,0.07692307692307693,10th | 11th | 12th | 5th-6th | 7th-8th | 9th | Assoc-acdm | Assoc-voc | Bachelors | Doctorate | HS-grad | Masters | Prof-school | Some-college,HS-grad | 10th | Masters | Bachelors | 11th | Assoc-voc | 7th-8th | Some-college | 5th-6th | 9th | Assoc-acdm | 12th | Doctorate | Prof-school
+adult,18,marital-status,6,True,False,True,0.2,Divorced | Married-civ-spouse | Married-spouse-absent | Never-married | Separated | Widowed,Divorced | Married-spouse-absent | Separated | Widowed | Never-married | Married-civ-spouse
+adult,18,occupation,12,True,False,False,-0.1818181818181818,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,18,race,5,True,False,False,0.0,Amer-Indian-Eskimo | Asian-Pac-Islander | Black | Other | White,Asian-Pac-Islander | Other | White | Amer-Indian-Eskimo | Black
+adult,18,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+adult,19,workclass,6,True,False,False,-0.2,Federal-gov | Local-gov | Private | Self-emp-inc | Self-emp-not-inc | State-gov,Self-emp-inc | Private | Local-gov | State-gov | Self-emp-not-inc | Federal-gov
+adult,19,education,13,True,False,False,0.15384615384615383,10th | 11th | 5th-6th | 7th-8th | 9th | Assoc-acdm | Assoc-voc | Bachelors | Doctorate | HS-grad | Masters | Prof-school | Some-college,HS-grad | 10th | Masters | Bachelors | 11th | Assoc-voc | 7th-8th | Some-college | 5th-6th | 9th | Assoc-acdm | Doctorate | Prof-school
+adult,19,marital-status,6,True,False,True,0.2,Divorced | Married-civ-spouse | Married-spouse-absent | Never-married | Separated | Widowed,Divorced | Married-spouse-absent | Separated | Widowed | Never-married | Married-civ-spouse
+adult,19,occupation,13,True,False,False,-0.17948717948717946,Adm-clerical | Craft-repair | Exec-managerial | Farming-fishing | Handlers-cleaners | Machine-op-inspct | Other-service | Priv-house-serv | Prof-specialty | Protective-serv | Sales | Tech-support | Transport-moving,Priv-house-serv | Transport-moving | Farming-fishing | Other-service | Adm-clerical | Tech-support | Sales | Machine-op-inspct | Protective-serv | Craft-repair | Exec-managerial | Handlers-cleaners | Prof-specialty
+adult,19,race,5,True,False,False,0.0,Amer-Indian-Eskimo | Asian-Pac-Islander | Black | Other | White,Asian-Pac-Islander | Other | White | Amer-Indian-Eskimo | Black
+adult,19,sex,2,True,False,False,-1.0,Female | Male,Male | Female
+osi,0,Month,10,True,False,False,0.4666666666666666,Aug | Dec | Feb | Jul | Jun | Mar | May | Nov | Oct | Sep,Jun | Aug | Dec | Oct | Feb | Jul | Sep | Mar | May | Nov
+osi,0,VisitorType,3,True,False,False,-0.33333333333333337,New_Visitor | Other | Returning_Visitor,Returning_Visitor | New_Visitor | Other
+osi,1,Month,10,True,False,False,0.4666666666666666,Aug | Dec | Feb | Jul | Jun | Mar | May | Nov | Oct | Sep,Jun | Aug | Dec | Oct | Feb | Jul | Sep | Mar | May | Nov
+osi,1,VisitorType,3,True,False,False,-0.33333333333333337,New_Visitor | Other | Returning_Visitor,Returning_Visitor | New_Visitor | Other
+osi,2,Month,9,True,False,False,0.4444444444444444,Aug | Dec | Feb | Jun | Mar | May | Nov | Oct | Sep,Jun | Aug | Dec | Oct | Feb | Sep | Mar | May | Nov
+osi,2,VisitorType,3,True,False,False,-0.33333333333333337,New_Visitor | Other | Returning_Visitor,Returning_Visitor | New_Visitor | Other
+osi,3,Month,9,True,False,False,0.4444444444444444,Aug | Dec | Jul | Jun | Mar | May | Nov | Oct | Sep,Jun | Aug | Dec | Oct | Jul | Sep | Mar | May | Nov
+osi,3,VisitorType,3,True,False,False,-0.33333333333333337,New_Visitor | Other | Returning_Visitor,Returning_Visitor | New_Visitor | Other
+osi,4,Month,10,True,False,False,0.4666666666666666,Aug | Dec | Feb | Jul | Jun | Mar | May | Nov | Oct | Sep,Jun | Aug | Dec | Oct | Feb | Jul | Sep | Mar | May | Nov
+osi,4,VisitorType,2,True,False,False,-1.0,New_Visitor | Returning_Visitor,Returning_Visitor | New_Visitor
+osi,5,Month,10,True,False,False,0.4666666666666666,Aug | Dec | Feb | Jul | Jun | Mar | May | Nov | Oct | Sep,Jun | Aug | Dec | Oct | Feb | Jul | Sep | Mar | May | Nov
+osi,5,VisitorType,2,True,False,False,-1.0,New_Visitor | Returning_Visitor,Returning_Visitor | New_Visitor
+osi,6,Month,10,True,False,False,0.4666666666666666,Aug | Dec | Feb | Jul | Jun | Mar | May | Nov | Oct | Sep,Jun | Aug | Dec | Oct | Feb | Jul | Sep | Mar | May | Nov
+osi,6,VisitorType,3,True,False,False,-0.33333333333333337,New_Visitor | Other | Returning_Visitor,Returning_Visitor | New_Visitor | Other
+osi,7,Month,10,True,False,False,0.4666666666666666,Aug | Dec | Feb | Jul | Jun | Mar | May | Nov | Oct | Sep,Jun | Aug | Dec | Oct | Feb | Jul | Sep | Mar | May | Nov
+osi,7,VisitorType,2,True,False,False,-1.0,New_Visitor | Returning_Visitor,Returning_Visitor | New_Visitor
+osi,8,Month,9,True,False,False,0.4444444444444444,Aug | Dec | Jul | Jun | Mar | May | Nov | Oct | Sep,Jun | Aug | Dec | Oct | Jul | Sep | Mar | May | Nov
+osi,8,VisitorType,2,True,False,False,-1.0,New_Visitor | Returning_Visitor,Returning_Visitor | New_Visitor
+osi,9,Month,10,True,False,False,0.4666666666666666,Aug | Dec | Feb | Jul | Jun | Mar | May | Nov | Oct | Sep,Jun | Aug | Dec | Oct | Feb | Jul | Sep | Mar | May | Nov
+osi,9,VisitorType,2,True,False,False,-1.0,New_Visitor | Returning_Visitor,Returning_Visitor | New_Visitor
+osi,10,Month,10,True,False,False,0.4666666666666666,Aug | Dec | Feb | Jul | Jun | Mar | May | Nov | Oct | Sep,Jun | Aug | Dec | Oct | Feb | Jul | Sep | Mar | May | Nov
+osi,10,VisitorType,3,True,False,False,-0.33333333333333337,New_Visitor | Other | Returning_Visitor,Returning_Visitor | New_Visitor | Other
+osi,11,Month,10,True,False,False,0.4666666666666666,Aug | Dec | Feb | Jul | Jun | Mar | May | Nov | Oct | Sep,Jun | Aug | Dec | Oct | Feb | Jul | Sep | Mar | May | Nov
+osi,11,VisitorType,2,True,False,False,-1.0,New_Visitor | Returning_Visitor,Returning_Visitor | New_Visitor
+osi,12,Month,10,True,False,False,0.4666666666666666,Aug | Dec | Feb | Jul | Jun | Mar | May | Nov | Oct | Sep,Jun | Aug | Dec | Oct | Feb | Jul | Sep | Mar | May | Nov
+osi,12,VisitorType,2,True,False,False,-1.0,New_Visitor | Returning_Visitor,Returning_Visitor | New_Visitor
+osi,13,Month,10,True,False,False,0.4666666666666666,Aug | Dec | Feb | Jul | Jun | Mar | May | Nov | Oct | Sep,Jun | Aug | Dec | Oct | Feb | Jul | Sep | Mar | May | Nov
+osi,13,VisitorType,3,True,False,False,-0.33333333333333337,New_Visitor | Other | Returning_Visitor,Returning_Visitor | New_Visitor | Other
+osi,14,Month,9,True,False,False,0.5,Aug | Dec | Feb | Jul | Jun | Mar | May | Nov | Oct,Jun | Aug | Dec | Oct | Feb | Jul | Mar | May | Nov
+osi,14,VisitorType,3,True,False,False,-0.33333333333333337,New_Visitor | Other | Returning_Visitor,Returning_Visitor | New_Visitor | Other
+osi,15,Month,9,True,False,True,0.5555555555555556,Aug | Dec | Feb | Jul | Mar | May | Nov | Oct | Sep,Aug | Dec | Oct | Feb | Jul | Sep | Mar | May | Nov
+osi,15,VisitorType,2,True,False,False,-1.0,New_Visitor | Returning_Visitor,Returning_Visitor | New_Visitor
+osi,16,Month,10,True,False,False,0.4666666666666666,Aug | Dec | Feb | Jul | Jun | Mar | May | Nov | Oct | Sep,Jun | Aug | Dec | Oct | Feb | Jul | Sep | Mar | May | Nov
+osi,16,VisitorType,3,True,False,False,-0.33333333333333337,New_Visitor | Other | Returning_Visitor,Returning_Visitor | New_Visitor | Other
+osi,17,Month,9,True,False,True,0.5555555555555556,Aug | Dec | Feb | Jul | Mar | May | Nov | Oct | Sep,Aug | Dec | Oct | Feb | Jul | Sep | Mar | May | Nov
+osi,17,VisitorType,3,True,False,False,-0.33333333333333337,New_Visitor | Other | Returning_Visitor,Returning_Visitor | New_Visitor | Other
+osi,18,Month,10,True,False,False,0.4666666666666666,Aug | Dec | Feb | Jul | Jun | Mar | May | Nov | Oct | Sep,Jun | Aug | Dec | Oct | Feb | Jul | Sep | Mar | May | Nov
+osi,18,VisitorType,2,True,False,False,-1.0,New_Visitor | Returning_Visitor,Returning_Visitor | New_Visitor
+osi,19,Month,10,True,False,False,0.4666666666666666,Aug | Dec | Feb | Jul | Jun | Mar | May | Nov | Oct | Sep,Jun | Aug | Dec | Oct | Feb | Jul | Sep | Mar | May | Nov
+osi,19,VisitorType,3,True,False,False,-0.33333333333333337,New_Visitor | Other | Returning_Visitor,Returning_Visitor | New_Visitor | Other
+simkredit_p,0,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,0,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_p,1,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,1,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_p,2,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,2,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_p,3,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,3,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_p,4,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,4,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_p,5,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,5,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_p,6,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,6,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_p,7,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,7,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_p,8,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,8,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_p,9,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,9,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_p,10,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,10,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_p,11,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,11,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_p,12,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,12,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_p,13,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,13,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_p,14,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,14,housing,3,True,False,False,-0.33333333333333337,mortgage | owner | rent,owner | rent | mortgage
+simkredit_p,15,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,15,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_p,16,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,16,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_p,17,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,17,housing,3,True,False,False,-0.33333333333333337,mortgage | owner | rent,owner | rent | mortgage
+simkredit_p,18,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,18,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_p,19,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_p,19,housing,3,True,False,False,-0.33333333333333337,mortgage | owner | rent,owner | rent | mortgage
+simkredit_k,0,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,0,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_k,1,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,1,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_k,2,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,2,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_k,3,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,3,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_k,4,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,4,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_k,5,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,5,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_k,6,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,6,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_k,7,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,7,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_k,8,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,8,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_k,9,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,9,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_k,10,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,10,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_k,11,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,11,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_k,12,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,12,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_k,13,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,13,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_k,14,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,14,housing,3,True,False,False,-0.33333333333333337,mortgage | owner | rent,owner | rent | mortgage
+simkredit_k,15,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,15,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_k,16,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,16,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_k,17,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,17,housing,3,True,False,False,-0.33333333333333337,mortgage | owner | rent,owner | rent | mortgage
+simkredit_k,18,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,18,housing,4,True,False,False,-0.3333333333333334,mortgage | no_fixed_address | owner | rent,owner | rent | mortgage | no_fixed_address
+simkredit_k,19,employment_status,4,True,False,False,-0.3333333333333334,permanent | self_employed | temporary | unemployed,temporary | unemployed | permanent | self_employed
+simkredit_k,19,housing,3,True,False,False,-0.33333333333333337,mortgage | owner | rent,owner | rent | mortgage
