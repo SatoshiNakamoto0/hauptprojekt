@@ -134,14 +134,22 @@ main runs and the confirmatory results unchanged; each round is listed with date
 | Paper | File | Script |
 |---|---|---|
 | Hypotheses and confirmatory results | `ergebnisse/bericht.md`, `ergebnisse/kennzahlen.json` | `analyse.py` |
-| TSTR AUROC per world | `explorativ_nach_freeze/ergebnisse/fig_decomposition.pdf` | `explorativ_nach_freeze/figures.py` |
+| Post hoc checks of H1 to H3: Bonferroni adjustment, holdout rows that repeat an example | `explorativ_nach_freeze/ergebnisse/bonferroni_check_output.csv`, `holdout_duplicates_check_output.txt` | `explorativ_nach_freeze/bonferroni_check.py`, `holdout_duplicates_check.py` |
+| TSTR AUROC per world | `paper/figures/fig2_utility.pdf`, data in `paper/figures/src/fig2_utility_data.csv` | `paper/figures/src/fig2_utility_data.py`, then `paper/figures/src/fig2_utility.py` |
 | Strength ratio of the generated associations | `explorativ_nach_freeze/ergebnisse/fig_ratio_somersD.pdf` | `explorativ_nach_freeze/a11_somersD.py` |
-| Generator profiles | `explorativ_nach_freeze/ergebnisse/a1_*.csv`, `a3b_label_treue.csv`, `a9_augmentierung.csv`, `a11_zerlegung.csv` | `explorativ_nach_freeze/auswertung.py`, `a11_somersD.py` |
+| Generator profiles | `explorativ_nach_freeze/ergebnisse/a1_*.csv`, `a3b_label_treue.csv`, `a11_zerlegung.csv` | `explorativ_nach_freeze/auswertung.py`, `a11_somersD.py` |
 | Fidelity and prior pull, split of Z, positive control | `explorativ_nach_freeze/ergebnisse/a11_zerlegung.csv`, `a11_verhaeltnisse.csv`, `a11_z.csv`, `a11_positivkontrolle.csv` | `explorativ_nach_freeze/a11_somersD.py` |
 | Income gap by sex in Adult | `explorativ_nach_freeze/ergebnisse/a12_geschlecht.csv` | `explorativ_nach_freeze/a12_geschlecht.py` |
 | Further Somers' D values (leave-one-out, population x, dose-response, labels without rows, spread between draws, strength ratio in Adult and OSI, second model) | `explorativ_nach_freeze/ergebnisse/a13_somersD_zusatz.csv` | `explorativ_nach_freeze/a13_somersD_zusatz.py` |
 | Order of the category options in the prompt pairs | `explorativ_nach_freeze/ergebnisse/a14_optionslisten.csv` | `explorativ_nach_freeze/a14_optionsreihenfolge.py` |
 | Second model | `explorativ_nach_freeze/ergebnisse/a11_zweitmodell.csv`, `explorativ_nach_freeze/zweitmodell/llama31_8b/` | `zweitmodell_auswertung.py`, `a11_somersD.py` |
+
+The oracle AUROC in the generator profiles (`a3b_label_treue.csv`) ranks the targets of each example or generated table
+by the SimCredit risk term `lib.risk_term` of its recorded features, with the sign reversed in SimCredit-C. Income is
+floored at 10 EUR, and log income is standardized with the simulator moments in
+`explorativ_nach_freeze/ergebnisse/simkredit_loginc_moments.json`. `fig2_utility_data.py` and the two post hoc checks
+take the repository root as their only argument, for example `python3 explorativ_nach_freeze/bonferroni_check.py .`,
+and `fig2_utility.py` needs no argument.
 
 ## 8 Names in the code and data
 

@@ -1,6 +1,6 @@
 # Exploratory analyses after the freeze
 
-Status: 26 November 2026. All analyses are **post hoc and exploratory**. They report estimates with 95% confidence intervals and contain no tests. New LLM runs exist **only in the replication with a second model** (`zweitmodell/`, second round). All other analyses rest on the 160 main runs, the contexts, pools and holdouts in `daten/` and on `ergebnisse/messwerte.csv`. The confirmatory analysis (tag `freeze`) remains untouched. Tags: `explorativ-1` (first round), `explorativ-2` (second round), `explorativ-3` (third round), `explorativ-4` (fourth round) and `explorativ-5` (fifth round); all are listed in `AENDERUNGEN.md`, Part C. German original of this file: tag `explorativ-2`.
+Status: 26 November 2026. All analyses are **post hoc and exploratory**. They report estimates with 95% confidence intervals and contain no tests. New LLM runs exist **only in the replication with a second model** (`zweitmodell/`, second round). All other analyses rest on the 160 main runs, the contexts, pools and holdouts in `daten/` and on `ergebnisse/messwerte.csv`. The confirmatory analysis (tag `freeze`) remains untouched. Tags: `explorativ-1` (first round), `explorativ-2` (second round), `explorativ-3` (third round), `explorativ-4` (fourth round), `explorativ-5` (fifth round) and `explorativ-6` (checks for the manuscript revision, 7 December 2026); all are listed in `AENDERUNGEN.md`, Part C. German original of this file: tag `explorativ-2`.
 
 Conventions as in the project:
 - Contexts are the units. Several draws of a generator are first averaged per context.
@@ -21,7 +21,7 @@ Conventions as in the project:
 | `a7_power.py` | A7: δ sensitivity and minimum detectable effects | seconds |
 | `a10_prior.py`, `a10_robust.py`, `a10_loo.py` | A10: prior knowledge against attenuation, with robustness checks | 1 min |
 | `auswertung.py` | aggregation of all tables | seconds |
-| `figures.py` | `fig_decomposition` (Fig. 2 of the paper), `fig_prior` (English, 12.2 cm wide) | seconds |
+| `figures.py` | `fig_decomposition` and `fig_prior` (English, 12.2 cm wide). Fig. 2 of the paper is drawn by `paper/figures/src/fig2_utility.py` | seconds |
 | `verify.py` | consistency checks against the official values | seconds |
 
 Order: `check_lib.py`, `run_batch.py`, `a5_tuned_gb.py`, `a4_abstaende.py`, then `auswertung.py`, `a7_power.py`, `a10_prior.py baselines`, `a10_prior.py extra`, `a10_robust.py baselines`, `a10_loo.py`, `figures.py` and `verify.py`. The paths are set at the top of `lib.py`.
@@ -302,7 +302,7 @@ Results (Somers' D(X|Y), means over contexts with 95% t-intervals; outputs `erge
 - For S+ and S0, β and π rest on the 17 and 19 contexts in which the runs of both worlds contain both classes; the same holds for the strength ratio in K. All other values rest on 20 contexts.
 - Model-free split of Z on Somers' D (Z^(D), 16 contexts; the pre-specified Z^(r) on the correlation scale has Z_K = −0.029): prior part (Z_P + Z_K)/2 = +0.123 [+0.061; +0.185], fidelity part (Z_P − Z_K)/2 = +0.194 [+0.135; +0.254], Z_K = −0.072 [−0.148; +0.005].
 - Positive control (20 contexts): without built-in prior π = +0.007 in both arms; with the everyday rule under S+, π(S+) = +0.148 [+0.135; +0.162] (correlation scale +0.137 [+0.127; +0.146]).
-- Second model (10 contexts): under S+, Llama has β = 0.89 [0.66; 1.12] and π = +0.064 [+0.011; +0.118], Qwen on the same contexts 0.98 and +0.171; Qwen − Llama in π = +0.106 [+0.017; +0.196]. The label-specific part for Llama (S+ − S0) is +0.038 [−0.025; +0.101]. The low Llama β on the correlation scale (0.33) is an artifact of the collapsed prevalence.
+- Second model (10 contexts): under S+, Llama has β = 0.89 [0.66; 1.12] and π = +0.064 [+0.011; +0.118], Qwen on the same contexts 0.98 and +0.171; Qwen − Llama in π = +0.106 [+0.017; +0.196]. The label-specific part for Llama (S+ − S0) is +0.038 [−0.025; +0.101]. The low Llama β on the correlation scale (0.33) is an artifact of the collapsed prevalence. Qwen (S+ − S0) minus Llama (S+ − S0) is +0.094 [−0.020; +0.207] in π and +0.23 [−0.16; +0.63] in β (row `Qwen - Llama (S+ - S0)` of `a11_zweitmodell.csv`, added on 7 December 2026).
 
 # Fourth round after the freeze (26 November 2026)
 
@@ -345,3 +345,14 @@ Results (Somers' D, means over contexts with 95% t-intervals):
 - Strength ratio under S+ in the real worlds: Adult 1.06 [0.95; 1.18], OSI 0.83 [0.65; 1.01] (17 OSI contexts whose runs contain both classes).
 - Second model, first 10 contexts, strength ratio under S+ (P / K / Adult): Llama 1.24 / 0.67 / 0.49, Qwen 1.83 / 0.23 / 1.08. Over the 20 Llama runs of a world, TSTR AUROC and the number of positive rows correlate with Spearman +0.47 in P and −0.18 in K.
 - Option order (A14): both arms list the options of a categorical column sorted by the displayed name, alphabetically under S+ and by code number under S0. Apart from this order, every back-translated S0 prompt equals its S+ prompt character for character (80 pairs); the order differs in all 240 option lists (Kendall's τ median −0.33), the first option in 215. Whether the order changes the generated data cannot be estimated from the main runs: within an arm, each category keeps its position in all contexts.
+
+## Checks for the manuscript revision (7 December 2026)
+
+Post hoc, without new LLM runs. Both scripts take the repository root as their only argument.
+
+| File | Content | Run time |
+|---|---|---|
+| `bonferroni_check.py` | H1 to H3 with α = 0.05/3 for every hypothesis next to the planned α; output `ergebnisse/bonferroni_check_output.csv` | seconds |
+| `holdout_duplicates_check.py` | H1 and H3 without the holdout rows that repeat all features of a main-run example (Adult 500 of 9,207, OSI 132 of 2,466); output `ergebnisse/holdout_duplicates_check_output.txt` | about 5 min |
+
+Results: all three decisions hold under the Bonferroni adjustment (H1 +0.067 [+0.034; +0.100], H2 +0.016 [−0.054; +0.085], H3 −0.055 [−0.082; −0.028]). Without the repeated holdout rows, H1 is +0.068 [+0.042; +0.094] and H3 −0.054 [−0.080; −0.029], both decisions unchanged.

@@ -1,0 +1,7 @@
+setting,hypothesis,estimate,alpha,ci_low,ci_high,decision
+planned,H1,0.0673,0.0500,0.0408,0.0938,relevant positiv
+planned,H2,0.0157,0.0250,-0.0487,0.0801,inkonklusiv
+planned,H3,-0.0548,0.0250,-0.0799,-0.0297,relevant negativ
+Bonferroni,H1,0.0673,0.0167,0.0343,0.1002,relevant positiv
+Bonferroni,H2,0.0157,0.0167,-0.0538,0.0851,inkonklusiv
+Bonferroni,H3,-0.0548,0.0167,-0.0818,-0.0278,relevant negativ

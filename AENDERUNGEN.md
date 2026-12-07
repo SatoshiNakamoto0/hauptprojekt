@@ -77,4 +77,11 @@ name, so that their order differs between S+ and S0; the frozen check `pruefe_mi
 sets. The README names the model licenses and corrects the half TOST width for H2 (0.055, not 0.046); `figures.py`
 labels the x-axis of `fig_decomposition` as AUROC, because the figure also shows REAL (TRTR).
 
+Sixth round, added on 7 December 2026, post hoc and without new LLM runs, tag `explorativ-6`: `bonferroni_check.py`
+repeats H1 to H3 with α = 0.05/3 for every hypothesis, and `holdout_duplicates_check.py` repeats H1 and H3 without the
+holdout rows that repeat all features of a main-run example. `a11_somersD.py` adds the row `Qwen - Llama (S+ - S0)` to
+`a11_zweitmodell.csv`, `paper/figures/src/` holds the data and the script of Fig. 2 of the paper, and the output of
+the fifth round, `ergebnisse/a13_somersD_zusatz.csv`, is now archived. The frozen code and the confirmatory results
+are unchanged.
+
 Results in the README of explorativ_nach_freeze/. German original of this file: Git tag `explorativ-2`.

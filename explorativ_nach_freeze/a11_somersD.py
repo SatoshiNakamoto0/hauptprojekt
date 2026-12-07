@@ -170,7 +170,9 @@ def second_model(world):
     for lab, fn in (("Qwen S+", lambda i, j: f[("qwen", "splus", i)][j]), ("Qwen S0", lambda i, j: f[("qwen", "s0", i)][j]),
                     ("Llama S+", lambda i, j: f[("llama", "splus", i)][j]), ("Llama S0", lambda i, j: f[("llama", "s0", i)][j]),
                     ("Llama S+ - S0", lambda i, j: f[("llama", "splus", i)][j] - f[("llama", "s0", i)][j]),
-                    ("Qwen - Llama (S+)", lambda i, j: f[("qwen", "splus", i)][j] - f[("llama", "splus", i)][j])):
+                    ("Qwen - Llama (S+)", lambda i, j: f[("qwen", "splus", i)][j] - f[("llama", "splus", i)][j]),
+                    ("Qwen - Llama (S+ - S0)", lambda i, j: (f[("qwen", "splus", i)][j] - f[("qwen", "s0", i)][j])
+                     - (f[("llama", "splus", i)][j] - f[("llama", "s0", i)][j]))):
         out.append({"groesse": lab, **{f"{c}_{k}": v for j, c in enumerate(("beta", "pi"))
                                        for k, v in est([fn(i, j) for i in range(10)]).items()}})
     zm = pd.DataFrame(out)
