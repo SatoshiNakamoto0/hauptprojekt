@@ -82,6 +82,8 @@ repeats H1 to H3 with α = 0.05/3 for every hypothesis, and `holdout_duplicates_
 holdout rows that repeat all features of a main-run example. `a11_somersD.py` adds the row `Qwen - Llama (S+ - S0)` to
 `a11_zweitmodell.csv`, `paper/figures/src/` holds the data and the script of Fig. 2 of the paper, and the output of
 the fifth round, `ergebnisse/a13_somersD_zusatz.csv`, is now archived. The frozen code and the confirmatory results
-are unchanged.
+are unchanged. Note on `daten.oracle_auroc`: its denominator includes each borrower's pair with itself, which earns no
+credit. With half credit for that tie, the expected AUROC is 0.8079876 in P and 0.8080011 in C instead of 0.8079841 and
+0.8079974. All four values round to the reported 0.808, so the frozen function stays as it is.
 
 Results in the README of explorativ_nach_freeze/. German original of this file: Git tag `explorativ-2`.

@@ -3,8 +3,9 @@
 In Adult and Online Shoppers, some holdout rows repeat all eight feature values of an example
 row from the 20 main-run contexts (Adult 500 of 9,207, Online Shoppers 132 of 2,466, credit 0).
 This script drops those rows, re-scores S+, S0, and NB with the frozen TSTR code, and recomputes
-H1 and H3 with analyse.hypothesen. Result in the archived state: H1 0.0679 [0.0416, 0.0943],
-H3 -0.0543 [-0.0795, -0.0290], both decisions unchanged.
+H1 and H3 with analyse.hypothesen. Both decisions stay unchanged. The archived result from Apple
+silicon is in ergebnisse/holdout_duplicates_check_output.txt. Other platforms can differ in the
+fourth decimal of the refitted AUROCs.
 
 usage: python3 holdout_duplicates_check.py /path/to/hauptprojekt
 """
